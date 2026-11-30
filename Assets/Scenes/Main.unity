@@ -40781,7 +40781,7 @@ MonoBehaviour:
       shadePx: 1.4
       edge: {r: 0.16, g: 0.07, b: 0.06, a: 1}
       shadeDark: 0.55
-      rule: 1
+      rule: 0
       ruleThick: 2.5
       hiLift: 0.35
       aura: 0.55

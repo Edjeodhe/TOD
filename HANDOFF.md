@@ -126,6 +126,7 @@
   - 코드: `BindLook.titleGlyphs`(그 죄종 판) → `InscriptionPose.glyphs` → `GameUI.DrawGlyphs` 가 있으면 그대로(흰 색조) 그리고, 찍힌 순간 번쩍임·빛 훑기는 흰 판을 위(`Slots.uxml` `inscription-glyph` 의 `hi`)에 opacity 로 비침(= max(flash × glyphFlashWhite, 훑기 × glyphSheenWhite)). 없으면 예전처럼 흰 판을 면 색으로 물들임.
   - 데이터(MCP, 씬 저장): `bind.looks[]` 8개(VINCULUM, IRA, ACEDIA, SUPERBIA, AVARITIA, GULA, LUXURIA, INVIDIA)의 titleGlyphs 17장씩, `bind.title.glyphFlashWhite` .8, `glyphSheenWhite` .3(처음 .55 는 훑을 때 글자가 은색으로 바래 보임).
   - 확인 `Temp/Shots/latin27_d_ramps.png`(8죄종 미리보기), 게임 `inscr27_ramp_t1.png`(훑는 중), `inscr27_ramp_t2.png`·`_view.png`(훑은 뒤). EditMode 92개 통과. 프로필 `Temp/profile_backup_glyph2.json` 에서 되돌림.
+- [x] **라틴어 글자 양옆 가로줄 뺌 (사용자 "폰트 옆에 작대기들 빼자"):** 데이터만 `bind.title.rule` 1 → 0(MCP, 씬 저장, `GameUI.Inscription` 이 길이 0 이면 줄을 숨김). 확인 `Temp/Shots/inscr27_norule.png`. 프로필 `Temp/profile_backup_rule.json` 에서 되돌림.
 
 ## 26차 (2026-11-27) — 아래 대화창 (왼쪽 주인공 얼굴, 오른쪽 NPC 얼굴, 종이 상자) — 완료(커밋 eb42494)
 
