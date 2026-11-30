@@ -1,0 +1,12 @@
+Use your built-in image generation tool to create the image (do not write code to draw it). Then copy the final generated PNG file into the current working directory at the path given below (create folders if needed). Do not modify anything else. Reply with only the saved path.
+Save path: art_src/raw/latin27_d.png
+Size: landscape 1536x1024.
+Create a custom illustrated LATIN CAPITAL LETTER font sheet for a dark-fantasy sewing-themed 2D action game (a cursed tower, needles and thread, torn parchment, candlelight). The letters will spell Latin sin names (IRA, ACEDIA, INVIDIA, GULA, LUXURIA, AVARITIA, SUPERBIA, VINCULUM) stamped over enemies, so they must be perfectly readable at small size.
+Exactly these 17 separate capital letters, in three rows, each letter fully separated from the others by a wide empty gap (at least 50px), nothing touching:
+Row 1 (left to right): A B C D E G
+Row 2 (left to right): I L M N P R
+Row 3 (left to right): S T U V X
+Every letter the SAME cap height (about 230px), upright, all clearly belonging to ONE consistent typeface. Letter shapes: TALL and NARROW (condensed, each letter much taller than wide), with ROUNDED soft stroke ends and rounded corners, fairly THIN strokes (not bold, not chunky).
+Fill of every letter: light ivory (#F6EEDC) so it can be tinted in game. Outline: only a THIN dark plum-brown ink line (#2A1418, about 4px) hugging the letter; the dark outline must stay thin so the light fill dominates. No drop shadow, no 3D extrusion, no glow.
+Style: tall ROMAN INSCRIPTION capitals reworked to be soft: condensed classical Roman letter proportions with small ROUNDED serifs (no sharp points), slightly engraved look with a faint darker ivory inner bevel line, thin outline. Solemn, like letters carved into an old ivory needle case.
+BACKGROUND RULE (critical): the background must be ONE perfectly flat solid pure chroma-key green (#00FF00) everywhere, no gradient, no texture, no vignette, no drop shadows, no text other than what is asked. Do not use any green color inside the artwork.

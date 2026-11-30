@@ -252,6 +252,10 @@ Button:disabled { opacity: 0.5; }
 .inscription-upper { position: absolute; left: 0; right: 0; top: 0; height: 50%; overflow: hidden; }
 .inscription-hi { position: absolute; left: 0; right: 0; top: 0; height: 200%; }
 .inscription-rule { border-width: 1px; border-radius: 2px; }
+/* 27차 그림 글꼴 (GameUI.Inscription.cs): 글자 그림을 한 줄로. 크기·간격·색은 코드가 */
+.inscription-glyphs { flex-direction: row; align-items: flex-end; }
+.inscription-glyph { flex-shrink: 0; }
+.inscription-glyph-layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-background-scale-mode: stretch-to-fill; }
 
 /* ---------- lobby ---------- */
 .lobby { background-image: url("project://database/Assets/ref/image-1-1.jpeg"); -unity-background-scale-mode: scale-and-crop; background-color: #241a1e; }

@@ -112,6 +112,12 @@
   - 글꼴: Cinzel Black → **Dosis SemiBold**(OFL, google/fonts `ofl/dosis/Dosis[wght].ttf` 를 fontTools 로 wght 600 고정). `Assets/Fonts/Dosis/`(ttf, OFL, README, `Dosis_SDF.asset` = Cinzel 과 같은 설정: 96pt, 패딩 12, SDFAA, 1024², 동적). `Main.uss .inscription-text` 만 바꿈. Cinzel 파일은 남겨 둠(이제 안 씀). 굵기 비교 400~700 은 세션 스크래치에서 봄, 600 을 고름(400·500 은 테두리·후광을 못 버팀).
   - 데이터 `bind.title`(MCP, 씬 저장): size 26 → 34(Dosis 가 좁아서), edgePx 2.6 → .9, shadePx 3 → 1.4, shadeDark .33 → .55, edge (.09, .04, .03) → (.16, .07, .06).
   - 확인: 전 `Temp/Shots/inscr27_before.png`, Cinzel 그대로 테두리만 줄인 판 `inscr27_try1.png`·`inscr27_compare.png`, Dosis + 옛 테두리(거의 검게 됨) `inscr27_dosis_raw.png`, 최종 `inscr27_dosis_t1.png`(IRA·SUPERBIA·INVIDIA·ACEDIA). 캡처는 결박 Fx 의 time/max 를 늘려 찍힌 뒤 .45 지점에 세움. EditMode 92개 통과. 프로필 `Temp/profile_backup_inscr.json` 에서 되돌림.
+- [x] **라틴어 그림 글꼴 (사용자 "라틴어로도 만들어봐, 코덱스 CLI 로 이미지 폰트 몇 개" → 시안 d 고름 → "글자색이 너무 일정해, 명암도"):**
+  - 시안 4개(Codex, `sh tools/codex_prompts/run_latin27.sh`, 프롬프트 `latin27_<a~d>.txt`, 원본 `art_src/raw/latin27_<a~d>.png`): 필요한 대문자 17자 ABCDEGILMNPRSTUVX, 길쭉·둥근 끝·얇은 테두리(#2A1418 4px)·아이보리 면·초록 키. a 가는 펜, b 자수 실, c 가는 붓, d 둥근 로마 비문체. 비교 `python tools/preview_latin27.py` → `Temp/Shots/latin27_words.png`(죄종 색 낱말, 게임 크기·2배, Dosis 줄), 원본 모음 `latin27_sheets.png`.
+  - 굽기 `python tools/bake_latin_glyphs.py d` → `Assets/sprites/latin/latin_<글자>.png`(글자 키 128px, 그림 높이 176 = 위아래·옆 여백 22, 바닥선 맞춤, 면 아이보리 → 흰색) + `_glow.png`(흰 실루엣 7px 넓히고 7px 흐림). **명암을 면에만 굽기**(물들어도 남음): 위 1.04 → 아래 .62, 왼쪽 위 빛 경사(밝은 쪽 .6, 어두운 쪽은 .3 배만 — 처음엔 테두리와 붙어 검게 두꺼워 보였음), 상아 결 ±3%. 가져오기 Sprite·밉맵 없음·CompressedHQ·최대 256(MCP).
+  - 코드: `InscriptionConfig` 에 glyphChars/glyphs/glyphGlows/glyphCap/glyphPad/glyphGlow/glyphGlowFlash. `GameUI.Inscription.cs`: 낱말 글자가 모두 그림에 있으면 `DrawGlyphs`(글자마다 `Slots.uxml` `inscription-glyph` = 후광 실루엣(후광 색 × glyphGlow, 찍힌 순간 1 + glyphGlowFlash × flash 로 커짐) + 글자 그림(면 색, 빛 훑기 자리 흰색 쪽)), 글꼴 Label 층(halo, shade, face, upper)은 숨김. 아니면 예전 Dosis 글꼴. 빛무리(aura)·가로줄·찍힘·떠오름은 그대로. `InscriptionPose.flash` 추가. USS `.inscription-glyphs/.inscription-glyph/.inscription-glyph-layer`.
+  - 데이터(MCP, 씬 저장): glyphChars "ABCDEGILMNPRSTUVX", 그림 17 + 후광 17, glyphCap .727(128/176), glyphPad .125(22/176), glyphGlow .8, glyphGlowFlash .35. size 34·spacing .1 은 그대로.
+  - 확인 `Temp/Shots/inscr27_glyph_t1.png`(찍힌 뒤, IRA·SUPERBIA·INVIDIA·ACEDIA), 확대 `inscr27_glyph_zoom.png`, 찍히는 순간 `inscr27_glyph_stamp.png`(2.6배여도 또렷). EditMode 92개 통과. 프로필 `Temp/profile_backup_glyph.json` 에서 되돌림.
 
 ## 26차 (2026-11-27) — 아래 대화창 (왼쪽 주인공 얼굴, 오른쪽 NPC 얼굴, 종이 상자) — 완료(커밋 eb42494)
 

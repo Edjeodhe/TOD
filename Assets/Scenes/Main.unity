@@ -40605,6 +40605,47 @@ MonoBehaviour:
       hiLift: 0.35
       aura: 0.55
       auraFlash: 0.8
+      glyphChars: ABCDEGILMNPRSTUVX
+      glyphs:
+      - {fileID: 21300000, guid: 1ccb7c02a8d01fe45a2d97b8ee69bb54, type: 3}
+      - {fileID: 21300000, guid: f1b51ad1e267e57469fb8a8d839a577c, type: 3}
+      - {fileID: 21300000, guid: b4de2502b3b5787448882b5a71e2e350, type: 3}
+      - {fileID: 21300000, guid: 5d1db722828d47148bc3b1c9ac070a8b, type: 3}
+      - {fileID: 21300000, guid: efe492ceb9c80c744aa0dfd834e53c4b, type: 3}
+      - {fileID: 21300000, guid: 07eb5574b9a3b844288712d52e9a24d4, type: 3}
+      - {fileID: 21300000, guid: eaa9f9764557eb441b8e1e4c7a3d36f4, type: 3}
+      - {fileID: 21300000, guid: f04db446ac22fdf429b2a04c8155c57d, type: 3}
+      - {fileID: 21300000, guid: 13ae891355ba140479b52a1c7f827a47, type: 3}
+      - {fileID: 21300000, guid: 037849b6b169c2e429aea69b1973c5ed, type: 3}
+      - {fileID: 21300000, guid: df5453bd0e1969f48ae42339919259af, type: 3}
+      - {fileID: 21300000, guid: 4fd4b01ed117e484ab1e711d81b78606, type: 3}
+      - {fileID: 21300000, guid: 1aedc65ec9e6bfe49bc23655d3b91f91, type: 3}
+      - {fileID: 21300000, guid: 7e229fe1375bbc24f9de7518c1371f49, type: 3}
+      - {fileID: 21300000, guid: 4a17da049d97c9746af995e3d563e347, type: 3}
+      - {fileID: 21300000, guid: baf08fce43e28a2438c2f164eaeece6b, type: 3}
+      - {fileID: 21300000, guid: 492660898c10e524da5bb399074b1e69, type: 3}
+      glyphGlows:
+      - {fileID: 21300000, guid: bbb88e250acfe3c4abfba09c88b7a7b8, type: 3}
+      - {fileID: 21300000, guid: fa35f2bbedc085d479e1efe37cdac278, type: 3}
+      - {fileID: 21300000, guid: 9216ec69d77ae4142bb823f0ef54b95d, type: 3}
+      - {fileID: 21300000, guid: 477478afc507eb84194fd2320da099b5, type: 3}
+      - {fileID: 21300000, guid: 4cf893ab17783ac4fbe0232e761c6f6d, type: 3}
+      - {fileID: 21300000, guid: c3ce6d924ecce164193e8c9d70e483eb, type: 3}
+      - {fileID: 21300000, guid: 099f9cf5c69457848912c7c292bcbbad, type: 3}
+      - {fileID: 21300000, guid: ad15ec122ffb1cb4ab4fd5953aed22f1, type: 3}
+      - {fileID: 21300000, guid: 9a76065dc5137ec458368c594ef1e91a, type: 3}
+      - {fileID: 21300000, guid: ddce8635818108f44a00b43570ada47c, type: 3}
+      - {fileID: 21300000, guid: 83e1ab8685c4ad248bbcacc09d56bb99, type: 3}
+      - {fileID: 21300000, guid: b51df54afa6e46d4f9f7562e1ccacfad, type: 3}
+      - {fileID: 21300000, guid: 119ba53fcf89a0343bd1f4a0088fc4e0, type: 3}
+      - {fileID: 21300000, guid: 0149d75e67119a949b586022cc2c9422, type: 3}
+      - {fileID: 21300000, guid: 555c265e852f4af4ea9da06a2fdde31a, type: 3}
+      - {fileID: 21300000, guid: 2e537479f02cbd24aa5e85dbfddd2b30, type: 3}
+      - {fileID: 21300000, guid: 285f4de042b3d9840ba45510191489c9, type: 3}
+      glyphCap: 0.72727275
+      glyphPad: 0.125
+      glyphGlow: 0.8
+      glyphGlowFlash: 0.35
   needleVisual:
     flightLift: 15
     diveTime: 0.09

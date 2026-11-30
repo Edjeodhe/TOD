@@ -444,6 +444,14 @@ namespace TOD
         public float rule, ruleThick;         // 양옆 가로줄 길이 (글자 크기 배율), 굵기 (px)
         [Range(0, 1)] public float hiLift;    // 금속 두 톤: 글자 위쪽 절반을 흰색 쪽으로 이만큼 밝게
         public float aura, auraFlash;         // 뒤 빛무리(soft_disc, 후광 색) 세기, 찍힌 순간 더 세지는 배율
+        [Header("27차 그림 글꼴 (tools/bake_latin_glyphs.py, Assets/sprites/latin). 비우거나 글자가 없으면 Dosis 글꼴로")]
+        public string glyphChars;             // 그림이 있는 글자 (예: "ABCDEGILMNPRSTUVX"), glyphs · glyphGlows 와 같은 순서
+        public Sprite[] glyphs;               // 글자 그림 (흰 면 + 얇은 어두운 테두리, 면 색으로 물듦)
+        public Sprite[] glyphGlows;           // 같은 글자의 흐린 흰 실루엣 (후광 색으로 물듦)
+        public float glyphCap;                // 글자 키 / 그림 높이 (size 가 글자 키가 되게)
+        public float glyphPad;                // 그림 한쪽 옆 여백 / 그림 높이 (자간에서 뺀다)
+        [Range(0, 1)] public float glyphGlow; // 후광 세기
+        public float glyphGlowFlash;          // 찍힌 순간 후광이 커지는 배율
     }
 
     // 결박 당기기: 같은 적 하나에 실이 strands 가닥 이상 걸린 채 당기면 그 적에게 추가 피해 + 속성 연출.

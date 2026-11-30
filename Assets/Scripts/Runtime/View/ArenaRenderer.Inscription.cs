@@ -10,6 +10,7 @@ namespace TOD
         public float fontPx, scale, spacingPx, alpha;
         public Color face, hi, edge, glow, shade;     // 금속 면 아래(죄종 색) · 위쪽 밝은 띠 · 테두리 · 후광 · 아래 두께
         public float aura;                            // 뒤 빛무리 세기 (0~1)
+        public float flash;                           // 27차: 찍힌 순간 달궈짐 (1 → 0, 그림 글꼴 후광 크기)
         public float edgePx, glowPx, glowBlur, shadePx;
         public float sheen, sheenWidth, sheenPower;   // 빛 훑기 위치 (글자 0~1, 밖이면 없음), 폭, 세기
         public float rulePx, ruleThick;               // 양옆 가로줄 길이, 굵기 (모두 캔버스 px, 화면 px 는 받는 쪽이 바꿈)
@@ -68,7 +69,7 @@ namespace TOD
             {
                 fontPx = c.size, scale = scale, spacingPx = c.size * c.spacing * spread, alpha = alpha,
                 face = hot, hi = Color.Lerp(hot, Color.white, c.hiLift), edge = c.edge, glow = glow,
-                aura = Mathf.Clamp01(c.aura * (1 + flash * c.auraFlash)),
+                aura = Mathf.Clamp01(c.aura * (1 + flash * c.auraFlash)), flash = flash,
                 shade = new Color(face.r * c.shadeDark, face.g * c.shadeDark, face.b * c.shadeDark, 1),
                 edgePx = c.edgePx, glowPx = c.glowPx * (1 + flash * 1.4f), glowBlur = c.glowBlur * (1 + flash), shadePx = c.shadePx,
                 sheen = sheen, sheenWidth = c.sheenWidth, sheenPower = c.sheenPower,
