@@ -9,7 +9,7 @@ namespace TOD
     {
         // 캔버스 좌표에 글자를 띄운다 (매 프레임 다시 호출).
         void Label(string text, Vector2 canvas, float fontPx, Color fill, Color stroke, float strokePx, float scale, float rotationDeg, bool italic);
-        // 23차: 결박 당기기의 라틴어 죄종 글자 (Cinzel 로마 비문체, 금속 테두리 + 후광 + 빛 훑기). ArenaRenderer.Inscription.cs
+        // 23차: 결박 당기기의 라틴어 죄종 글자 (27차 Dosis 얇고 둥근 글꼴, 예전 Cinzel. 금속 테두리 + 후광 + 빛 훑기). ArenaRenderer.Inscription.cs
         void Inscription(string text, Vector2 canvas, in InscriptionPose pose);
     }
 

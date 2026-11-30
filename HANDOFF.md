@@ -108,6 +108,10 @@
 - [x] **대화창 단추 글자를 대화마다 (사용자 "모두 종료하기 말고 기능에 따라, 단추는 대화 뒤 상점 열리니 '상점 열기' 같이"):** `OpenTalk(이름, 얼굴, 줄, after, endLabel, endAction)`. 단추 = 바로 닫고 endAction(비우면 after). E 로 닫기는 그대로 after 만.
   - 상인 `merchant.talkEnd` "상점 열기"(→ 상점), 모이라 `hub.moiraTalkEnd` "운명 카드 보기"(→ 카드 창), 도박 인형 제안 `NpcDef.offerButton` "받아들이기"(→ `TalkNpcRun` 한 번 더 = 체력 걸고 받음, E 로 닫으면 예전처럼 안 받음). 나머지(수녀·쥐·유령, 이미 받은 뒤, 재봉실 선물)는 기본 `talk.nextHint` "종료하기". 데이터 MCP, 씬 저장.
   - 확인(플레이, 리플렉션): 상인 단추 글자 "상점 열기" → 누르면 닫히고 상점 실행, 제안 단추 "받아들이기" → E 로 닫으면 안 받고 단추면 받음, 기본 "종료하기". 캡처 `Temp/Shots/talk27_moira_btn.png`. EditMode 92개 통과. 프로필 `Temp/profile_backup_27b.json` 과 같음.
+- [x] **결박 당기기 라틴어 글자 가독성 (사용자 "스택 5개 우클릭 터트릴 때 글씨가 검은 부분이 많아 안 읽힘", "얇고 길쭉하고 동그란 폰트"):** 원인 = 어두운 테두리 `edgePx` 2.6(글자 크기 26 의 10%, UI Toolkit 외곽선은 안쪽도 먹음) + 그 아래 어두운 두께 층(3px 밀림, 같은 테두리)이 겹쳐 밝은 면이 가는 선만 남음.
+  - 글꼴: Cinzel Black → **Dosis SemiBold**(OFL, google/fonts `ofl/dosis/Dosis[wght].ttf` 를 fontTools 로 wght 600 고정). `Assets/Fonts/Dosis/`(ttf, OFL, README, `Dosis_SDF.asset` = Cinzel 과 같은 설정: 96pt, 패딩 12, SDFAA, 1024², 동적). `Main.uss .inscription-text` 만 바꿈. Cinzel 파일은 남겨 둠(이제 안 씀). 굵기 비교 400~700 은 세션 스크래치에서 봄, 600 을 고름(400·500 은 테두리·후광을 못 버팀).
+  - 데이터 `bind.title`(MCP, 씬 저장): size 26 → 34(Dosis 가 좁아서), edgePx 2.6 → .9, shadePx 3 → 1.4, shadeDark .33 → .55, edge (.09, .04, .03) → (.16, .07, .06).
+  - 확인: 전 `Temp/Shots/inscr27_before.png`, Cinzel 그대로 테두리만 줄인 판 `inscr27_try1.png`·`inscr27_compare.png`, Dosis + 옛 테두리(거의 검게 됨) `inscr27_dosis_raw.png`, 최종 `inscr27_dosis_t1.png`(IRA·SUPERBIA·INVIDIA·ACEDIA). 캡처는 결박 Fx 의 time/max 를 늘려 찍힌 뒤 .45 지점에 세움. EditMode 92개 통과. 프로필 `Temp/profile_backup_inscr.json` 에서 되돌림.
 
 ## 26차 (2026-11-27) — 아래 대화창 (왼쪽 주인공 얼굴, 오른쪽 NPC 얼굴, 종이 상자) — 완료(커밋 eb42494)
 

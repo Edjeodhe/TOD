@@ -420,7 +420,7 @@ namespace TOD
         public BindStyle style;
         public Color glow, color, core;       // 바깥 빛 · 몸통 · 가운데 심 (가산)
         [Range(0, 1)] public float cover = 1; // 실 덮개 세기 배율 (밝은 색은 다섯 가닥이 겹치면 하얗게 날아가므로 낮춘다)
-        public string text;                // 적 머리 위 글자 (23차: 라틴어 죄종 이름, 예 "IRA". Cinzel 로마 비문체)
+        public string text;                // 적 머리 위 글자 (23차: 라틴어 죄종 이름, 예 "IRA". 27차 Dosis 글꼴, 예전 Cinzel)
         public Color titleFill, titleGlow;    // 23차 그 글자의 금속 면 색 · 뒤 후광 색 (죄종 색)
     }
 

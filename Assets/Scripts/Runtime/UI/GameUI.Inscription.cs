@@ -1,6 +1,6 @@
 // 23차: 결박 당기기의 라틴어 죄종 글자 (IWorldText.Inscription). Slots.uxml 의 world-inscription 템플릿을 복제해 쓴다.
 // 한 글자 묶음 = 후광(죄종 빛, 굵은 외곽 + 번짐) · 아래 두께(어두운 단, 아래로 밀림) · 금속 면(죄종 색 + 어두운 쇠 테두리 + 빛 훑기) · 양옆 가로줄.
-// 글꼴은 Cinzel Black SDF (Assets/Fonts/Cinzel, OFL), 모양은 Main.uss .world-inscription.
+// 글꼴은 Dosis SemiBold SDF (Assets/Fonts/Dosis, OFL. 27차: 사용자 "얇고 길쭉하고 동그란 폰트", 예전 Cinzel Black), 모양은 Main.uss .world-inscription.
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;

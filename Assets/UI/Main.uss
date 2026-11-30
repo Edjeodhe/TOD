@@ -241,7 +241,7 @@ Button:disabled { opacity: 0.5; }
 .world-inscription { position: absolute; flex-direction: row; align-items: center; translate: -50% -50%; }
 .inscription-stack { margin: 0 10px; }
 .inscription-text {
-    -unity-font-definition: url("project://database/Assets/Fonts/Cinzel/Cinzel_SDF.asset");
+    -unity-font-definition: url("project://database/Assets/Fonts/Dosis/Dosis_SDF.asset");
     -unity-font-style: normal;
     -unity-text-align: middle-center;
     white-space: nowrap;

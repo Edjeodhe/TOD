@@ -1,6 +1,6 @@
 // 23차: 결박 당기기 때 적 머리 위에 찍히는 라틴어 죄종 글자 (IRA, ACEDIA, INVIDIA, GULA, LUXURIA, AVARITIA, SUPERBIA).
 // 크게 벌어진 글자가 가속하며 쾅 찍히고(자간이 모임), 하얗게 달궈졌다 죄종 색 금속으로 식고, 빛이 한 번 훑고, 양옆 가로줄이 뻗은 뒤 떠오르며 사라진다.
-// 수치는 db.bind.title, 색은 db.bind.looks[].titleFill · titleGlow. 글자는 GameUI(IWorldText.Inscription)가 Cinzel SDF 로 그린다.
+// 수치는 db.bind.title, 색은 db.bind.looks[].titleFill · titleGlow. 글자는 GameUI(IWorldText.Inscription)가 Dosis SDF 로 그린다 (27차, 예전 Cinzel).
 using UnityEngine;
 
 namespace TOD
