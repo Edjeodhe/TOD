@@ -707,8 +707,9 @@ Button:disabled { opacity: 0.5; }
 
 /* 25차 3부: 주인공 발밑 털실 칸 (left/top = 발밑 아래 가운데, GameUI.Minimap.cs) */
 .yarn-foot { position: absolute; flex-direction: row; align-items: center; translate: -50% 0; }
-.yarn-foot .yarn-pips { width: 120px; height: 9px; margin: 0; }
-.yarn-foot .yarn-pip { margin-right: 3px; border-width: 1.5px; border-radius: 2px; }
+/* 칸이 적으면 120px 을 나눠 채우고, 많으면(25칸까지) 칸마다 최소 7px 을 지켜 줄이 넓어짐 */
+.yarn-foot .yarn-pips { min-width: 120px; height: 9px; margin: 0; }
+.yarn-foot .yarn-pip { min-width: 7px; flex-shrink: 0; margin-right: 3px; border-width: 1.5px; border-radius: 2px; }
 
 /* 25차 3부: 경험치 바 바로 위 가운데 매듭 줄 */
 .knot-line {
