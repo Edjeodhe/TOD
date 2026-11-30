@@ -231,6 +231,7 @@ namespace TOD
         [Header("19차 모이라 (다락)")]
         public Sprite moiraPortrait;          // 26차: 아래 대화창 오른쪽 얼굴 (E → 한 줄 → 닫으면 카드 창). 비우면 예전처럼 바로 카드 창. 이름표는 moiraTitle
         public string moiraEyebrow, moiraTitle;
+        public string moiraTalkEnd;           // 27차: 대화창 단추 글자 (예: "운명 카드 보기"). 누르면 바로 카드 창. 비우면 talk.nextHint
         public string[] moiraLines;           // 말을 걸 때마다 무작위 한 줄
         public string moiraEmpty;             // 강화가 모두 끝났을 때
         public string pickRows, pickCols, pickExpand;        // 판 위 안내 (줄 고르기)

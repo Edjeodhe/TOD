@@ -1,6 +1,6 @@
 // 26차 아래 대화창 (GameUI 의 나머지 부분). 왼쪽 = 주인공 얼굴(듣는 쪽, 조금 어둡고 작게), 오른쪽 = 말하는 NPC 얼굴, 가운데 아래 = 종이 상자.
 // 열면 Opened = "talk" (overlay 의 dialog-talk). 글자는 한 자씩 찍히고, E(또는 상자 누르기)로 다 찍기 → 한 번 더 누르면 닫는다 (GameController.AdvanceTalk).
-// 27차: 얼굴이 상자 앞, 이름표는 NPC 얼굴의 보이는 왼쪽 끝에 붙임(스프라이트 Tight 외곽선으로 잼), '종료하기' 단추 = 바로 끝냄 (GameController.EndTalk).
+// 27차: 얼굴이 상자 앞, 이름표는 NPC 얼굴의 보이는 왼쪽 끝에 붙임(스프라이트 Tight 외곽선으로 잼), 단추 = 바로 끝내고 이어서 할 일 (GameController.EndTalk). 글자는 대화마다 ('상점 열기', '운명 카드 보기', '받아들이기', 기본 '종료하기').
 // 값은 GameDatabase.talk (TalkData.cs), 모양은 UI/Talk.uss.
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,7 +14,7 @@ namespace TOD
         Label talkText, talkName;
         Button talkEnd;
         TalkConfig talkCfg;
-        string talkLine, talkShown;
+        string talkLine, talkShown, talkEndLabel;
         float talkStart, talkCharTime;
         bool talkDone;
 
@@ -39,7 +39,8 @@ namespace TOD
         }
 
         // speaker = 이름표, face = NPC 얼굴, line = 할 말. defaultCharTime = talk.charTime 이 0 일 때 (npcs.charTime)
-        public void ShowTalk(TalkConfig c, float defaultCharTime, string speaker, Sprite face, string line)
+        // endLabel = 오른쪽 아래 단추 글자 (27차: 상인 '상점 열기' 등). 비우면 c.nextHint
+        public void ShowTalk(TalkConfig c, float defaultCharTime, string speaker, Sprite face, string line, string endLabel = null)
         {
             if (c == null || !EnsureTalk()) return;
             talkCfg = c;
@@ -53,6 +54,7 @@ namespace TOD
             if (c.paper != null) talkBox.style.backgroundImage = new StyleBackground(c.paper);
             if (c.nameTag != null) talkTag.style.backgroundImage = new StyleBackground(c.nameTag);
             talkName.text = speaker ?? "";
+            talkEndLabel = !string.IsNullOrEmpty(endLabel) ? endLabel : c.nextHint;
             Show(talkTag, !string.IsNullOrEmpty(speaker));
             ShowDialog("talk");
             TickTalk();
@@ -69,7 +71,7 @@ namespace TOD
             if (!talkDone && Mathf.FloorToInt(t / talkCharTime) + 1 >= talkLine.Length) talkDone = true;
             string text = talkDone ? talkLine : Typed(talkLine, Mathf.FloorToInt(t / talkCharTime) + 1);
             if (text != talkShown) { talkText.text = text; talkShown = text; }
-            if (talkEnd != null && !string.IsNullOrEmpty(c.nextHint) && talkEnd.text != c.nextHint) talkEnd.text = c.nextHint;
+            if (talkEnd != null && !string.IsNullOrEmpty(talkEndLabel) && talkEnd.text != talkEndLabel) talkEnd.text = talkEndLabel;
             PlaceTalkTag(c);
 
             // 얼굴이 아래에서 올라옴 (끝으로 갈수록 느리게), 말하는 동안 NPC 얼굴이 들썩임

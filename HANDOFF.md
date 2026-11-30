@@ -105,6 +105,9 @@
 - [x] **대화창 얼굴이 사각형으로 잘려 보임 (사용자 스크린샷, 상인):** ChatGPT 원본(1254²) 자체가 그림 끝에서 잘려 있었음(상인 왼쪽·위, 모이라·수녀 양옆·위, 쥐 오른쪽, 주인공 위). `tools/bake_portraits.py soften_cut_edges`: 끝 3px 띠에 그림이 20px 넘게 닿은 쪽만 골라, 그 가장자리 알파를 smoothstep 으로 0 까지 녹임(옆 폭 16%, 위 8%, 낮은 주파수 노이즈로 경계가 들쭉날쭉). 아래 끝은 화면 밖이라 그대로. 유령·인형은 안 닿아서 그대로. 옛 굽기 판 `art_src/portraits/baked_v26/`. 확인 `Temp/Shots/talk27_merchant_soft.png`. EditMode 92개 통과.
 - [x] **주인공 귀가 잘림 (사용자 "전체 이미지 다시 분석해서"):** 위 녹이기(8%)가 주인공 오른쪽 귀 꼭대기를 깎았음. 원본 a 는 그 귀만 위 끝에 원본 16px 만큼 잘려 있었음(b 도 3px 닿음). `bake_portraits.py top_caps/close_top`: 위 끝에 닿은 덩어리마다 위쪽 24줄의 양옆 윤곽을 2차 곡선으로 맞춰 위로 이어, 만나는 높이가 모두 `CAP_MAX` 24px 안이면 녹이지 않고 위에 여백을 붙여 그 곡선으로 꼭대기를 닫음(바깥 `INK_W` 10px = 위 끝 근처 가장 어두운 색, 안쪽 = 밝은 털 색, 바깥 1.5px 부드럽게). 많이 잘린 모자·두건(상인 54, 수녀 31, 모이라 61px)은 예전처럼 녹임. 확인 `Temp/Shots/talk27_hero_ears.png`. 확대해 보면 꼭대기가 살짝 뾰족함(게임 크기에서 약 7px).
 - [x] **얼굴 크기 줄임 (사용자 "캐릭터랑 NPC 사진 크기 좀 더 줄여"):** `Talk.uss` `.talk-face` 520 → 430px, bottom −20 → −10. 비는 자리만큼 글자 칸을 넓힘(상자 padding 70 310 50 230, 종료하기 단추 right 310). 확인 `Temp/Shots/talk27_smaller.png`.
+- [x] **대화창 단추 글자를 대화마다 (사용자 "모두 종료하기 말고 기능에 따라, 단추는 대화 뒤 상점 열리니 '상점 열기' 같이"):** `OpenTalk(이름, 얼굴, 줄, after, endLabel, endAction)`. 단추 = 바로 닫고 endAction(비우면 after). E 로 닫기는 그대로 after 만.
+  - 상인 `merchant.talkEnd` "상점 열기"(→ 상점), 모이라 `hub.moiraTalkEnd` "운명 카드 보기"(→ 카드 창), 도박 인형 제안 `NpcDef.offerButton` "받아들이기"(→ `TalkNpcRun` 한 번 더 = 체력 걸고 받음, E 로 닫으면 예전처럼 안 받음). 나머지(수녀·쥐·유령, 이미 받은 뒤, 재봉실 선물)는 기본 `talk.nextHint` "종료하기". 데이터 MCP, 씬 저장.
+  - 확인(플레이, 리플렉션): 상인 단추 글자 "상점 열기" → 누르면 닫히고 상점 실행, 제안 단추 "받아들이기" → E 로 닫으면 안 받고 단추면 받음, 기본 "종료하기". 캡처 `Temp/Shots/talk27_moira_btn.png`. EditMode 92개 통과. 프로필 `Temp/profile_backup_27b.json` 과 같음.
 
 ## 26차 (2026-11-27) — 아래 대화창 (왼쪽 주인공 얼굴, 오른쪽 NPC 얼굴, 종이 상자) — 완료(커밋 eb42494)
 

@@ -17,7 +17,7 @@ namespace TOD
 
         void InitNpcs()
         {
-            ui.DialogClosed += id => { if (id == "talk") { npcTalkUntil = Clock; talkAfter = null; } };   // 26차 대화창을 닫으면 말하기 자세도 끝
+            ui.DialogClosed += id => { if (id == "talk") { npcTalkUntil = Clock; talkAfter = null; talkEndAction = null; } };   // 26차 대화창을 닫으면 말하기 자세도 끝
             if (hub == null) return;
             hub.stationVisible = s => !HubView.IsNpc(s) || (Profile.npcMet != null && Profile.npcMet.Contains((int)HubView.NpcOf(s)));
             // 개발자 모드 'NPC 불러오기' (DevTools 의 id: blessing, gift, xp, gamble)
@@ -41,7 +41,8 @@ namespace TOD
         }
 
         // 26차: E 로 말을 걸면 아래 대화창 (얼굴이 없으면 예전처럼 머리 위 말풍선). 창이 열린 동안 NPC 는 말하기 자세
-        void NpcTalk(NpcKind kind, string line)
+        // endLabel/endAction = 단추 글자와 단추를 눌렀을 때 할 일 (도박 제안 = 받아들이기). 비우면 '종료하기'
+        void NpcTalk(NpcKind kind, string line, string endLabel = null, Action endAction = null)
         {
             if (string.IsNullOrEmpty(line)) return;
             NpcDef def = NpcCfg?.Get(kind);
@@ -50,17 +51,19 @@ namespace TOD
             npcLineKind = kind;
             npcTalkUntil = float.MaxValue;
             if (!string.IsNullOrEmpty(NpcCfg.talkSound)) sound.Play(NpcCfg.talkSound, .8f);
-            OpenTalk(def.name, def.portrait, line, null);
+            OpenTalk(def.name, def.portrait, line, null, endLabel, endAction);
         }
 
         // 26차 대화창 공용. after = E 로 끝까지 읽고 닫았을 때 이어서 할 일 (상인 = 상점, 모이라 = 카드 창). Esc 로 닫으면 안 한다
-        Action talkAfter;
+        // 27차: endLabel = 단추 글자 (그 대화가 이어지는 일: "상점 열기" 등, 비우면 talk.nextHint), endAction = 단추만의 할 일 (비우면 after)
+        Action talkAfter, talkEndAction;
 
-        bool OpenTalk(string speaker, Sprite face, string line, Action after)
+        bool OpenTalk(string speaker, Sprite face, string line, Action after, string endLabel = null, Action endAction = null)
         {
             if (db.talk == null || face == null || string.IsNullOrEmpty(line)) return false;
             talkAfter = after;
-            ui.ShowTalk(db.talk, NpcCfg != null && NpcCfg.charTime > 0 ? NpcCfg.charTime : .04f, speaker, face, line);
+            talkEndAction = endAction;
+            ui.ShowTalk(db.talk, NpcCfg != null && NpcCfg.charTime > 0 ? NpcCfg.charTime : .04f, speaker, face, line, endLabel);
             return true;
         }
 
@@ -74,12 +77,13 @@ namespace TOD
             after?.Invoke();
         }
 
-        // 27차 '종료하기' 단추: 찍히는 중이어도 바로 끝냄 (끝까지 읽은 것으로 쳐서 이어서 할 일도 함)
+        // 27차 대화창 단추 ('종료하기', '상점 열기' …): 찍히는 중이어도 바로 끝내고 이어서 할 일 (단추만의 할 일이 있으면 그것)
         public void EndTalk()
         {
             if (!ui.TalkOpen) return;
-            ui.FinishTalkTyping();
-            AdvanceTalk();
+            Action action = talkEndAction ?? talkAfter;
+            ui.CloseDialog();   // DialogClosed 가 둘 다 비운다
+            action?.Invoke();
         }
 
         void NpcNotice(NpcTalkResult result)
@@ -100,7 +104,9 @@ namespace TOD
             NpcDef def = Combat.NpcHere(Run);
             if (def == null) return;
             NpcTalkResult result = Combat.TalkNpc(Run);
-            NpcTalk(def.kind, result.line);
+            // 27차: 도박 제안이면 단추 = 받아들이기 (한 번 더 말 거는 것과 같음). E 로 닫으면 예전처럼 받지 않음
+            if (result.offer && !string.IsNullOrEmpty(def.offerButton)) NpcTalk(def.kind, result.line, def.offerButton, TalkNpcRun);
+            else NpcTalk(def.kind, result.line);
             NpcNotice(result);
             if (result.first) { Gear.Save(db, Profile); if (!string.IsNullOrEmpty(NpcCfg.metNotice)) ui.Say(string.Format(NpcCfg.metNotice, def.name)); }
         }

@@ -534,7 +534,7 @@ namespace TOD
             moiraLine = lines != null && lines.Length > 0 ? lines[Random.Range(0, lines.Length)] : null;
             if (Moira.FateRead(Profile)) moiraLine = FateSpeech() ?? moiraLine;   // 읽어 둔 운명이 있으면 그 암시를 다시
             // 26차: 얼굴이 있으면 그 한 줄을 아래 대화창으로 → E 로 닫으면 카드 창 (카드 창 위 한 줄은 비움)
-            if (OpenTalk(db.hub.moiraTitle, db.hub.moiraPortrait, moiraLine, () => OpenMoiraCards(""))) return;
+            if (OpenTalk(db.hub.moiraTitle, db.hub.moiraPortrait, moiraLine, () => OpenMoiraCards(""), db.hub.moiraTalkEnd)) return;
             OpenMoiraCards(moiraLine);
         }
 

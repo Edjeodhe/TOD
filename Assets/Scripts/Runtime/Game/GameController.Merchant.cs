@@ -39,7 +39,7 @@ namespace TOD
             {
                 string line = merchantTalk.Say(MerchantCue.Greet, Clock);
                 merchantTalk.Hush();
-                if (line != null && OpenTalk(c.talkName, c.portrait, line, openShop))
+                if (line != null && OpenTalk(c.talkName, c.portrait, line, openShop, c.talkEnd))
                 {
                     if (!string.IsNullOrEmpty(c.talkSound)) sound.Play(c.talkSound);
                     return;

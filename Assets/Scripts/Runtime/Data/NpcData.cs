@@ -46,6 +46,7 @@ namespace TOD
         public float hpCost;                  // 도박: 거는 체력 (최대 체력 비율)
         public string offerLine;              // 도박: 첫 E 의 제안 ({0} 거는 체력). 한 번 더 E 를 누르면 받아들인다
         public string offerNotice;            // 도박 제안 알림 ({0} 거는 체력)
+        public string offerButton;            // 27차: 제안 대화창 단추 글자 (예: "받아들이기"). 누르면 바로 받아들임 (E 로 닫으면 안 받음). 비우면 talk.nextHint
         public NpcReward[] rewards;           // 하나를 가중치로 고른다
 
         [Header("재봉실 (만난 뒤, 등반마다 한 번)")]

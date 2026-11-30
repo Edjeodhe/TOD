@@ -48,5 +48,6 @@ namespace TOD
         [Header("26차 아래 대화창 (E 로 말 걸면 인사 → 닫으면 상점)")]
         public Sprite portrait;               // 오른쪽 얼굴. 비우면 예전처럼 바로 상점 + 말풍선
         public string talkName;               // 이름표 (예: "단추")
+        public string talkEnd;                // 27차: 대화창 단추 글자 (예: "상점 열기"). 누르면 바로 상점. 비우면 talk.nextHint
     }
 }

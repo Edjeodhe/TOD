@@ -44125,6 +44125,7 @@ MonoBehaviour:
     moiraPortrait: {fileID: 21300000, guid: c4ccf99e91fd2f848a9bed433e2997c3, type: 3}
     moiraEyebrow: "\u2727  \uC608\uACAC\uC758 \uB2E4\uB77D"
     moiraTitle: "\uC608\uACAC\uAC00 \uBAA8\uC774\uB77C"
+    moiraTalkEnd: "\uC6B4\uBA85 \uCE74\uB4DC \uBCF4\uAE30"
     moiraLines:
     - "\uC5B4\uC11C \uC624\uB834, \uC791\uC740 \uC7AC\uBD09\uC0AC. \uB124 \uC2E4\uC774
       \uC5B4\uB514\uB85C \uBED7\uC744\uC9C0 \uAC19\uC774 \uBCFC\uAE4C?"
@@ -44407,6 +44408,7 @@ MonoBehaviour:
     blipEvery: 2
     portrait: {fileID: 21300000, guid: b58f976ca2a3da54fb620dd14d19645e, type: 3}
     talkName: "\uB2E8\uCD94"
+    talkEnd: "\uC0C1\uC810 \uC5F4\uAE30"
   messages:
     awaken: "\uAC01\uC131! \uC2E4 \uD53C\uD574 +20%"
     frenzy: "\uD3ED\uC8FC! \uC774\uB3D9\uACFC \uCDA9\uC804\uC774 \uB290\uB824\uC9D1\uB2C8\uB2E4"
@@ -45911,6 +45913,7 @@ MonoBehaviour:
       hpCost: 0
       offerLine: 
       offerNotice: 
+      offerButton: 
       rewards:
       - kind: 0
         weight: 1
@@ -46031,6 +46034,7 @@ MonoBehaviour:
       hpCost: 0
       offerLine: 
       offerNotice: 
+      offerButton: 
       rewards:
       - kind: 1
         weight: 1
@@ -46085,6 +46089,7 @@ MonoBehaviour:
       hpCost: 0
       offerLine: 
       offerNotice: 
+      offerButton: 
       rewards:
       - kind: 2
         weight: 1
@@ -46143,6 +46148,7 @@ MonoBehaviour:
         \uBCFC\uB798? \uD55C \uBC88 \uB354 \uB9D0\uC744 \uAC78\uBA74 \uAD74\uB9B4\uAC8C!"
       offerNotice: "\uD55C \uBC88 \uB354 \uB9D0\uC744 \uAC78\uBA74 \uCCB4\uB825 {0}\uC744
         \uAC78\uACE0 \uC8FC\uC0AC\uC704\uB97C \uAD74\uB9BD\uB2C8\uB2E4"
+      offerButton: "\uBC1B\uC544\uB4E4\uC774\uAE30"
       rewards:
       - kind: 0
         weight: 3
