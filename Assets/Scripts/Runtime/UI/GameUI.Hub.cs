@@ -1,5 +1,5 @@
 // 15차 재봉실 허브: 시설 꼬리표와 상인 단추 창 (GameUI 의 나머지 부분). 19차: 단추 창 = 챙기기, 들고 갈 수 늘리기 메뉴.
-// 구조는 Main.uxml(lobby 의 hub-prompt, hub-hint, overlay 의 dialog-hubshop), 가격 띠는 HubSlots.uxml 템플릿, 모양은 Hub.uss.
+// 구조는 Main.uxml(lobby 의 hub-prompt, overlay 의 dialog-hubshop), 가격 띠는 HubSlots.uxml 템플릿, 모양은 Hub.uss.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -22,7 +22,6 @@ namespace TOD
             root.Q<Button>("close-hubshop")?.RegisterCallback<ClickEvent>(_ => CloseDialog());
             root.Q<Button>("close-hubpack")?.RegisterCallback<ClickEvent>(_ => CloseDialog());
             root.Q<Button>("hubpack-board")?.RegisterCallback<ClickEvent>(_ => packBoard?.Invoke());
-            if (db.hub != null) Text(root, "hub-hint", Settings.Relabel(db.hub.hint ?? ""));
             InitMerchant();   // 16차 상인 말풍선 (GameUI.Merchant.cs)
         }
 

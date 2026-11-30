@@ -16,7 +16,6 @@ namespace TOD
         readonly Dictionary<KeyAction, Button> bindButtons = new();
         readonly List<(Label label, string text)> keyedLabels = new();
         string settingsTab = "sound";
-        string hubRoomHint;
         KeyAction? listening;
         int capturedFrame = -1;
 
@@ -111,7 +110,6 @@ namespace TOD
             if (s == null || root == null) return;
             SettingsConfig c = db.settings;
             foreach (var (label, text) in keyedLabels) label.text = Settings.Relabel(text);
-            if (db.hub != null) Text(root, "hub-hint", Settings.Relabel(hubRoomHint ?? db.hub.hint ?? ""));
             if (hudPotions != null) for (int i = 0; i < hudPotions.Count && i < 5; i++) { Label k = hudPotions[i].Q<Label>("key"); if (k != null) k.text = Settings.KeyName(KeyAction.Potion1 + i); }
             if (settingsDialog == null) return;
 

@@ -139,10 +139,6 @@
                     <ui:Label name="hub-prompt-text" class="hub-prompt-text" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement class="hub-bottom" picking-mode="Ignore">
-                <ui:Label name="hub-hint" class="hub-hint" picking-mode="Ignore" />
-                <ui:Label name="best-record" text="◇ 최고 기록  미기록" class="record hub-record" picking-mode="Ignore" />
-            </ui:VisualElement>
             <ui:VisualElement class="hub-menu">
                 <ui:Button name="start" text="Enter  등반 시작" class="primary start-button hub-start" />
                 <ui:Button name="open-attic" text="예견의 다락" class="hidden" />

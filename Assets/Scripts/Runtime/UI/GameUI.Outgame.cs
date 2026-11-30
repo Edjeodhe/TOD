@@ -83,14 +83,12 @@ namespace TOD
         // 다락 방의 실궤에서 연 강화 창: 방이 뒤에 비치게 배경 그림을 걷고 옅은 그늘만 깐다 (Outgame.uss .attic.over-room)
         public void SetAtticOverRoom(bool over) => attic?.EnableInClassList("over-room", over);
 
-        // 위 띠 방 이름과 아래 안내를 지금 방 것으로
+        // 위 띠 방 이름을 지금 방 것으로 (아래 안내 줄은 27차에 뺌)
         public void SetHubRoom(HubRoom room)
         {
             if (room == null || lobby == null) return;
             if (!string.IsNullOrEmpty(room.title)) lobby.Q<Label>(className: "brand-name").text = room.title;
             if (!string.IsNullOrEmpty(room.subtitle)) lobby.Q<Label>(className: "brand-sub").text = room.subtitle;
-            hubRoomHint = room.hint ?? "";
-            Text(root, "hub-hint", Settings.Relabel(hubRoomHint));   // 24차: 바꾼 키 이름
         }
 
         // 화면이 half 초 동안 어두워졌다가 → mid → half 초 동안 밝아진다. 어두운 판이 없으면 바로 mid.

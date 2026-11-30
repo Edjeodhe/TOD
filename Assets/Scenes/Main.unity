@@ -46265,7 +46265,7 @@ MonoBehaviour:
     talkBob: 6
     talkBobSpeed: 3.2
     nextHint: "\uC885\uB8CC\uD558\uAE30"
-    tagOverlap: 18
+    tagOverlap: 40
   settings:
     saveKey: TOD.settings.v1
     master: 1

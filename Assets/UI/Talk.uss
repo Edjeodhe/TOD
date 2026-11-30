@@ -4,7 +4,7 @@
 .overlay.talking { background-color: rgba(14, 8, 11, 0); justify-content: flex-end; }
 
 /* 대화 중에는 아래쪽 HUD (미니맵, 재봉실 아래 줄·등반 단추, 경험치 바, 포션 칸, 매듭 줄, 조작 안내) 를 숨긴다. root 의 talk-open 은 GameUI.ShowDialog */
-.talk-open .minimap, .talk-open .hub-bottom, .talk-open .hub-menu, .talk-open .hub-prompt,
+.talk-open .minimap, .talk-open .hub-menu, .talk-open .hub-prompt,
 .talk-open .exp-bar, .talk-open .potion-bar, .talk-open .knot-line, .talk-open .controls-hint, .talk-open .yarn-foot { display: none; }
 
 /* 보상 알림은 상자 위로 */
@@ -16,7 +16,7 @@
 
 /* 얼굴: 27차부터 상자 앞에 섬 (Main.uxml 에서 상자 뒤 순서). 흉상 아래 잘린 선은 화면 밖(bottom 음수)으로 */
 .talk-face {
-    position: absolute; bottom: -20px; width: 520px; height: 520px;
+    position: absolute; bottom: -10px; width: 430px; height: 430px;   /* 27차: 사용자 '더 줄여' 520 → 430 */
     -unity-background-scale-mode: scale-to-fit;
     transform-origin: 50% 100%;
 }
@@ -27,7 +27,7 @@
    글자는 두 얼굴 사이에만 (좌우 padding 이 얼굴 폭을 비움) */
 .talk-box {
     position: absolute; left: 230px; right: 230px; bottom: 30px; height: 260px;
-    padding: 70px 380px 50px 300px;
+    padding: 70px 310px 50px 230px;
     background-image: url("project://database/Assets/UI/Paper/talk_box.png");
     -unity-slice-left: 180; -unity-slice-right: 110; -unity-slice-top: 100; -unity-slice-bottom: 100;
     -unity-slice-scale: 0.62px;
@@ -38,7 +38,7 @@
 }
 /* 종료하기 단추: 글자 칸 오른쪽 아래 (NPC 얼굴 왼쪽). 모양은 Main.uss Button + .primary, 여기서는 작게 */
 .talk-end {
-    position: absolute; right: 380px; bottom: 34px;
+    position: absolute; right: 310px; bottom: 34px;
     min-height: 44px; padding: 6px 26px 8px 26px; font-size: 21px;
 }
 

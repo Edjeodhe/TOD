@@ -96,11 +96,15 @@
 - 남은 것(사람 손맛): 대화창 글자 속도, 대시 칸 터짐 속도, 교만·시기 cap .9, 식탐 허기 속도·색욕 시야.
 - [x] **대화창 다듬기 (사용자 스크린샷: "캐릭터가 대화창보다 앞으로, 이름은 얼굴 바로 왼쪽에, 'E 닫기' 말고 박스 있는 '종료하기'", "주인공 좀 더 왼쪽"):**
   - `Main.uxml` dialog-talk 순서를 상자 → 이름표 → 주인공 얼굴 → NPC 얼굴로(나중 것이 앞). `Talk.uss`: 얼굴 520px, `bottom: -20px`(흉상 아래 잘린 선은 화면 밖), 주인공 `left: 10px`, NPC `right: 100px`. 글자는 두 얼굴 사이만(상자 padding 70 380 50 300).
-  - 이름표: `GameUI.Talk.cs PlaceTalkTag` 가 매 프레임 이름표 오른쪽 끝을 NPC 얼굴의 **보이는** 왼쪽 끝(이름표 높이 띠에서, 스프라이트 Tight 메시 외곽선으로 잼, 그림별 캐시)에 붙임. 얼굴마다 옆 여백이 달라서(수녀·유령은 약 100px 안쪽) 고정값이 아님. 데이터 `talk.tagOverlap` 18(이름표가 얼굴 밑으로 파고드는 폭).
+  - 이름표: `GameUI.Talk.cs PlaceTalkTag` 가 매 프레임 이름표 오른쪽 끝을 NPC 얼굴의 **보이는** 왼쪽 끝(이름표 높이 띠에서, 스프라이트 Tight 메시 외곽선으로 잼, 그림별 캐시)에 붙임. 얼굴마다 옆 여백이 달라서(수녀·유령은 약 100px 안쪽) 고정값이 아님. 데이터 `talk.tagOverlap` 40(이름표가 얼굴 밑으로 파고드는 폭, 처음 18 → 가장자리를 녹인 얼굴에서 틈이 보여 40).
   - 안내 글자 `talk-hint` → 종이 단추 `talk-end`(Main.uss Button + `.primary`, 작게). 글자 = 데이터 `talk.nextHint` "종료하기"(MCP, 씬 저장). 누르면 `GameController.EndTalk` = 찍히는 중이어도 바로 끝내고 이어서 할 일(상인 상점, 모이라 카드)도 함. 상자를 눌러도 단추 위면 무시(두 번 넘기기 방지). E 는 그대로(다 찍기 → 닫기). `TalkConfig.skipHint` 지움(안 씀).
   - 확인 `Temp/Shots/talk27_rat.png`(쥐, 주인공 왼쪽으로 민 뒤), `talk27_nun.png`(수녀, 이름표가 두건에 붙음). 단추 클릭 → 닫힘, 찍는 중 EndTalk → 닫힘 + after 실행. EditMode 92개 통과. 프로필 `Temp/profile_backup_talk27.json` 과 같음.
   - 주의: 플레이 중 `refresh_unity` 로 도메인 리로드가 일어나면 GameController 상태가 날아가 재봉실 화면이 파편 0 으로 보임(저장된 프로필은 멀쩡). 플레이를 껐다 켜면 됨.
   - 남은 것: 21:9 에서 글자 칸이 아주 넓음(그대로 둠). 한국어 줄바꿈이 낱자 단위라 낱말 중간에서 끊길 수 있음("단추를 모아 / 둘게").
+- [x] **재봉실 아래 안내 줄 뺌 (사용자 "이거 제거"):** 'WASD 걷기 · Space 대시 · E 살펴보기 · V 재봉 상자 · Enter 바로 등반' 종이 띠와 '◇ 최고 기록' 줄. `Main.uxml` `hub-bottom`(hub-hint, best-record), `Hub.uss` `.hub-bottom/.hub-hint/.hub-record`, 코드의 `Text(root, "hub-hint"/"best-record")` 와 `hubRoomHint` 지움. 데이터 `hub.hint`, `HubRoom.hint`, `ui.bestRecord/bestNone` 은 씬에 남아 있지만 이제 안 씀. 확인 `Temp/Shots/hub27_nobottom.png`.
+- [x] **대화창 얼굴이 사각형으로 잘려 보임 (사용자 스크린샷, 상인):** ChatGPT 원본(1254²) 자체가 그림 끝에서 잘려 있었음(상인 왼쪽·위, 모이라·수녀 양옆·위, 쥐 오른쪽, 주인공 위). `tools/bake_portraits.py soften_cut_edges`: 끝 3px 띠에 그림이 20px 넘게 닿은 쪽만 골라, 그 가장자리 알파를 smoothstep 으로 0 까지 녹임(옆 폭 16%, 위 8%, 낮은 주파수 노이즈로 경계가 들쭉날쭉). 아래 끝은 화면 밖이라 그대로. 유령·인형은 안 닿아서 그대로. 옛 굽기 판 `art_src/portraits/baked_v26/`. 확인 `Temp/Shots/talk27_merchant_soft.png`. EditMode 92개 통과.
+- [x] **주인공 귀가 잘림 (사용자 "전체 이미지 다시 분석해서"):** 위 녹이기(8%)가 주인공 오른쪽 귀 꼭대기를 깎았음. 원본 a 는 그 귀만 위 끝에 원본 16px 만큼 잘려 있었음(b 도 3px 닿음). `bake_portraits.py top_caps/close_top`: 위 끝에 닿은 덩어리마다 위쪽 24줄의 양옆 윤곽을 2차 곡선으로 맞춰 위로 이어, 만나는 높이가 모두 `CAP_MAX` 24px 안이면 녹이지 않고 위에 여백을 붙여 그 곡선으로 꼭대기를 닫음(바깥 `INK_W` 10px = 위 끝 근처 가장 어두운 색, 안쪽 = 밝은 털 색, 바깥 1.5px 부드럽게). 많이 잘린 모자·두건(상인 54, 수녀 31, 모이라 61px)은 예전처럼 녹임. 확인 `Temp/Shots/talk27_hero_ears.png`. 확대해 보면 꼭대기가 살짝 뾰족함(게임 크기에서 약 7px).
+- [x] **얼굴 크기 줄임 (사용자 "캐릭터랑 NPC 사진 크기 좀 더 줄여"):** `Talk.uss` `.talk-face` 520 → 430px, bottom −20 → −10. 비는 자리만큼 글자 칸을 넓힘(상자 padding 70 310 50 230, 종료하기 단추 right 310). 확인 `Temp/Shots/talk27_smaller.png`.
 
 ## 26차 (2026-11-27) — 아래 대화창 (왼쪽 주인공 얼굴, 오른쪽 NPC 얼굴, 종이 상자) — 완료(커밋 eb42494)
 

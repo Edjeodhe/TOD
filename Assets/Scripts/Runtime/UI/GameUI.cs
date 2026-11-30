@@ -222,7 +222,6 @@ namespace TOD
             Text(root, "meta-shards", profile.shards.ToString());
             UpdateHudShards(profile);   // 23차: 전투 HUD 일시정지 버튼 아래 (GameUI.BossDev.cs)
             Text(root, "attic-shards", profile.shards.ToString());   // 17차: 실궤 창 종이 오른쪽 위
-            Text(root, "best-record", $"◇ 최고 기록  {(profile.best > 0 ? string.Format(T.bestRecord, profile.best) : T.bestNone)}");
         }
 
         public void UpdateHud(RunState r, Combat combat)

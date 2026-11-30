@@ -28,17 +28,7 @@
     -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset");
 }
 
-/* 아래 안내 줄 */
-.hub-bottom { position: absolute; left: 0; right: 0; bottom: 26px; align-items: center; }
-.hub-hint {
-    padding: 10px 38px 12px 38px; color: #f3e2c8; font-size: 18px;
-    -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset");
-    -unity-text-outline-width: 1px; -unity-text-outline-color: #1a1013;
-    background-image: url("project://database/Assets/UI/Paper/panel_dark.png");
-    -unity-slice-left: 64; -unity-slice-right: 64; -unity-slice-top: 64; -unity-slice-bottom: 64;
-    -unity-slice-scale: 0.35px;
-}
-.hub-record { margin-top: 8px; color: #d6c3a6; -unity-text-outline-width: 1px; -unity-text-outline-color: #1a1013; }
+/* 아래 안내 줄 (조작 안내 + 최고 기록) 은 27차에 뺌 (사용자 "이거 제거") */
 
 /* 오른쪽 아래 등반 버튼 (Enter 와 같음) */
 .hub-menu { position: absolute; right: 40px; bottom: 30px; }
