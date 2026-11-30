@@ -79,12 +79,12 @@ namespace TOD
             hint.style.translate = new Translate(0, (1 - Mathf.Clamp01(a)) * 10);
         }
 
+        // 27차: 암시 아래 줄은 내가 받는 효과만 ("받는 피해 +25%"). 날씨 이름은 화면 위 상시 표시에만
         string WeatherLine(RunState r)
         {
             FloorWeather w = game.Combat?.Weather(r);
             string text = game.Combat?.WeatherText(r);
-            if (w == null || text == null) return null;
-            return string.IsNullOrEmpty(w.name) ? text : $"{w.name} — {text}";
+            return w == null ? null : text;
         }
 
         // 24차 층 날씨 상시 표시 (전투 화면에서만, 날씨가 있는 층)

@@ -5,14 +5,13 @@
 }
 .hidden { display: none; }
 
-.floor-hint { position: absolute; left: 0; right: 0; top: 36%; align-items: center; }
+/* 27차: 사용자 "검은 박스 없애고 더 위로" — 바탕 상자를 빼고(외곽선·그림자로 읽힘) 주인공 머리 위로 (36% → 22%, 주인공 머리 위 대시 칸과 안 붙게) */
+.floor-hint { position: absolute; left: 0; right: 0; top: 22%; align-items: center; }
 .floor-hint-text {
     font-size: 34px; color: #f3e2c8; -unity-text-align: middle-center;
-    -unity-text-outline-width: 1.5px; -unity-text-outline-color: #120a0d;
-    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.85);
+    -unity-text-outline-width: 2px; -unity-text-outline-color: #120a0d;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95);
     padding: 10px 40px 12px 40px;
-    background-color: rgba(12, 7, 9, 0.55);
-    border-radius: 6px;
 }
 
 /* 상태 패널(왼쪽 위) 바로 아래. 아래쪽은 조작 안내와 경험치 줄이 덮는다 */
