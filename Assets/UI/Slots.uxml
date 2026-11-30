@@ -32,6 +32,7 @@
     <ui:VisualElement name="inscription-glyph" class="inscription-glyph" picking-mode="Ignore">
         <ui:VisualElement name="glow" class="inscription-glyph-layer" picking-mode="Ignore" />
         <ui:VisualElement name="face" class="inscription-glyph-layer" picking-mode="Ignore" />
+        <ui:VisualElement name="hi" class="inscription-glyph-layer" picking-mode="Ignore" />
     </ui:VisualElement>
     <!-- 재봉 상자 퍼즐 한 칸 그림: 종이 · 잉크(레전더리는 금박) 테두리(둘 다 Puzzle.uss 의 k{n} 마스크) · 아이템 슬롯(눌린 홈 + 모서리 땀) · 바깥 변 바늘땀 · 장식 · 세트 매듭 · 반짝임 -->
     <ui:VisualElement name="piece-tile" class="piece-tile" picking-mode="Ignore">

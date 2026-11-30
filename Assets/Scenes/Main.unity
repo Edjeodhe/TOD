@@ -40490,6 +40490,24 @@ MonoBehaviour:
       text: VINCULUM
       titleFill: {r: 1, g: 0.92156863, b: 0.6901961, a: 1}
       titleGlow: {r: 0.84705883, g: 0.6431373, b: 0.21176471, a: 1}
+      titleGlyphs:
+      - {fileID: 21300000, guid: 080c04f5a01a7d74a895bc39ea96af4c, type: 3}
+      - {fileID: 21300000, guid: 11be324434a499446abadd75f32472e2, type: 3}
+      - {fileID: 21300000, guid: bb3ef628b132a30478fff3f3f8a04018, type: 3}
+      - {fileID: 21300000, guid: 481516f135d64c84882d2bf587a9f299, type: 3}
+      - {fileID: 21300000, guid: b0cfafebf57276a479635073aeeeb0f1, type: 3}
+      - {fileID: 21300000, guid: 0d44a6e92ca9f8f45a507c0e76b68f2e, type: 3}
+      - {fileID: 21300000, guid: 5ffe0f5bbf38f234aa5e43282872c487, type: 3}
+      - {fileID: 21300000, guid: 00f5709249d49ed43a7b5ca6aa09499d, type: 3}
+      - {fileID: 21300000, guid: 0e47099efa41d53438a205468ecb237e, type: 3}
+      - {fileID: 21300000, guid: ad5972e9eb8f4eb40ba106b4b879e832, type: 3}
+      - {fileID: 21300000, guid: 1395d277c0fe9f94bbe99b18550656ad, type: 3}
+      - {fileID: 21300000, guid: 876ae1d4afa785744ba8d097f6abae3a, type: 3}
+      - {fileID: 21300000, guid: bb3525a54b4f48b43bd612699d034239, type: 3}
+      - {fileID: 21300000, guid: 23818be3817e32843bb2782411411844, type: 3}
+      - {fileID: 21300000, guid: 43d50aa87ff4f48459876d21c873b953, type: 3}
+      - {fileID: 21300000, guid: 0a19596f01b0b9c478a2b9c45e752da1, type: 3}
+      - {fileID: 21300000, guid: 01f755fa67d102d4b83b1366690f93da, type: 3}
     - style: 1
       glow: {r: 1, g: 0.35, b: 0.05, a: 1}
       color: {r: 1, g: 0.55, b: 0.12, a: 1}
@@ -40498,6 +40516,7 @@ MonoBehaviour:
       text: 
       titleFill: {r: 0, g: 0, b: 0, a: 0}
       titleGlow: {r: 0, g: 0, b: 0, a: 0}
+      titleGlyphs: []
     - style: 2
       glow: {r: 1, g: 0.8, b: 0.2, a: 1}
       color: {r: 1, g: 0.96, b: 0.6, a: 1}
@@ -40506,6 +40525,7 @@ MonoBehaviour:
       text: 
       titleFill: {r: 0, g: 0, b: 0, a: 0}
       titleGlow: {r: 0, g: 0, b: 0, a: 0}
+      titleGlyphs: []
     - style: 3
       glow: {r: 0.35, g: 0.8, b: 1, a: 1}
       color: {r: 0.7, g: 0.95, b: 1, a: 1}
@@ -40514,6 +40534,7 @@ MonoBehaviour:
       text: 
       titleFill: {r: 0, g: 0, b: 0, a: 0}
       titleGlow: {r: 0, g: 0, b: 0, a: 0}
+      titleGlyphs: []
     - style: 4
       glow: {r: 0.4509804, g: 0.14901961, b: 0.7490196, a: 1}
       color: {r: 0.61960787, g: 0.3019608, b: 0.9490196, a: 1}
@@ -40522,6 +40543,7 @@ MonoBehaviour:
       text: 
       titleFill: {r: 0, g: 0, b: 0, a: 0}
       titleGlow: {r: 0, g: 0, b: 0, a: 0}
+      titleGlyphs: []
     - style: 5
       glow: {r: 0.8, g: 0.050980393, b: 0.101960786, a: 1}
       color: {r: 0.9490196, g: 0.14901961, b: 0.18039216, a: 1}
@@ -40530,6 +40552,7 @@ MonoBehaviour:
       text: 
       titleFill: {r: 0, g: 0, b: 0, a: 0}
       titleGlow: {r: 0, g: 0, b: 0, a: 0}
+      titleGlyphs: []
     - style: 6
       glow: {r: 0.54901963, g: 0.9490196, b: 0.8, a: 1}
       color: {r: 0.8, g: 1, b: 0.92156863, a: 1}
@@ -40538,6 +40561,7 @@ MonoBehaviour:
       text: 
       titleFill: {r: 0, g: 0, b: 0, a: 0}
       titleGlow: {r: 0, g: 0, b: 0, a: 0}
+      titleGlyphs: []
     - style: 7
       glow: {r: 0.4509804, g: 0.9019608, b: 0.14901961, a: 1}
       color: {r: 0.6509804, g: 1, b: 0.3019608, a: 1}
@@ -40546,6 +40570,7 @@ MonoBehaviour:
       text: 
       titleFill: {r: 0, g: 0, b: 0, a: 0}
       titleGlow: {r: 0, g: 0, b: 0, a: 0}
+      titleGlyphs: []
     - style: 8
       glow: {r: 0.663, g: 0.15300001, b: 0.15300001, a: 1}
       color: {r: 0.56909996, g: 0.2121, b: 0.2121, a: 1}
@@ -40554,6 +40579,24 @@ MonoBehaviour:
       text: IRA
       titleFill: {r: 1, g: 0.3529412, b: 0.23529412, a: 1}
       titleGlow: {r: 0.8156863, g: 0.078431375, b: 0.11764706, a: 1}
+      titleGlyphs:
+      - {fileID: 21300000, guid: cd5b90df6d9613d418326fb05fd88407, type: 3}
+      - {fileID: 21300000, guid: 8b3b6e4724ab37b45984cf3c3dd17bed, type: 3}
+      - {fileID: 21300000, guid: c8b813ea170aa3c459c9d7948de6461a, type: 3}
+      - {fileID: 21300000, guid: 5ed6cf4962af48a459ac4eece82299ef, type: 3}
+      - {fileID: 21300000, guid: cc4c003791c55a94bb9458c323c985f9, type: 3}
+      - {fileID: 21300000, guid: f87b0c531a91ff3448ce3a60ba65f8d1, type: 3}
+      - {fileID: 21300000, guid: 05b33fb96c1dfc84b9e3eb46ff84ed50, type: 3}
+      - {fileID: 21300000, guid: 398c6ff20275b214c942deacf1c266c5, type: 3}
+      - {fileID: 21300000, guid: ce7beea4bcd300645a2b19762bb6dc83, type: 3}
+      - {fileID: 21300000, guid: e5bde56c87543b9469887558259048ce, type: 3}
+      - {fileID: 21300000, guid: ae8d7d6809f7461469e241105a316690, type: 3}
+      - {fileID: 21300000, guid: eb4b456609c36f241a1ca590815dec27, type: 3}
+      - {fileID: 21300000, guid: df88d496218986646bdc4a27649298e0, type: 3}
+      - {fileID: 21300000, guid: cb78e6803ce200948be25ad613cdb140, type: 3}
+      - {fileID: 21300000, guid: 6c7b4368bb626ce45adfc518c3065f43, type: 3}
+      - {fileID: 21300000, guid: 8cd79802f3634d84c908c0ccfe3a78fd, type: 3}
+      - {fileID: 21300000, guid: 1f0b8a39e99077248a1bb907e8f7f8ca, type: 3}
     - style: 9
       glow: {r: 0.29920003, g: 0.3808, b: 0.44880006, a: 1}
       color: {r: 0.2751, g: 0.32865, b: 0.373275, a: 1}
@@ -40562,6 +40605,24 @@ MonoBehaviour:
       text: ACEDIA
       titleFill: {r: 0.7058824, g: 0.8, b: 0.8862745, a: 1}
       titleGlow: {r: 0.29803923, g: 0.45490196, b: 0.6509804, a: 1}
+      titleGlyphs:
+      - {fileID: 21300000, guid: f73b6d08f46aa4c4eae7a40933396c1c, type: 3}
+      - {fileID: 21300000, guid: c54ba4bc66fabff4397894aad95fb761, type: 3}
+      - {fileID: 21300000, guid: 1139a9de48f50364d8641258bd58d6ed, type: 3}
+      - {fileID: 21300000, guid: bb805dc35c9d1ee49a6c06940ed5e034, type: 3}
+      - {fileID: 21300000, guid: ae004f5b7a777a94593338b333feac60, type: 3}
+      - {fileID: 21300000, guid: f33cc41443cd8f84cbcbd27598feab8e, type: 3}
+      - {fileID: 21300000, guid: ac44a47c3b64e5f4cbb5460793196e0a, type: 3}
+      - {fileID: 21300000, guid: 545390e4000b4e347a5d0a75c6b382ed, type: 3}
+      - {fileID: 21300000, guid: d9b917b3232f5ea47b0d4e27594fb2bc, type: 3}
+      - {fileID: 21300000, guid: 7cf5f112fa395744f884d29e251acb39, type: 3}
+      - {fileID: 21300000, guid: 2bdd203ece3ab25499add1445899d5c3, type: 3}
+      - {fileID: 21300000, guid: e559ac59cc446544aadfd5504cb8f6a9, type: 3}
+      - {fileID: 21300000, guid: fbd6984a8770d4d47a8c85b69b7102c6, type: 3}
+      - {fileID: 21300000, guid: e74a4dcce98683044bddacd1c1a0ee1d, type: 3}
+      - {fileID: 21300000, guid: ecf8da8642013b94781f2a86abccaf4e, type: 3}
+      - {fileID: 21300000, guid: 051ad972efcf0124fa4373bbe8db5576, type: 3}
+      - {fileID: 21300000, guid: ee821972e806d7d489392314929db86e, type: 3}
     - style: 10
       glow: {r: 0.408, g: 0.2635, b: 0.6715, a: 1}
       color: {r: 0.39059997, g: 0.28945, b: 0.57505, a: 1}
@@ -40570,6 +40631,24 @@ MonoBehaviour:
       text: SUPERBIA
       titleFill: {r: 0.7882353, g: 0.63529414, b: 1, a: 1}
       titleGlow: {r: 0.43137255, g: 0.21176471, b: 0.8156863, a: 1}
+      titleGlyphs:
+      - {fileID: 21300000, guid: 4873d7bcacb103b46852fc2a696a1ed8, type: 3}
+      - {fileID: 21300000, guid: 6b6b76b888d09f242ac0e31142941a01, type: 3}
+      - {fileID: 21300000, guid: a9505d766c8faa14dabe13b9f489a13f, type: 3}
+      - {fileID: 21300000, guid: 197d4153e1591094789b79998253769a, type: 3}
+      - {fileID: 21300000, guid: af266e64515677b40b3a8297c25db21d, type: 3}
+      - {fileID: 21300000, guid: d97fe79c1a40cf54c937fb5da0c48d87, type: 3}
+      - {fileID: 21300000, guid: b52f08bf1a362044480601d96a795ee1, type: 3}
+      - {fileID: 21300000, guid: 85b88e92b92f81847a4f0464c8aeae08, type: 3}
+      - {fileID: 21300000, guid: 2d974b1beea5b174e81187e62fb86786, type: 3}
+      - {fileID: 21300000, guid: 7785e7c41cecb3e47b7779befaf7b601, type: 3}
+      - {fileID: 21300000, guid: da05493968073e348a731f404f8aad45, type: 3}
+      - {fileID: 21300000, guid: 35341f5083dc3b544b49c543efbcf473, type: 3}
+      - {fileID: 21300000, guid: ba4745cca57fdd641832266f3e7420b5, type: 3}
+      - {fileID: 21300000, guid: 94620f625e7957548916cb524bbaad21, type: 3}
+      - {fileID: 21300000, guid: 708585c37bff84a49abba2f03b1c1c2f, type: 3}
+      - {fileID: 21300000, guid: 4209bad076ce6c84eb2ccb2197a0f59d, type: 3}
+      - {fileID: 21300000, guid: 3d757583e699c7f41adc1877a63dfa03, type: 3}
     - style: 11
       glow: {r: 0.7225, g: 0.5525, b: 0.1105, a: 1}
       color: {r: 0.61075, g: 0.49174997, b: 0.18235001, a: 1}
@@ -40578,6 +40657,24 @@ MonoBehaviour:
       text: AVARITIA
       titleFill: {r: 1, g: 0.84705883, b: 0.3764706, a: 1}
       titleGlow: {r: 0.7529412, g: 0.5568628, b: 0.0627451, a: 1}
+      titleGlyphs:
+      - {fileID: 21300000, guid: 0955d5e95926039449634318a584a2c0, type: 3}
+      - {fileID: 21300000, guid: 479ce212d0798814c9c99f548696389a, type: 3}
+      - {fileID: 21300000, guid: 5ea119a27fcf5d840809e18440ca868f, type: 3}
+      - {fileID: 21300000, guid: d5e59e78839af584a94b22215f54ad2c, type: 3}
+      - {fileID: 21300000, guid: ba6a89aafb1222340b069e082fa8bbdb, type: 3}
+      - {fileID: 21300000, guid: 82492fee90e106f458a82f7376d60fd9, type: 3}
+      - {fileID: 21300000, guid: 8790656b18ec6c84fbd3764063fa6107, type: 3}
+      - {fileID: 21300000, guid: 6e7cf1090fd14b148b344290573598ba, type: 3}
+      - {fileID: 21300000, guid: 21c23508c4a555c408edc2fd7d7ed7f5, type: 3}
+      - {fileID: 21300000, guid: 1a1493a693ce2124b8b2e726d1e20038, type: 3}
+      - {fileID: 21300000, guid: 3700830e9bb283146ba74bec5aa03fdc, type: 3}
+      - {fileID: 21300000, guid: 4705b67d3ca66f74f8df3ec9e44e76fd, type: 3}
+      - {fileID: 21300000, guid: 5a95b28f915856c41aad972977599d92, type: 3}
+      - {fileID: 21300000, guid: b5c0ac2ce32e3d04dadd2e702d9d67b5, type: 3}
+      - {fileID: 21300000, guid: 30e678abf70a6eb499f92998cd65b0d4, type: 3}
+      - {fileID: 21300000, guid: 5303dd631c094dc48a028a34e30d9e7a, type: 3}
+      - {fileID: 21300000, guid: c6ac40e5806f2224fa1f37d58ac797b1, type: 3}
     - style: 12
       glow: {r: 0.748, g: 0.408, b: 0.136, a: 1}
       color: {r: 0.6286, g: 0.39059997, b: 0.2002, a: 1}
@@ -40586,6 +40683,24 @@ MonoBehaviour:
       text: GULA
       titleFill: {r: 1, g: 0.65882355, b: 0.3137255, a: 1}
       titleGlow: {r: 0.7607843, g: 0.36862746, b: 0.07058824, a: 1}
+      titleGlyphs:
+      - {fileID: 21300000, guid: 76b32d6ce9e77fc4caf673540fb8c3f2, type: 3}
+      - {fileID: 21300000, guid: b57e5d96b7bd2324186c4bf82ee4720c, type: 3}
+      - {fileID: 21300000, guid: b30cd5044554fdc42935103a6ac9b9fb, type: 3}
+      - {fileID: 21300000, guid: 87979aa4a619b114ea3ad163e4c55b5e, type: 3}
+      - {fileID: 21300000, guid: 1e92bb131222fd2449924e9356784d77, type: 3}
+      - {fileID: 21300000, guid: 676a905af363d6f469d39d34051da240, type: 3}
+      - {fileID: 21300000, guid: 767eb639dc82fb042855fee21f1e8298, type: 3}
+      - {fileID: 21300000, guid: 4b11e8af84af9ec418956fab9d78a7d0, type: 3}
+      - {fileID: 21300000, guid: a4b0d5056de440a4cbb0aa5209540b71, type: 3}
+      - {fileID: 21300000, guid: ac58ef6529c9ee04d84dbe51a5417701, type: 3}
+      - {fileID: 21300000, guid: 9f66130bfca14764983be0b30ca3c93f, type: 3}
+      - {fileID: 21300000, guid: cc1807df59d18ad40bb75ef763025a5b, type: 3}
+      - {fileID: 21300000, guid: 241a31ec648c68b4fa849dfbf46070cb, type: 3}
+      - {fileID: 21300000, guid: cd90fdae19c987b44a43311b8c738a52, type: 3}
+      - {fileID: 21300000, guid: cd04da42d7f922c4b941998dfe01458e, type: 3}
+      - {fileID: 21300000, guid: 383e03840a1851f4b96f5d027601ace2, type: 3}
+      - {fileID: 21300000, guid: d8f035a14ab789840afd3d0ac38bea3c, type: 3}
     - style: 13
       glow: {r: 0.7225, g: 0.2125, b: 0.46750003, a: 1}
       color: {r: 0.61075, g: 0.25375, b: 0.43225, a: 1}
@@ -40594,6 +40709,24 @@ MonoBehaviour:
       text: LUXURIA
       titleFill: {r: 1, g: 0.49411765, b: 0.7372549, a: 1}
       titleGlow: {r: 0.74509805, g: 0.14117648, b: 0.44705883, a: 1}
+      titleGlyphs:
+      - {fileID: 21300000, guid: 32ac90b4628986347b35d7715704436c, type: 3}
+      - {fileID: 21300000, guid: da4d9691de95c59499fe896ca852a0b3, type: 3}
+      - {fileID: 21300000, guid: eabc9b85fce465542a9baab63bab58fb, type: 3}
+      - {fileID: 21300000, guid: 696f92214cdb380438f71ed60b9f3083, type: 3}
+      - {fileID: 21300000, guid: 8fd90f86dc61de74fa09c70b576f028b, type: 3}
+      - {fileID: 21300000, guid: f7ea128c8e21a2f4891b73cb43cd6a5d, type: 3}
+      - {fileID: 21300000, guid: ed412453b9c4cbc4b8d7ade0443a6f45, type: 3}
+      - {fileID: 21300000, guid: 6b5b5587cbb40c9479826f0083c92f97, type: 3}
+      - {fileID: 21300000, guid: 6024d3ea0f24d8a4fbc830d1a8ce5540, type: 3}
+      - {fileID: 21300000, guid: 1ba3ed5fda8e6b0429f8678d2cf20159, type: 3}
+      - {fileID: 21300000, guid: da6a9cc2460c6934bb6e82825c8f7783, type: 3}
+      - {fileID: 21300000, guid: 8bf1498530f2a99438a26828c6aa66b9, type: 3}
+      - {fileID: 21300000, guid: c1dc46e82cb6c7642b7af66736f029b1, type: 3}
+      - {fileID: 21300000, guid: 4fc69896a4c548547a6b63436b6d5508, type: 3}
+      - {fileID: 21300000, guid: c175b59898461f8489b7c4bc1a6d62df, type: 3}
+      - {fileID: 21300000, guid: 81568a41f3e5fcf4d8f3253c8133e155, type: 3}
+      - {fileID: 21300000, guid: 8b619800c179e3242ad0fc098399a26b, type: 3}
     - style: 14
       glow: {r: 0.2635, g: 0.544, b: 0.2465, a: 1}
       color: {r: 0.28945, g: 0.4858, b: 0.27754998, a: 1}
@@ -40602,6 +40735,24 @@ MonoBehaviour:
       text: INVIDIA
       titleFill: {r: 0.5882353, g: 0.9019608, b: 0.49411765, a: 1}
       titleGlow: {r: 0.18039216, g: 0.5803922, b: 0.2509804, a: 1}
+      titleGlyphs:
+      - {fileID: 21300000, guid: a68d7be2760f4684ba8f32b05da5517b, type: 3}
+      - {fileID: 21300000, guid: f22e144faf2ee8b44a5dd6f64bd6ca1b, type: 3}
+      - {fileID: 21300000, guid: 4759b33ba29479d438d9416dd9a3c258, type: 3}
+      - {fileID: 21300000, guid: 21decca19be6a574b92a67f8eec4d1aa, type: 3}
+      - {fileID: 21300000, guid: d44ae4159655b3845ab2f9917c7237d2, type: 3}
+      - {fileID: 21300000, guid: f8f46520e0c40af40b3a85f88e5ea26e, type: 3}
+      - {fileID: 21300000, guid: 8190292ac99f67b428dc9570f0c8f1d8, type: 3}
+      - {fileID: 21300000, guid: 101d79586240e304ca6a2a46826c8076, type: 3}
+      - {fileID: 21300000, guid: 3a63ffa274dd50b4b8e5282f072f03d2, type: 3}
+      - {fileID: 21300000, guid: fae6c3ab2d82dfd45a6f2c77916ac26b, type: 3}
+      - {fileID: 21300000, guid: 8a461a5ff4a01664f84e40c96b94550a, type: 3}
+      - {fileID: 21300000, guid: 21f2b86e59ff1f6428c7df4827c7dbcc, type: 3}
+      - {fileID: 21300000, guid: fb84a4406c98e954a902cac27fde6cc3, type: 3}
+      - {fileID: 21300000, guid: ebeaf6c3ffa9c0841bfede1f0d1f0455, type: 3}
+      - {fileID: 21300000, guid: 9a4e92dae8f2a404390a6ea78d0f2b6a, type: 3}
+      - {fileID: 21300000, guid: 959dc0592c376384ba37e9627a4a4089, type: 3}
+      - {fileID: 21300000, guid: 2ed1842f8ed9886478067b1c666a1c20, type: 3}
     title:
       fx:
         size: 0
@@ -40676,6 +40827,8 @@ MonoBehaviour:
       glyphPad: 0.125
       glyphGlow: 0.8
       glyphGlowFlash: 0.35
+      glyphFlashWhite: 0.8
+      glyphSheenWhite: 0.3
   needleVisual:
     flightLift: 15
     diveTime: 0.09

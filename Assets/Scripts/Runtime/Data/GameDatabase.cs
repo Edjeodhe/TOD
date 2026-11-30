@@ -424,6 +424,7 @@ namespace TOD
         [Range(0, 1)] public float cover = 1; // 실 덮개 세기 배율 (밝은 색은 다섯 가닥이 겹치면 하얗게 날아가므로 낮춘다)
         public string text;                // 적 머리 위 글자 (23차: 라틴어 죄종 이름, 예 "IRA". 27차 Dosis 글꼴, 예전 Cinzel)
         public Color titleFill, titleGlow;    // 23차 그 글자의 금속 면 색 · 뒤 후광 색 (죄종 색)
+        public Sprite[] titleGlyphs;          // 27차 그 죄종 색 사다리로 구운 그림 글꼴 (bind.title.glyphChars 순서, Assets/sprites/latin/<죄종>). 비우면 흰 판을 titleFill 로 물들임
     }
 
     // 23차: 결박 당기기 때 적 머리 위에 찍히는 라틴어 죄종 글자 (GameUI.Inscription.cs, ArenaRenderer DrawInscription)
@@ -454,6 +455,8 @@ namespace TOD
         public float glyphPad;                // 그림 한쪽 옆 여백 / 그림 높이 (자간에서 뺀다)
         [Range(0, 1)] public float glyphGlow; // 후광 세기
         public float glyphGlowFlash;          // 찍힌 순간 후광이 커지는 배율
+        [Range(0, 1)] public float glyphFlashWhite;   // 죄종 색 판 위에 찍힌 순간 흰 판이 비치는 양
+        [Range(0, 1)] public float glyphSheenWhite;   // 빛 훑기 자리에 흰 판이 비치는 양
     }
 
     // 결박 당기기: 같은 적 하나에 실이 strands 가닥 이상 걸린 채 당기면 그 적에게 추가 피해 + 속성 연출.

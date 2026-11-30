@@ -95,7 +95,9 @@ namespace TOD
             return true;
         }
 
-        // 27차 그림 글꼴: 글자마다 [후광 실루엣(후광 색, 찍힌 순간 커짐) + 글자 그림(면 색, 빛 훑기 자리는 흰색 쪽으로)]. size = 글자 키 (화면 px)
+        // 27차 그림 글꼴: 글자마다 [후광 실루엣(후광 색, 찍힌 순간 커짐) + 글자 그림 + 흰 덮개]. size = 글자 키 (화면 px)
+        // 죄종 색으로 구운 판(pose.glyphs)이 있으면 그대로 그리고, 찍힌 순간 번쩍임·빛 훑기는 흰 판(c.glyphs)을 그 위에 비치게 깐다.
+        // 없으면 흰 판을 면 색으로 물들이고 빛 훑기는 흰색 쪽으로 물들임.
         void DrawGlyphs(VisualElement row, string text, float size, float spacing, in InscriptionPose pose, InscriptionConfig c)
         {
             while (row.childCount < text.Length) row.Add(Slot(slots, "inscription-glyph"));
@@ -115,9 +117,22 @@ namespace TOD
                 g.style.height = h;
                 g.style.width = h * s.rect.width / s.rect.height;
                 g.style.marginLeft = i == 0 ? 0 : spacing - 2 * pad;
-                VisualElement face = g.Q("face"), halo = g.Q("glow");
-                Icon(face, s);
-                face.style.unityBackgroundImageTintColor = Color.Lerp(pose.face, Color.white, SheenAt(i, text.Length, pose));
+                VisualElement face = g.Q("face"), halo = g.Q("glow"), hi = g.Q("hi");
+                float sheen = SheenAt(i, text.Length, pose);
+                Sprite colored = pose.glyphs != null && k < pose.glyphs.Length ? pose.glyphs[k] : null;
+                if (colored != null)
+                {
+                    Icon(face, colored);
+                    face.style.unityBackgroundImageTintColor = Color.white;
+                    Icon(hi, s);
+                    hi.style.opacity = Mathf.Clamp01(Mathf.Max(pose.flash * c.glyphFlashWhite, sheen * c.glyphSheenWhite));
+                }
+                else
+                {
+                    Icon(face, s);
+                    face.style.unityBackgroundImageTintColor = Color.Lerp(pose.face, Color.white, sheen);
+                    hi.style.opacity = 0;
+                }
                 Sprite gs = c.glyphGlows != null && k < c.glyphGlows.Length ? c.glyphGlows[k] : null;
                 Icon(halo, gs);
                 halo.style.unityBackgroundImageTintColor = glow;

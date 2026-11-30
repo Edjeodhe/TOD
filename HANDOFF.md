@@ -120,6 +120,12 @@
   - 확인 `Temp/Shots/inscr27_glyph_t1.png`(찍힌 뒤, IRA·SUPERBIA·INVIDIA·ACEDIA), 확대 `inscr27_glyph_zoom.png`, 찍히는 순간 `inscr27_glyph_stamp.png`(2.6배여도 또렷). EditMode 92개 통과. 프로필 `Temp/profile_backup_glyph.json` 에서 되돌림.
 - [x] **조각 고유 효과 '+1' 표시 (사용자가 조각 목록을 받아 본 뒤 "고쳐"):** '붉게 물든 이름 없는 수틀' 얽힌 실이 "결박한 적에게 당기기 피해 +1" 로 보였음(값 1.0 = 계산은 +100%, `Combat.cs` 결박 배율). `GameUI.Amount` 가 1 미만만 % 로 써서. 1 이상이 개수인 효과(털실 +1, 체력 +2, 금화 10개, 1초)도 있어 규칙만 바꿀 수 없음 → `ItemEffectText.valuePercent/paramPercent`(true 면 늘 %, `GameUI.Percent`). 데이터(MCP, 씬 저장): value % = 벼랑 끝·분풀이·무거운 매듭·도약 일격·탐욕의 실·거인 사냥·금실 물레·만찬·얽힌 실·높은 굽·왕좌·재단선, param % = 벼랑 끝(체력 30%)·탐욕의 실(욕망 50%). 고유 효과 줄 28개를 다 찍어 보니 그 하나만 '+100%' 로 바뀌고 나머지는 그대로. EditMode 92개 통과.
   - 그대로 둔 것: '붉게 물든 미완성 자수틀' 실 피해 +10.5(다른 조각은 모두 정수, 원본 7 × 1.5).
+- [x] **라틴어 그림 글꼴 2 (사용자 "너무 세로로 길고 색깔이 일정함, 명암 넣고 어둡게, 각 폰트 색의 특성을 살려"):**
+  - 가로 `WIDEN` 1.3 배로 다시 구움(`tools/bake_latin_glyphs.py`). 상아 결 .03 → .015(색 사다리가 결을 키워 얼룩져 보였음).
+  - **죄종 색 사다리:** 명암 값(위→아래 밝기 + 왼쪽 위 빛 경사)을 죄종마다 네 색(어둠 → 중간 → 밝음 → 빛)에 펼쳐 따로 구움 → `Assets/sprites/latin/<plain|wrath|sloth|envy|greed|gluttony|lust|pride>/latin_<죄종>_<글자>.png`(8 × 17 = 136장, 가져오기는 흰 판과 같게). 테두리는 그 죄종의 가장 어두운 색을 .45 섞음. 사다리: 분노 달군 쇠(검붉음→붉음→주황→노란 불꽃), 나태 밤안개(남색→잿빛 파랑→안개), 시기 독(짙은 독초→초록→산성 연두), 탐욕 금화(청동→금→빛나는 금), 식탐 꿀(탄 갈색→호박→크림), 색욕 장미(포도주→진분홍→분홍→살빛), 교만 왕의 자주(짙은 보라→보라→라벤더→은빛), 빛(VINCULUM) 금실. 값은 그 파일 `RAMPS`, 펼치는 구간 `RAMP_FROM/TO` .6~1.12.
+  - 코드: `BindLook.titleGlyphs`(그 죄종 판) → `InscriptionPose.glyphs` → `GameUI.DrawGlyphs` 가 있으면 그대로(흰 색조) 그리고, 찍힌 순간 번쩍임·빛 훑기는 흰 판을 위(`Slots.uxml` `inscription-glyph` 의 `hi`)에 opacity 로 비침(= max(flash × glyphFlashWhite, 훑기 × glyphSheenWhite)). 없으면 예전처럼 흰 판을 면 색으로 물들임.
+  - 데이터(MCP, 씬 저장): `bind.looks[]` 8개(VINCULUM, IRA, ACEDIA, SUPERBIA, AVARITIA, GULA, LUXURIA, INVIDIA)의 titleGlyphs 17장씩, `bind.title.glyphFlashWhite` .8, `glyphSheenWhite` .3(처음 .55 는 훑을 때 글자가 은색으로 바래 보임).
+  - 확인 `Temp/Shots/latin27_d_ramps.png`(8죄종 미리보기), 게임 `inscr27_ramp_t1.png`(훑는 중), `inscr27_ramp_t2.png`·`_view.png`(훑은 뒤). EditMode 92개 통과. 프로필 `Temp/profile_backup_glyph2.json` 에서 되돌림.
 
 ## 26차 (2026-11-27) — 아래 대화창 (왼쪽 주인공 얼굴, 오른쪽 NPC 얼굴, 종이 상자) — 완료(커밋 eb42494)
 
