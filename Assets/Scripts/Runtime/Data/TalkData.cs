@@ -18,7 +18,7 @@ namespace TOD
         [Range(0, 1)] public float listenerScale; // 듣는 쪽 얼굴 크기 배율
         public float talkBob;                 // 말하는 동안 얼굴이 들썩이는 높이 (UI px)
         public float talkBobSpeed;            // 들썩임 빠르기 (초당 회)
-        public string nextHint;               // 다 찍힌 뒤 안내 (예: "E 닫기")
-        public string skipHint;               // 찍히는 동안 안내 (예: "E 넘기기")
+        public string nextHint;               // 27차: 아래 오른쪽 단추 글자 (예: "종료하기"). 누르면 대화를 끝냄 (E 는 그대로: 다 찍기 → 닫기)
+        public float tagOverlap;              // 27차: 이름표가 NPC 얼굴의 보이는 왼쪽 끝 밑으로 파고드는 폭 (UI px, 얼굴이 앞이라 이음새가 가려짐)
     }
 }

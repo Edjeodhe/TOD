@@ -74,6 +74,14 @@ namespace TOD
             after?.Invoke();
         }
 
+        // 27차 '종료하기' 단추: 찍히는 중이어도 바로 끝냄 (끝까지 읽은 것으로 쳐서 이어서 할 일도 함)
+        public void EndTalk()
+        {
+            if (!ui.TalkOpen) return;
+            ui.FinishTalkTyping();
+            AdvanceTalk();
+        }
+
         void NpcNotice(NpcTalkResult result)
         {
             NpcConfig c = NpcCfg;

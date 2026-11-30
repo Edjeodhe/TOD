@@ -46264,8 +46264,8 @@ MonoBehaviour:
     listenerScale: 0.9
     talkBob: 6
     talkBobSpeed: 3.2
-    nextHint: "E \uB2EB\uAE30"
-    skipHint: "E \uB118\uAE30\uAE30"
+    nextHint: "\uC885\uB8CC\uD558\uAE30"
+    tagOverlap: 18
   settings:
     saveKey: TOD.settings.v1
     master: 1
