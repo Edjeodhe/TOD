@@ -1,4 +1,4 @@
-// 16차: 층 암시 문구(라운드 시작마다 화면 가운데, 24차 층 날씨 한 줄)와 부가 세트 충전 게이지, 24차 층 날씨 상시 표시. Main.uxml 과 따로 두는 UIDocument(ElementHud) 위에 그린다.
+// 16차: 층 암시 문구(라운드 시작마다 화면 가운데, 24차 층 날씨 한 줄)와 부가 세트 충전 게이지. (24차 층 날씨 상시 표시는 27차에 뺌) Main.uxml 과 따로 두는 UIDocument(ElementHud) 위에 그린다.
 // 게이지 한 줄은 ProcGauge.uxml 템플릿을 복제한다. 문구·시간은 db.elements.
 using System.Collections.Generic;
 using System.Linq;
@@ -14,8 +14,8 @@ namespace TOD
         public UIDocument mainDocument;       // Main.uxml (hud 가 보일 때만 게이지를 띄운다)
         public VisualTreeAsset gaugeTemplate; // ProcGauge.uxml
 
-        VisualElement hint, gauges, hud, weather;
-        Label hintText, hintWeather, weatherName, weatherText;
+        VisualElement hint, gauges, hud;
+        Label hintText, hintWeather;
         int seenSerial = -1;
         RunState seenRun;
         float hintStart = -99;
@@ -29,9 +29,6 @@ namespace TOD
             hint = root.Q("floor-hint");
             hintText = root.Q<Label>("floor-hint-text");
             hintWeather = root.Q<Label>("floor-hint-weather");
-            weather = root.Q("floor-weather");
-            weatherName = root.Q<Label>("floor-weather-name");
-            weatherText = root.Q<Label>("floor-weather-text");
             gauges = root.Q("proc-gauges");
             hud = mainDocument != null ? mainDocument.rootVisualElement.Q("hud") : null;
         }
@@ -42,7 +39,6 @@ namespace TOD
             RunState r = game.Run;
             bool inCombat = r != null && (hud == null || !hud.ClassListContains("hidden"));
             UpdateHint(r, inCombat);
-            UpdateWeather(r, inCombat);
             UpdateGauges(r, inCombat);
         }
 
@@ -85,27 +81,6 @@ namespace TOD
             FloorWeather w = game.Combat?.Weather(r);
             string text = game.Combat?.WeatherText(r);
             return w == null ? null : text;
-        }
-
-        // 24차 층 날씨 상시 표시 (전투 화면에서만, 날씨가 있는 층)
-        void UpdateWeather(RunState r, bool inCombat)
-        {
-            if (weather == null) return;
-            FloorWeather w = r != null && inCombat ? game.Combat?.Weather(r) : null;
-            string text = w != null ? game.Combat.WeatherText(r) : null;
-            weather.EnableInClassList("hidden", text == null);
-            if (text == null) return;
-            // 타이머(위 ~100px)·보스 막대(~140px) 밑으로. 타이머 숫자가 없을 때(쉬어가기, 시간 끝, 보스 처치 뒤)는 '1층 쉬어가기' 꼬리표 바로 밑 (compact)
-            bool timing = r.phase == Phase.Combat && r.roundKind == RoundKind.Survival;
-            bool bossShown = r.enemies.Any(e => e.IsBoss);
-            weather.EnableInClassList("boss", bossShown);
-            weather.EnableInClassList("compact", !timing && !bossShown);
-            ElementDef def = EC.Def(r.floorElement);
-            Color c = def != null && def.hintColor.a > 0 ? def.hintColor : game.db.Tone(r.floorElement).color;
-            weatherName.text = string.IsNullOrEmpty(w.name) ? def?.sinName ?? "" : w.name;
-            weatherName.style.color = c;
-            weatherName.style.borderLeftColor = c;
-            weatherText.text = text;
         }
 
         void UpdateGauges(RunState r, bool inCombat)

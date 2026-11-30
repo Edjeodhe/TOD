@@ -129,6 +129,7 @@
 - [x] **라틴어 글자 양옆 가로줄 뺌 (사용자 "폰트 옆에 작대기들 빼자"):** 데이터만 `bind.title.rule` 1 → 0(MCP, 씬 저장, `GameUI.Inscription` 이 길이 0 이면 줄을 숨김). 확인 `Temp/Shots/inscr27_norule.png`. 프로필 `Temp/profile_backup_rule.json` 에서 되돌림.
 - [x] **층 암시 문구 (사용자 스크린샷 "검은 박스 없애고 더 위로, 아래 줄은 '끓는 분노 —' 빼고 내가 받는 효과만"):** `ElementHud.uss .floor-hint-text` 바탕 상자(background·radius) 뺌, 외곽선 1.5 → 2px·그림자 진하게, `.floor-hint` top 36% → 22%(25% 는 아래 줄이 주인공 머리 위 대시 칸에 붙음). `ElementHud.WeatherLine` 이 날씨 이름 없이 효과만("치명타 확률 -50%"). 화면 위 상시 날씨 줄(이름 + 효과)은 그대로. 확인 `Temp/Shots/hint27_nobox.png`(25%), `hint27_nobox2.png`(22%). EditMode 92개 통과.
   - 주의(프로필): 플레이를 끄고 곧바로 되돌리면 게임이 끌 때 저장하는 것이 그 뒤에 덮어쓸 수 있음. 지난 '가로줄' 확인 뒤 `npcGifted` 가 [0,2,1,3] → [] 로 남아 있었음(StartRun 이 비움). `Temp/profile_backup_rule.json`(원래 값)으로 다시 되돌리고, 따로 한 번 더 읽어 같은 것을 확인함. 플레이 중 USS 를 다시 가져오면 UI 가 다시 만들어져 GameUI 가 비어 보임 → 플레이를 껐다 켬.
+- [x] **화면 위 층 날씨 상시 줄 뺌 (사용자 스크린샷 '분홍빛 안개 | 시야 -30%' "이것도 제거"):** `ElementHud.uxml` `floor-weather`(이름·효과 라벨), `ElementHud.uss .floor-weather*`, `ElementHud.UpdateWeather` 와 필드를 지움. 날씨는 이제 라운드 시작 암시 아래 줄(효과만)에만 나옴. 날씨 효과 자체(시야 등)는 그대로. 확인 `Temp/Shots/weather27_removed.png`(색욕 층, 타이머 밑이 빔). EditMode 92개 통과. 프로필은 원래 값(`profile_backup_rule.json`)으로 되돌리고 따로 다시 읽어 확인.
 
 ## 26차 (2026-11-27) — 아래 대화창 (왼쪽 주인공 얼굴, 오른쪽 NPC 얼굴, 종이 상자) — 완료(커밋 eb42494)
 

@@ -6,11 +6,7 @@
             <ui:Label name="floor-hint-text" class="floor-hint-text" picking-mode="Ignore" />
             <ui:Label name="floor-hint-weather" class="floor-hint-weather" picking-mode="Ignore" />
         </ui:VisualElement>
-        <!-- 24차 층 날씨: 전투 중 화면 위 가운데(층 이름 아래)에 늘 떠 있는 디버프 표시 -->
-        <ui:VisualElement name="floor-weather" class="floor-weather hidden" picking-mode="Ignore">
-            <ui:Label name="floor-weather-name" class="floor-weather-name" picking-mode="Ignore" />
-            <ui:Label name="floor-weather-text" class="floor-weather-text" picking-mode="Ignore" />
-        </ui:VisualElement>
+        <!-- 24차 층 날씨 상시 표시(화면 위 가운데)는 27차에 뺌 (사용자 "이것도 제거"). 날씨는 라운드 시작 암시 아래 줄에만 -->
         <ui:VisualElement name="proc-gauges" class="proc-gauges" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>
