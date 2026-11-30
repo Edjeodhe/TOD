@@ -354,6 +354,8 @@ namespace TOD
     {
         public ItemEffect effect;
         public string name, text;
+        // 27차: {0}/{1} 이 비율이면 늘 % 로 (1 = 100%). 끄면 예전처럼 1 미만만 % (털실 +1, 금화 10개 같은 개수·초는 끈 채로)
+        public bool valuePercent, paramPercent;
     }
 
     [Serializable] public class GearConfig

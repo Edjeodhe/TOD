@@ -625,6 +625,7 @@ namespace TOD
         }
 
         static string Amount(float value) => value < 1 ? $"{Mathf.RoundToInt(value * 100)}%" : value.ToString("0.##");
+        static string Percent(float value) => $"{Mathf.RoundToInt(value * 100)}%";   // 27차: 비율 (1 = 100%)
 
         // 고유 효과 한 줄: "★ 벼랑 끝 — 체력 30% 이하일 때 당기기 피해 +60%" (없으면 null)
         string UniqueText(PieceDef def)
@@ -632,7 +633,7 @@ namespace TOD
             if (def.effect == ItemEffect.None || db.gear.effectTexts == null) return null;
             ItemEffectText text = System.Array.Find(db.gear.effectTexts, t => t.effect == def.effect);
             if (text == null) return null;
-            return $"★ {text.name} — " + string.Format(text.text, Amount(def.effectValue), Amount(def.effectParam));
+            return $"★ {text.name} — " + string.Format(text.text, text.valuePercent ? Percent(def.effectValue) : Amount(def.effectValue), text.paramPercent ? Percent(def.effectParam) : Amount(def.effectParam));
         }
 
         public void RenderInventory(Profile profile, int? selected, int turns, BoardMode mode = null)

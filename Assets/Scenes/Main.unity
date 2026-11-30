@@ -39873,57 +39873,87 @@ MonoBehaviour:
       name: "\uBCBC\uB791 \uB05D"
       text: "\uCCB4\uB825 {1} \uC774\uD558\uC77C \uB54C \uB2F9\uAE30\uAE30 \uD53C\uD574
         +{0}"
+      valuePercent: 1
+      paramPercent: 1
     - effect: 2
       name: "\uC131\uAE09\uD55C \uACB0\uBC15"
       text: "\uACB0\uBC15\uC5D0 \uD544\uC694\uD55C \uAC00\uB2E5 \u2212{0}"
+      valuePercent: 0
+      paramPercent: 0
     - effect: 3
       name: "\uBD84\uD480\uC774"
       text: "\uB2F9\uACA8\uC11C \uD558\uB098\uB3C4 \uBABB \uB9DE\uD788\uBA74 \uD138\uC2E4\uC744
         \uC804\uBD80 \uB3CC\uB824\uBC1B\uACE0, \uB2E4\uC74C \uB2F9\uAE30\uAE30 \uD53C\uD574
         +{0}"
+      valuePercent: 1
+      paramPercent: 0
     - effect: 4
       name: "\uBB34\uAC70\uC6B4 \uB9E4\uB4ED"
       text: "\uAE54\uB9B0 \uB9E4\uB4ED \uD558\uB098\uB9C8\uB2E4 \uB2F9\uAE30\uAE30
         \uD53C\uD574 +{0}"
+      valuePercent: 1
+      paramPercent: 0
     - effect: 5
       name: "\uB3C4\uC57D \uC77C\uACA9"
       text: "\uB300\uC26C \uD6C4 {1}\uCD08 \uC548 \uCCAB \uB2F9\uAE30\uAE30 \uD53C\uD574
         +{0}"
+      valuePercent: 1
+      paramPercent: 0
     - effect: 6
       name: "\uD0D0\uC695\uC758 \uC2E4"
       text: "\uC695\uB9DD {1} \uC774\uC0C1\uC77C \uB54C \uB2F9\uAE30\uAE30 \uD53C\uD574
         +{0}"
+      valuePercent: 1
+      paramPercent: 1
     - effect: 7
       name: "\uC2E4 \uB418\uAC10\uAE30"
       text: "\uB2F9\uAE30\uAE30\uB85C \uCC98\uCE58\uD560 \uB54C\uB9C8\uB2E4 \uD138\uC2E4
         +{0}"
+      valuePercent: 0
+      paramPercent: 0
     - effect: 8
       name: "\uAC70\uC778 \uC0AC\uB0E5"
       text: "\uBCF4\uC2A4, \uC815\uC608\uC5D0\uAC8C \uC8FC\uB294 \uD53C\uD574 +{0}"
+      valuePercent: 1
+      paramPercent: 0
     - effect: 9
       name: "\uAE08\uC2E4 \uBB3C\uB808"
       text: "\uAE08\uD654 {1}\uAC1C\uB9C8\uB2E4 \uB2F9\uAE30\uAE30 \uD53C\uD574 +{0}"
+      valuePercent: 1
+      paramPercent: 0
     - effect: 10
       name: "\uB9CC\uCC2C"
       text: "\uCC98\uCE58\uD560 \uB54C\uB9C8\uB2E4 {1}\uCD08 \uB3D9\uC548 \uB2F9\uAE30\uAE30
         \uD53C\uD574 +{0} (5\uBC88\uAE4C\uC9C0 \uACB9\uCE68)"
+      valuePercent: 1
+      paramPercent: 0
     - effect: 11
       name: "\uC0BC\uD0A4\uAE30"
       text: "\uCC98\uCE58\uD560 \uB54C\uB9C8\uB2E4 \uCCB4\uB825 +{0}"
+      valuePercent: 0
+      paramPercent: 0
     - effect: 12
       name: "\uC5BD\uD78C \uC2E4"
       text: "\uACB0\uBC15\uD55C \uC801\uC5D0\uAC8C \uB2F9\uAE30\uAE30 \uD53C\uD574
         +{0}"
+      valuePercent: 1
+      paramPercent: 0
     - effect: 13
       name: "\uB192\uC740 \uAD7D"
       text: "\uCCB4\uB825\uC774 \uAC00\uB4DD\uD560 \uB54C \uB2F9\uAE30\uAE30 \uD53C\uD574
         +{0}"
+      valuePercent: 1
+      paramPercent: 0
     - effect: 14
       name: "\uC655\uC88C"
       text: "\uCE58\uBA85\uD0C0 \uD655\uB960 +{0}"
+      valuePercent: 1
+      paramPercent: 0
     - effect: 15
       name: "\uC7AC\uB2E8\uC120"
       text: "\uBAA8\uB4E0 \uB2F9\uAE30\uAE30 \uD53C\uD574 +{0}"
+      valuePercent: 1
+      paramPercent: 0
     subSetScale: 0.5
   upgrades:
   - key: expansion

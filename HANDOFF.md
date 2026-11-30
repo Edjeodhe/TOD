@@ -118,6 +118,8 @@
   - 코드: `InscriptionConfig` 에 glyphChars/glyphs/glyphGlows/glyphCap/glyphPad/glyphGlow/glyphGlowFlash. `GameUI.Inscription.cs`: 낱말 글자가 모두 그림에 있으면 `DrawGlyphs`(글자마다 `Slots.uxml` `inscription-glyph` = 후광 실루엣(후광 색 × glyphGlow, 찍힌 순간 1 + glyphGlowFlash × flash 로 커짐) + 글자 그림(면 색, 빛 훑기 자리 흰색 쪽)), 글꼴 Label 층(halo, shade, face, upper)은 숨김. 아니면 예전 Dosis 글꼴. 빛무리(aura)·가로줄·찍힘·떠오름은 그대로. `InscriptionPose.flash` 추가. USS `.inscription-glyphs/.inscription-glyph/.inscription-glyph-layer`.
   - 데이터(MCP, 씬 저장): glyphChars "ABCDEGILMNPRSTUVX", 그림 17 + 후광 17, glyphCap .727(128/176), glyphPad .125(22/176), glyphGlow .8, glyphGlowFlash .35. size 34·spacing .1 은 그대로.
   - 확인 `Temp/Shots/inscr27_glyph_t1.png`(찍힌 뒤, IRA·SUPERBIA·INVIDIA·ACEDIA), 확대 `inscr27_glyph_zoom.png`, 찍히는 순간 `inscr27_glyph_stamp.png`(2.6배여도 또렷). EditMode 92개 통과. 프로필 `Temp/profile_backup_glyph.json` 에서 되돌림.
+- [x] **조각 고유 효과 '+1' 표시 (사용자가 조각 목록을 받아 본 뒤 "고쳐"):** '붉게 물든 이름 없는 수틀' 얽힌 실이 "결박한 적에게 당기기 피해 +1" 로 보였음(값 1.0 = 계산은 +100%, `Combat.cs` 결박 배율). `GameUI.Amount` 가 1 미만만 % 로 써서. 1 이상이 개수인 효과(털실 +1, 체력 +2, 금화 10개, 1초)도 있어 규칙만 바꿀 수 없음 → `ItemEffectText.valuePercent/paramPercent`(true 면 늘 %, `GameUI.Percent`). 데이터(MCP, 씬 저장): value % = 벼랑 끝·분풀이·무거운 매듭·도약 일격·탐욕의 실·거인 사냥·금실 물레·만찬·얽힌 실·높은 굽·왕좌·재단선, param % = 벼랑 끝(체력 30%)·탐욕의 실(욕망 50%). 고유 효과 줄 28개를 다 찍어 보니 그 하나만 '+100%' 로 바뀌고 나머지는 그대로. EditMode 92개 통과.
+  - 그대로 둔 것: '붉게 물든 미완성 자수틀' 실 피해 +10.5(다른 조각은 모두 정수, 원본 7 × 1.5).
 
 ## 26차 (2026-11-27) — 아래 대화창 (왼쪽 주인공 얼굴, 오른쪽 NPC 얼굴, 종이 상자) — 완료(커밋 eb42494)
 
