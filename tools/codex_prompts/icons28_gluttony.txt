@@ -1,0 +1,22 @@
+Use your built-in image generation tool to create the image (do not write code to draw it). Then copy the final generated PNG file into the current working directory at the path given below (create folders if needed). Do not modify anything else. Reply with only the saved path.
+Save path: art_src/raw/icons28_gluttony.png
+Size: landscape 1536x1024.
+Create a game item icon sheet: exactly 15 separate item icons in a 5 columns x 3 rows grid, each icon about 210px, every icon centered in its own grid cell, fully separated with wide empty gaps (at least 55px), nothing touching, each with its own thick black outline, three-quarter view, sewing-themed cursed trinkets of the sin of GLUTTONY (greasy orange #E07A2A accents, crumbs, food stains, teeth, gaping mouths). Read order left to right, top to bottom:
+(1) a round orange sewing button with a little mouth full of sharp teeth instead of holes
+(2) a dressmaker pin shaped like a tiny dinner fork, a drop of drool hanging from it
+(3) a crusty bread heel with a bit of orange thread stitched through it, crumbs
+(4) a big wooden soup spoon heaped with stew, overflowing
+(5) a torn scrap of orange checkered tablecloth with food stains and crumbs on it
+(6) a chunky white salt crystal cluster with a tiny salt shaker beside it
+(7) a ball of orange yarn with a gaping toothy mouth swallowing its own loose strand
+(8) a rusty iron meat hook with a piece of ham hanging on it and a thread tied to it
+(9) a bloated round cloth pouch about to burst, a burp puff coming out of its drawstring
+(10) a clay honey pot overflowing with thick orange honey dripping down its sides, a honey dipper
+(11) a strand of thick orange thread lined with tiny sharp teeth along its length, coiled
+(12) a stitched stomach-shaped cloth pouch, bulging, with little bones peeking out of its seam
+(13) a huge snapping jawbone with big teeth and a napkin tied around it
+(14) a giant gaping mouth-shaped sewing basket with rows of teeth and a swirling vortex sucking crumbs into it, orange glow
+(15) a long feast table piled high with roast chicken, pies and cakes that never ends, plates stacked, a faint orange glow
+The icons get more ornate and precious along the read order (the first ones are plain common trinkets, the last one is a legendary relic with a faint glow of the set color).
+Art style: Tim Burton-like gothic, Don't Starve Together-like hand-drawn 2D paper cutout look, rough consistent-weight thick black outline around every shape, slightly paper-grain texture INSIDE the shapes, low saturation, low brightness, muted dark palette (#16131B, #4A3D50 plus the set's accent color as the main color of each icon). Cute but eerie mood. Match the style, line weight and level of detail of the reference image exactly (an existing icon sheet from the same game).
+BACKGROUND RULE (critical): the background must be ONE perfectly flat solid pure chroma-key green (#00FF00) everywhere, no gradient, no texture, no vignette, no drop shadows, no ground shadow, no text, no labels, no letters, no numbers, no grid lines. Do not use any bright green color inside the artwork itself.

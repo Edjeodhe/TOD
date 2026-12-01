@@ -1,0 +1,22 @@
+Use your built-in image generation tool to create the image (do not write code to draw it). Then copy the final generated PNG file into the current working directory at the path given below (create folders if needed). Do not modify anything else. Reply with only the saved path.
+Save path: art_src/raw/icons28_wrath.png
+Size: landscape 1536x1024.
+Create a game item icon sheet: exactly 15 separate item icons in a 5 columns x 3 rows grid, each icon about 210px, every icon centered in its own grid cell, fully separated with wide empty gaps (at least 55px), nothing touching, each with its own thick black outline, three-quarter view, sewing-themed cursed trinkets of the sin of WRATH (deep crimson #C62E2E accents, angry, fire, embers, wisps of hot red steam). Read order left to right, top to bottom:
+(1) a long sewing needle whose eye end is a red match head, freshly struck, a small flame burning on it
+(2) a small tangle of burnt black thread snips with glowing orange-red embers smoldering in the fibers
+(3) a small pair of embroidery scissors with red-hot glowing blades, heat shimmer lines
+(4) a thick crimson rope tied in a tight knot that has an angry scowling face, a tiny puff of steam
+(5) a charred black four-hole sewing button with little sparks popping out of each hole
+(6) a torn scrap of linen soaked dark crimson with blood, one edge smoldering with small flames
+(7) a coiled fuse cord made of braided crimson thread with a spark racing along it, linking three tiny round bombs
+(8) a ball of crimson yarn with flames licking out where a loose strand unravels
+(9) a small stitched leather boot with flames streaming back from its heel and a burning footprint behind it
+(10) a singed patched sewing glove clutching a glowing ember, a little stitched heart patch on its back
+(11) a crimson ribbon bow with a glowing spark caught in its knot, tiny embers drifting
+(12) a small iron hand-crank sewing machine head with a howling crying face, fiery tears and jagged scream lines around it
+(13) a black iron thimble shaped like a tiny volcano, red lava bubbling over its rim and dripping down
+(14) a brass embroidery hoop wreathed all around in a ring of crimson flames
+(15) a large crimson-and-gold phoenix feather quill whose tip is a sewing needle, flames and glowing embers rising from it, a faint glow
+The icons get more ornate and precious along the read order (the first ones are plain common trinkets, the last one is a legendary relic with a faint glow of the set color).
+Art style: Tim Burton-like gothic, Don't Starve Together-like hand-drawn 2D paper cutout look, rough consistent-weight thick black outline around every shape, slightly paper-grain texture INSIDE the shapes, low saturation, low brightness, muted dark palette (#16131B, #4A3D50 plus the set's accent color as the main color of each icon). Cute but eerie mood. Match the style, line weight and level of detail of the reference image exactly (an existing icon sheet from the same game).
+BACKGROUND RULE (critical): the background must be ONE perfectly flat solid pure chroma-key green (#00FF00) everywhere, no gradient, no texture, no vignette, no drop shadows, no ground shadow, no text, no labels, no letters, no numbers, no grid lines. Do not use any bright green color inside the artwork itself.

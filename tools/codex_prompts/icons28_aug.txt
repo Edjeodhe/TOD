@@ -1,0 +1,10 @@
+Use your built-in image generation tool to create the image (do not write code to draw it). Then copy the final generated PNG file into the current working directory at the path given below (create folders if needed). Do not modify anything else. Reply with only the saved path.
+Save path: art_src/raw/icons28_aug.png
+Size: landscape 1536x1024.
+Create a game icon sheet for character stat upgrades: exactly 4 separate square-ish icons in a 4 columns x 1 row grid (centered vertically), each icon about 260px, fully separated with wide empty gaps (at least 90px), nothing touching, each with its own thick black outline, front view, simple bold readable silhouettes:
+(1) RECHARGE SPEED: a yarn ball being wound fast on a little hand-crank winder, with circular motion arrows around it
+(2) NEEDLE SPLIT: one sewing needle splitting into three needles that fan forward from a single eye, short motion streaks
+(3) THREAD THICKNESS: a thick braided rope-like thread running beside a thin hair-like thread, the thick one much wider
+(4) LESS DESIRE ON ENTRY: a stitched rose-red heart with a downward arrow stitched on it, a small cooling droplet beside it
+Art style: Tim Burton-like gothic, Don't Starve Together-like hand-drawn 2D paper cutout look, rough consistent-weight thick black outline around every shape, slightly paper-grain texture INSIDE the shapes, low saturation, low brightness, muted plum / dusty pink / grey-teal palette (#16131B, #4A3D50, #E89BB7, #8CC7BE). Cute but eerie mood. Match the style, line weight and simplicity of the reference image exactly (an existing stat icon sheet from the same game).
+BACKGROUND RULE (critical): the background must be ONE perfectly flat solid pure chroma-key green (#00FF00) everywhere, no gradient, no texture, no vignette, no drop shadows, no ground shadow, no text, no labels, no letters, no numbers, no grid lines. Do not use any bright green color inside the artwork itself.

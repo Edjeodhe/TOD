@@ -1,0 +1,22 @@
+Use your built-in image generation tool to create the image (do not write code to draw it). Then copy the final generated PNG file into the current working directory at the path given below (create folders if needed). Do not modify anything else. Reply with only the saved path.
+Save path: art_src/raw/icons28_sloth.png
+Size: landscape 1536x1024.
+Create a game item icon sheet: exactly 15 separate item icons in a 5 columns x 3 rows grid, each icon about 210px, every icon centered in its own grid cell, fully separated with wide empty gaps (at least 55px), nothing touching, each with its own thick black outline, three-quarter view, sewing-themed cursed trinkets of the sin of SLOTH (dusty blue-grey #6F8FA8 accents, sleepy, droopy and limp, nightcaps, dream clouds). Read order left to right, top to bottom:
+(1) a little curl of blue-grey thread snips shaped like a big yawning mouth, a tiny yawn puff
+(2) a dressmaker pin with a drowsy round head nodding off sideways, eyes closed
+(3) a small wooden hourglass with blue-grey sand trickling down very slowly, a tiny nightcap on top
+(4) a heavy lead-grey four-hole button sagging and drooping like melted dough
+(5) a folded patchwork quilt scrap in blue-grey squares with a tiny pillow on it
+(6) a strand of blue-grey thread curling into the shape of floating music notes, a tiny crescent moon
+(7) a small round dreamcatcher made of blue-grey thread web with a sleeping cloud caught in the middle and two hanging feathers
+(8) a sewing needle sleepwalking with its arms forward, wearing a floppy nightcap, trailing blue-grey thread
+(9) a long floppy blue-grey nightcap with a pom-pom, crumpled as if just slept in, a tiny sun drooping beside it
+(10) a big dark iron weight shaped like a sleeping stone, cracking the wooden floor plank beneath it, a small dream cloud above
+(11) a sewing needle with a little net at its eye catching a glowing blue dream cloud and tiny stars
+(12) a round mantel clock frozen at three o'clock in dusty afternoon light, cobwebs on it, its pendulum hanging still
+(13) a stuffed blue-grey pillowcase tied shut with thick rope, something small curled up sleeping inside
+(14) an ornate silver pocket watch with its hands stopped and cracked glass, threads binding it shut, blue-grey glow of frozen time
+(15) a dreamy translucent blue ghost twin of a sewing spool floating out of a sleeping spool, starry dream mist, a faint glow
+The icons get more ornate and precious along the read order (the first ones are plain common trinkets, the last one is a legendary relic with a faint glow of the set color).
+Art style: Tim Burton-like gothic, Don't Starve Together-like hand-drawn 2D paper cutout look, rough consistent-weight thick black outline around every shape, slightly paper-grain texture INSIDE the shapes, low saturation, low brightness, muted dark palette (#16131B, #4A3D50 plus the set's accent color as the main color of each icon). Cute but eerie mood. Match the style, line weight and level of detail of the reference image exactly (an existing icon sheet from the same game).
+BACKGROUND RULE (critical): the background must be ONE perfectly flat solid pure chroma-key green (#00FF00) everywhere, no gradient, no texture, no vignette, no drop shadows, no ground shadow, no text, no labels, no letters, no numbers, no grid lines. Do not use any bright green color inside the artwork itself.

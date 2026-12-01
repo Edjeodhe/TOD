@@ -1,0 +1,22 @@
+Use your built-in image generation tool to create the image (do not write code to draw it). Then copy the final generated PNG file into the current working directory at the path given below (create folders if needed). Do not modify anything else. Reply with only the saved path.
+Save path: art_src/raw/icons28_pride.png
+Size: landscape 1536x1024.
+Create a game item icon sheet: exactly 15 separate item icons in a 5 columns x 3 rows grid, each icon about 210px, every icon centered in its own grid cell, fully separated with wide empty gaps (at least 55px), nothing touching, each with its own thick black outline, three-quarter view, sewing-themed cursed trinkets of the sin of PRIDE (royal purple #7B4FC9 accents with polished gold, crowns and mirrors). Read order left to right, top to bottom:
+(1) a gold-rimmed purple thimble standing proudly, polished shine
+(2) a tall stiff starched purple collar with gold trim standing upright
+(3) a shiny silver four-hole button trying hard to sparkle, star glints around it
+(4) a curl of purple thread snips puffed up proudly in a show-off loop, a tiny gold sparkle
+(5) a purple feather quill pen with a golden nib writing on a small scroll
+(6) a small staircase of purple velvet steps leading up to a tiny golden throne
+(7) a golden sewing needle threaded through a tiny jeweled crown
+(8) a toppled small purple-and-gold throne lying on its side, cracked, a little dust puff
+(9) a small golden carriage wheel with a purple pennant flag, golden sparkle trail
+(10) a white-gloved hand pointing commandingly with a purple gem ring, a golden star at the fingertip
+(11) a purple heraldic shield crest with a golden crown emblem on it
+(12) two golden crowns stacked one on top of the other, a big one and a smaller one
+(13) three ornate golden hand mirrors reflecting each other, purple reflections
+(14) a tyrant's golden scepter topped with a purple orb and crown, beams of golden light
+(15) a long flowing royal purple velvet cape with ermine trim and gold embroidery, a faint golden glow
+The icons get more ornate and precious along the read order (the first ones are plain common trinkets, the last one is a legendary relic with a faint glow of the set color).
+Art style: Tim Burton-like gothic, Don't Starve Together-like hand-drawn 2D paper cutout look, rough consistent-weight thick black outline around every shape, slightly paper-grain texture INSIDE the shapes, low saturation, low brightness, muted dark palette (#16131B, #4A3D50 plus the set's accent color as the main color of each icon). Cute but eerie mood. Match the style, line weight and level of detail of the reference image exactly (an existing icon sheet from the same game).
+BACKGROUND RULE (critical): the background must be ONE perfectly flat solid pure chroma-key green (#00FF00) everywhere, no gradient, no texture, no vignette, no drop shadows, no ground shadow, no text, no labels, no letters, no numbers, no grid lines. Do not use any bright green color inside the artwork itself.

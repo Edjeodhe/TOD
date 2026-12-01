@@ -1,0 +1,22 @@
+Use your built-in image generation tool to create the image (do not write code to draw it). Then copy the final generated PNG file into the current working directory at the path given below (create folders if needed). Do not modify anything else. Reply with only the saved path.
+Save path: art_src/raw/icons28_lust.png
+Size: landscape 1536x1024.
+Create a game item icon sheet: exactly 15 separate item icons in a 5 columns x 3 rows grid, each icon about 210px, every icon centered in its own grid cell, fully separated with wide empty gaps (at least 55px), nothing touching, each with its own thick black outline, three-quarter view, sewing-themed cursed trinkets of the sin of LUST (deep rose pink #D9418C accents, satin, lace, hearts and lips). Read order left to right, top to bottom:
+(1) a dressmaker pin with a pink heart-shaped head, small pulse lines
+(2) a single deep rose pink rose petal with a dew drop, another falling petal
+(3) a curl of pink thread unraveled from a sealed love letter with a heart wax seal
+(4) a round button shaped like red puckered lips leaving a lipstick kiss mark
+(5) a length of white lace ribbon tied in a loose bow with a pink heart charm at one end
+(6) a tiny cupid arrow with a needle tip and a heart fletching, pink thread trailing
+(7) two cloth dolls turned away from each other with a cracked pink heart between them
+(8) a pink heart-shaped firework bursting into little hearts and sparks
+(9) a small pink gramophone horn playing floating heart-shaped music notes
+(10) a red thread tied in a ring around a tiny finger loop, the thread forming a heart
+(11) a pink heart pierced by a long sewing needle, a drop of dark red falling from it
+(12) an ornate rose pink masquerade mask with lace trim and a feather
+(13) a gust of pink pollen and tiny heart-shaped petals blowing from a lily flower
+(14) a heart-shaped padlock on a pink thread leash with a tiny bowed knight doll kneeling, rose glow
+(15) a crown of rose pink hearts above a pair of glowing red lips blowing a kiss of heart sparkles, a faint pink glow
+The icons get more ornate and precious along the read order (the first ones are plain common trinkets, the last one is a legendary relic with a faint glow of the set color).
+Art style: Tim Burton-like gothic, Don't Starve Together-like hand-drawn 2D paper cutout look, rough consistent-weight thick black outline around every shape, slightly paper-grain texture INSIDE the shapes, low saturation, low brightness, muted dark palette (#16131B, #4A3D50 plus the set's accent color as the main color of each icon). Cute but eerie mood. Match the style, line weight and level of detail of the reference image exactly (an existing icon sheet from the same game).
+BACKGROUND RULE (critical): the background must be ONE perfectly flat solid pure chroma-key green (#00FF00) everywhere, no gradient, no texture, no vignette, no drop shadows, no ground shadow, no text, no labels, no letters, no numbers, no grid lines. Do not use any bright green color inside the artwork itself.

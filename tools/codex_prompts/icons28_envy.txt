@@ -1,0 +1,22 @@
+Use your built-in image generation tool to create the image (do not write code to draw it). Then copy the final generated PNG file into the current working directory at the path given below (create folders if needed). Do not modify anything else. Reply with only the saved path.
+Save path: art_src/raw/icons28_envy.png
+Size: landscape 1536x1024.
+Create a game item icon sheet: exactly 15 separate item icons in a 5 columns x 3 rows grid, each icon about 210px, every icon centered in its own grid cell, fully separated with wide empty gaps (at least 55px), nothing touching, each with its own thick black outline, three-quarter view, sewing-themed cursed trinkets of the sin of ENVY (sickly envious green #4FA34A accents, poison, thorns, sideways glancing jealous eyes). Read order left to right, top to bottom:
+(1) a brass thimble dripping with sickly green poison, a small green drip falling off
+(2) a needle eye close-up shaped like a narrowed jealous eye glancing sideways, green iris
+(3) a skein of mossy green thread with tiny moss tufts and a little mushroom growing on it
+(4) a small corked glass vial of bitter green juice with a sour puckered face on its label-less glass
+(5) a long pin with a green head stabbing through a small fancy lace collar
+(6) a little puddle of bubbling green poison with a skull-shaped bubble popping
+(7) a thorny green bramble twig bristling with sharp thorns, one thorn flying off
+(8) a ball of green yarn unraveling with sickly spots spreading from strand to strand
+(9) a small stitched shoe leaving a trail of green bitter fumes behind it
+(10) a medicine spoon turned away by a sulking green thread doll, the medicine spilling
+(11) a green thread shaped like a slithering snake with a needle-sharp head and fangs, coiled
+(12) a large single jealous green eye with a thorny eyelid, veins of green poison around it
+(13) an old iron sewing machine belching thick clouds of green plague fog from its wheel and needle, rusty and creepy
+(14) a pair of cloth doll hands passing a glowing green plague spore between them, green mist
+(15) a jagged dark green queen's crown made of thorns and needles, with a green gem eye in its center, a faint green glow
+The icons get more ornate and precious along the read order (the first ones are plain common trinkets, the last one is a legendary relic with a faint glow of the set color).
+Art style: Tim Burton-like gothic, Don't Starve Together-like hand-drawn 2D paper cutout look, rough consistent-weight thick black outline around every shape, slightly paper-grain texture INSIDE the shapes, low saturation, low brightness, muted dark palette (#16131B, #4A3D50 plus the set's accent color as the main color of each icon). Cute but eerie mood. Match the style, line weight and level of detail of the reference image exactly (an existing icon sheet from the same game).
+BACKGROUND RULE (critical): the background must be ONE perfectly flat solid pure chroma-key magenta (#FF00FF) everywhere, no gradient, no texture, no vignette, no drop shadows, no ground shadow, no text, no labels, no letters, no numbers, no grid lines. Do not use any magenta, hot pink or pink-purple color inside the artwork itself.
