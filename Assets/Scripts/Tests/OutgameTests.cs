@@ -138,7 +138,7 @@ namespace TOD.Tests
             Assert.IsTrue(Gear.Unowned(db, p).All(k => open.Contains(db.gear.pieces[k].set)), "탑, 상점 후보에 잠긴 세트가 섞였습니다");
             while (Gear.AddItem(db, p) != null) { }
             Assert.IsTrue(p.items.All(i => open.Contains(Gear.Def(db, i).set)), "무작위 지급에 잠긴 세트가 섞였습니다");
-            Assert.AreEqual(Enumerable.Range(0, db.gear.pieces.Length).Count(k => open.Contains(db.gear.pieces[k].set) && !Gear.IsPattern(db, k)), p.items.Count);
+            Assert.AreEqual(Enumerable.Range(0, db.gear.pieces.Length).Count(k => open.Contains(db.gear.pieces[k].set) && !Gear.IsPattern(db, k) && !Gear.IsBlank(db, k)), p.items.Count);
 
             // 탑 보상(쉬어가기 탑)도 열린 세트만
             RunState r = combat.CreateRun(EmptyProfile(), () => .3f);
@@ -150,7 +150,7 @@ namespace TOD.Tests
 
             // 개발자 '잠금 무시'
             Unlocks.ignoreLocks = true;
-            try { Assert.AreEqual(Enumerable.Range(0, db.gear.pieces.Length).Count(k => !Gear.IsPattern(db, k)), Gear.Unowned(db, EmptyProfile()).Count); }   // 도안은 늘 빠짐
+            try { Assert.AreEqual(Enumerable.Range(0, db.gear.pieces.Length).Count(k => !Gear.IsPattern(db, k) && !Gear.IsBlank(db, k)), Gear.Unowned(db, EmptyProfile()).Count); }   // 도안, 28차 빈 자리는 늘 빠짐
             finally { Unlocks.ignoreLocks = false; }
 
             // 2층을 돌파하면 탐욕, 식탐이 열린다 (22차)
@@ -213,12 +213,12 @@ namespace TOD.Tests
             Assert.AreEqual(2, p.items.Count, "영구 프로필의 조각은 그대로");
         }
 
-        // 19차: 세로 줄 강화 = 고른 세로 줄 위 조각 능력치 +rowBonus
+        // 19차: 세로 줄 강화 = 고른 세로 줄 위 조각 능력치 +rowBonus (28차: 능력치는 신화 도안에만 남음)
         [Test]
         public void ColumnUpgradeBoostsChosenColumns()
         {
             Profile p = EmptyProfile();
-            Gear.AddItem(db, p, Kind("wrath"));
+            Gear.AddItem(db, p, db.diary.entries.First(e => db.gear.pieces[e.patternKind].value > 0).patternKind);
             PieceDef def = Gear.Def(db, p.items[0]);
             int cells = def.shape.Length;
             p.placements.Add(new Placement { id = p.items[0].id, x = 0, y = 3 });   // 위쪽 줄 강화에는 안 걸리는 아래 줄

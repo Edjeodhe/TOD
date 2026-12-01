@@ -54,8 +54,6 @@ namespace TOD
 
             // 화면 곳곳의 키 안내 (기본 키 글자를 바꾼 키로)
             foreach (Label l in root.Query<Label>(className: "keyed").ToList()) keyedLabels.Add((l, l.text));
-            VisualElement hints = root.Q("controls-hint");
-            if (hints != null) foreach (Label l in hints.Query<Label>().ToList()) keyedLabels.Add((l, l.text));
         }
 
         Slider SettingsSlider(string name, System.Action<float> changed)

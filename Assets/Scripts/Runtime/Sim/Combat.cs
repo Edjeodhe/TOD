@@ -41,13 +41,16 @@ namespace TOD
         // 결박: 같은 적 하나에 바늘이 db.bind.strands 개 이상 꽂힌 채 당기면 그 적은 추가 피해 + 속성 연출
         public bool Bound(int strandsOnTarget) => db.bind.strands > 0 && strandsOnTarget >= db.bind.strands;
         // 고유 효과 '성급한 결박'이 있으면 필요한 가닥이 줄어든다 (최소 2)
-        public bool Bound(RunState r, int strandsOnTarget) =>
-            db.bind.strands > 0 && strandsOnTarget >= Mathf.Max(2, db.bind.strands - Mathf.RoundToInt(r.gearStats?.Effect(ItemEffect.QuickBind) ?? 0));
+        public bool Bound(RunState r, int strandsOnTarget, Enemy target = null) =>
+            db.bind.strands > 0 && strandsOnTarget >= BindNeed(r, target);
+        // 결박에 필요한 가닥 수 (성급한 결박 + 죄종 BindDiscount, 최소 2)
+        public int BindNeed(RunState r, Enemy target = null) =>
+            Mathf.Max(2, db.bind.strands - Mathf.RoundToInt(r.gearStats?.Effect(ItemEffect.QuickBind) ?? 0) - (target != null ? SinsBindDiscount(r, target) : 0));
 
         // 재봉 조각 '여러 갈래 바늘': 한 번 쏠 때 더 나가는 바늘 수 (0 = 한 개만). 줄 강화로 값이 조금 늘어도 정수로 끊는다.
-        public int ExtraNeedles(RunState r) => Mathf.Clamp(Mathf.FloorToInt(r.Gear(StatKind.Multishot) + 1e-3f), 0, Mathf.Max(0, H.multishotMax));
+        public int ExtraNeedles(RunState r) => Mathf.Clamp(Mathf.FloorToInt(r.Gear(StatKind.Multishot) + r.multishotBonus + 1e-3f), 0, Mathf.Max(0, H.multishotMax));
         // 재봉 조각 '굵은 실': 실 굵기 배율 (1 = 기본). 그리기 두께에 곱하고, 당김 판정 반경은 ThreadHitPad 만큼 넓어진다.
-        public float ThreadScale(RunState r) => Mathf.Clamp(1 + r.Gear(StatKind.ThreadWidth), 1, Mathf.Max(1, H.threadWidthMax));
+        public float ThreadScale(RunState r) => Mathf.Clamp(1 + r.Gear(StatKind.ThreadWidth) + r.threadWidthBonus, 1, Mathf.Max(1, H.threadWidthMax));
         public float ThreadHitPad(RunState r) => F.pullHitPad + H.threadHitWidth * (ThreadScale(r) - 1);
 
         public int YarnMax(RunState r) => Mathf.Max(H.minYarn, (int)Round(H.baseYarn + r.Gear(StatKind.Yarn) + r.yarnBonus - (r.desires.Contains("obsession") ? db.desire.obsessionYarn : 0)));
@@ -162,7 +165,7 @@ namespace TOD
             PickFloorElement(r);   // 16차: 층 속성 (그 층 몬스터 전원)
             r.roundIndex = 0;
             r.purified = false;
-            AdjustDesire(r, Mathf.Max(0, Round(db.desire.perFloor * r.floor - r.Gear(StatKind.Purity))));
+            AdjustDesire(r, Mathf.Max(0, Round(db.desire.perFloor * r.floor * r.entryDesireScale - r.Gear(StatKind.Purity))));
             if (r.outcome == Outcome.None) BeginRound(r);
         }
 
@@ -221,6 +224,7 @@ namespace TOD
                     break;
             }
             Event(r, "round", string.Format(M.roundBanner, r.floor, name));
+            SinsRoundStart(r);   // 28차-frame 죄종 진입점 (Sim/Sin)
         }
 
         // 아티팩트 탑: 쉬어가는 라운드 · 보스 처치(정화) 뒤. 바닥에서 솟아오르는 연출(altarAge)이 끝나야 E.
@@ -312,19 +316,45 @@ namespace TOD
         public List<AugmentDef> AugmentChoices(RunState r, ICollection<AugmentDef> avoid = null)
         {
             AugmentConfig c = db.augments;
-            List<AugmentDef> pool = c.augments.Where(a => !a.rule || !r.rules.Contains(a.id)).ToList();
+            List<AugmentDef> pool = c.augments.Where(a => (!a.rule || !r.rules.Contains(a.id)) && !AugmentMaxed(r, a)).ToList();
+            float Weight(AugmentDef a) => (a.rule ? c.ruleWeight : c.statWeight) * (a.weight > 0 ? a.weight : 1);
             // 다시 굴리기: 방금 본 카드는 되도록 빼고 고른다 (남는 수가 모자라면 그대로 둔다).
             if (avoid != null && pool.Count(a => !avoid.Contains(a)) >= c.choices) pool = pool.Where(a => !avoid.Contains(a)).ToList();
             var choices = new List<AugmentDef>();
             while (choices.Count < c.choices && pool.Count > 0)
             {
-                float pick = r.random() * pool.Sum(a => a.rule ? c.ruleWeight : c.statWeight);
-                int index = pool.FindIndex(a => (pick -= a.rule ? c.ruleWeight : c.statWeight) < 0);
+                float pick = r.random() * pool.Sum(Weight);
+                int index = pool.FindIndex(a => (pick -= Weight(a)) < 0);
                 if (index < 0) index = pool.Count - 1;
                 choices.Add(pool[index]);
                 pool.RemoveAt(index);
             }
             return choices;
+        }
+
+        // 28차: 상한에 닿아 골라도 바뀌지 않는 증강 (바늘 갈래·실 굵기)은 후보에서 뺀다
+        public bool AugmentMaxed(RunState r, AugmentDef a)
+        {
+            if (a.effects == null || a.effects.Length == 0) return false;
+            foreach (AugmentEffect fx in a.effects)
+            {
+                if (fx.stat == RunStat.Multishot && ExtraNeedles(r) < H.multishotMax) return false;
+                if (fx.stat == RunStat.ThreadWidth && ThreadScale(r) < H.threadWidthMax - 1e-4f) return false;
+                if (fx.stat != RunStat.Multishot && fx.stat != RunStat.ThreadWidth) return false;
+            }
+            return true;
+        }
+
+        // 28차 증강 능력치 (증강·NPC 선물 공통)
+        void ApplyRunStat28(RunState r, AugmentEffect fx)
+        {
+            float Apply(float v) => fx.op == StatOp.Multiply ? v * fx.value : v + fx.value;
+            switch (fx.stat)
+            {
+                case RunStat.Multishot: r.multishotBonus = Apply(r.multishotBonus); break;
+                case RunStat.ThreadWidth: r.threadWidthBonus = Apply(r.threadWidthBonus); break;
+                case RunStat.EntryDesire: r.entryDesireScale = Mathf.Max(0, Apply(r.entryDesireScale)); break;
+            }
         }
 
         // 증강은 능력치 효과 목록을 그대로 적용한다 (규칙형은 rules 에 기록만).
@@ -358,6 +388,7 @@ namespace TOD
                         r.maxHp += gain;
                         r.hp = Mathf.Min(r.maxHp, r.hp + Mathf.Max(0, gain));   // 늘어난 만큼 채워 준다
                         break;
+                    default: ApplyRunStat28(r, fx); break;
                 }
             }
             r.augmentQueue--;
@@ -385,6 +416,16 @@ namespace TOD
                     float charge = F.dashCooldown;
                     return Pair(charge * r.dashRate, charge * Apply(r.dashRate), "0.00", "초");
                 case RunStat.Recharge: return Pair(r.recharge * 100, Apply(r.recharge) * 100, "0", "%");
+                case RunStat.Multishot:
+                    int now = 1 + ExtraNeedles(r);
+                    int after = 1 + Mathf.Clamp(Mathf.FloorToInt(r.Gear(StatKind.Multishot) + Apply(r.multishotBonus) + 1e-3f), 0, Mathf.Max(0, H.multishotMax));
+                    return Pair(now, after, "0", "갈래");
+                case RunStat.ThreadWidth:
+                    float width = Mathf.Clamp(1 + r.Gear(StatKind.ThreadWidth) + Apply(r.threadWidthBonus), 1, Mathf.Max(1, H.threadWidthMax));
+                    return Pair(ThreadScale(r) * 100, width * 100, "0", "%");
+                case RunStat.EntryDesire:
+                    float Entry(float scale) => Mathf.Max(0, Round(db.desire.perFloor * (r.floor + 1) * scale - r.Gear(StatKind.Purity)));
+                    return Pair(Entry(r.entryDesireScale), Entry(Mathf.Max(0, Apply(r.entryDesireScale))), "0");
                 default: return "";
             }
         }
@@ -649,8 +690,8 @@ namespace TOD
                 Event(r, "heal");
             }
             if (drop.potion != null && Potions.Add(db, r.potions, drop.potion) >= 0) Event(r, string.IsNullOrEmpty(db.potions?.pickupSound) ? "loot" : db.potions.pickupSound);   // 23차 포션 칸으로
-            GainXp(r, WeatherGain(r, drop.xp, ref r.xpCarry));       // 24차 탐욕 날씨
-            r.gold += WeatherGain(r, drop.gold, ref r.goldCarry);
+            GainXp(r, WeatherGain(r, SinsXp(r, drop.xp), ref r.xpCarry));       // 24차 탐욕 날씨, 28차-frame 죄종 XpScale
+            r.gold += WeatherGain(r, SinsGold(r, drop.gold), ref r.goldCarry);   // 28차-frame 죄종 GoldScale
             if (drop.shard > 0) r.profile.shards += drop.shard;
             if (drop.item) Event(r, "loot", string.Format(M.loot, Gear.AddItem(db, r.bag, -1, r.random, FateSet(r)).name));
             if (drop.shard > 0 || drop.item) Gear.Save(db, r.profile);
@@ -678,7 +719,7 @@ namespace TOD
             int shard = boss ? 0 : e.elite ? rw.shardElite : 0;   // 23차: 보스 파편은 처치 연출 뒤 DropBossShards 가 흩뿌린다
             bool item = (boss && rw.bossDropsItem) || (e.elite && r.random() < rw.eliteItemChance);
             if (shard > 0 || item) DropPiece(r, e, new Drop { shard = shard, item = item });
-            SinOnKill(r, e);   // 22차: 시기 독 옮기기 · 식탐 털실 · 탐욕 저당 금화
+            SinsKill(r, e);   // 28차-frame 죄종 진입점 OnKill (옛 22차 시기 독 옮기기 · 식탐 털실 · 탐욕 저당 금화)
             GearStats kg = r.gearStats;
             if (kg != null && kg.Has(ItemEffect.Feast)) { r.feastStacks = Mathf.Min(5, r.feastStacks + 1); r.feastTime = kg.Param(ItemEffect.Feast); }
             if (kg != null && kg.Has(ItemEffect.Devour)) HealPlayer(r, kg.Effect(ItemEffect.Devour));
@@ -701,7 +742,7 @@ namespace TOD
             else Spawn(r, FxKind.Burst, e.x, e.y, X.killBurst).color = boss ? X.bossBurstColor : X.killBurstColor;
         }
 
-        bool DamagePlayer(RunState r, float amount)
+        bool DamagePlayer(RunState r, float amount, Enemy source = null)
         {
             Player p = r.player;
             if (r.devGod) return false;   // 개발자 모드: 무적
@@ -719,7 +760,7 @@ namespace TOD
                 return false;
             }
             if (p.hurt > 0) return false;
-            float dealt = Round(amount * (r.desires.Contains("rage") ? db.desire.rageTaken : 1) * WeatherTakenScale(r));   // 24차 분노 날씨
+            float dealt = Round(amount * (r.desires.Contains("rage") ? db.desire.rageTaken : 1) * WeatherTakenScale(r) * SinsTakenScale(r, source));   // 24차 분노 날씨, 28차-frame 죄종 TakenScale
             r.hp = Mathf.Max(0, r.hp - dealt);
             p.hurt = H.hurtTime;
             Act(p, HeroAction.Hurt);
@@ -729,7 +770,8 @@ namespace TOD
             number.text = $"-{dealt}"; number.color = X.hurtNumberColor;
             Spawn(r, FxKind.Burst, p.x, p.y, X.hurtBurst).color = X.hurtBurstColor;
             Event(r, "hurt");
-            if (r.hp <= 0) { Act(p, HeroAction.Die); r.outcome = Outcome.Dead; }
+            SinsHurt(r, dealt);   // 28차-frame
+            if (r.hp <= 0 && !SinsDeath(r)) { Act(p, HeroAction.Die); r.outcome = Outcome.Dead; }
             return true;
         }
 
@@ -790,6 +832,7 @@ namespace TOD
             // 털실 1개로 바늘 1 + ExtraNeedles 개를 부채꼴로 (가운데가 겨눈 방향, 화면 각도로 multishotSpread 간격)
             float screenAngle = Mathf.Atan2(dir.y, dir.x);
             int needles = 1 + ExtraNeedles(r);
+            int firstNeedle = r.strands.Count;
             for (int i = 0; i < needles; i++)
             {
                 int slot = i == 0 ? 0 : (i + 1) / 2 * (i % 2 == 1 ? -1 : 1);   // 0, -1, +1, -2, +2 ...
@@ -804,6 +847,7 @@ namespace TOD
             p.recoil = new Timed { x = -dir.x, y = -dir.y, time = F.recoilTime, max = F.recoilTime };
             r.kick = new Timed { x = -dir.x * F.recoilCamera, y = -dir.y * F.recoilCamera, time = F.recoilCameraTime, max = F.recoilCameraTime };
             Flip(r, FlipSheet.Muzzle, p.x + dir.x * X.muzzleForward, p.y + dir.y / A.projectionY * X.muzzleForward, X.muzzle, screenAngle, r.element);
+            SinsThrow(r, r.strands.GetRange(firstNeedle, r.strands.Count - firstNeedle));   // 28차-frame
             r.shotCount++;
             Event(r, "shoot");
             if (r.shotCount >= KnotInterval(r))
@@ -832,6 +876,7 @@ namespace TOD
             r.shake = Mathf.Max(r.shake, F.stickShake);
             Flip(r, FlipSheet.Puncture, e.x, e.y, X.puncture, Mathf.Atan2(dir.y, dir.x), s.element ?? Element.Plain);
             HitProcs(r, e, true);   // 16차: 바늘 명중도 부가 세트를 충전한다 (준비됐으면 이 적에게 터진다)
+            if (e.hp > 0) SinsStick(r, s, e);   // 28차-frame
         }
 
         void UpdateNeedles(RunState r, float dt)
@@ -907,7 +952,7 @@ namespace TOD
             List<Enemy> living = r.enemies.Where(e => e.hp > 0).ToList();
             var pinned = new HashSet<Enemy>(strands.Where(s => s.target != null).Select(s => s.target));
             // 결박: 같은 적에게 꽂힌 바늘 수
-            var bound = new HashSet<Enemy>(strands.Where(s => s.target != null).GroupBy(s => s.target).Where(g => Bound(r, g.Count())).Select(g => g.Key));
+            var bound = new HashSet<Enemy>(strands.Where(s => s.target != null).GroupBy(s => s.target).Where(g => Bound(r, g.Count(), g.Key)).Select(g => g.Key));
             var direct = new Dictionary<Enemy, int>();
             var order = new List<Enemy>();
             var cutAngle = new Dictionary<Enemy, float>();
@@ -955,6 +1000,7 @@ namespace TOD
             int crits = 0;          // 24차-hit-audio: 치명타 맞은 적 수 (강조음 hitcrit 은 당기기마다 한 번)
             ActiveSet main = MainSet(r);   // 16차: 메인 세트 = 이 당기기 피해 전체의 속성 (없으면 무속성)
             Element mainElement = main?.def.element ?? Element.Plain;
+            var pull = new PullInfo { living = living, wounded = wounded, strands = strands, impacts = impacts };   // 28차-frame 죄종 진입점에 넘김
             foreach (Enemy e in living)
             {
                 int own = direct.TryGetValue(e, out int n) ? n : 0;
@@ -969,20 +1015,25 @@ namespace TOD
                 float taken = 1 + (e.curseTime > 0 ? e.curse : 0);                                // 어둠 저주: 받는 피해 증가
                 float critChance = H.critChance + (r.gearStats?.Effect(ItemEffect.Pedestal) ?? 0);   // 22차 왕좌의 바늘
                 critChance *= WeatherCritScale(r);                                                   // 24차 시기 층 날씨
+                var hit = new PullHit { enemy = e, count = count, direct = own, bound = binding, strands = strands.Where(st => st.target == e).ToList() };
+                critChance += SinsCritBonus(r, hit);   // 28차-frame 죄종 CritBonus
                 bool crit = critChance > 0 && r.random() < critChance;   // 치명타: 이 타격 피해 전체
+                hit.crit = crit;
                 // 16차: 실 피해 + 메인 세트 속성 피해(damagePerTier × 단계, 빛은 결박·정예·보스에게 더 세게)를 한 숫자로 합친다.
                 float mainAdd = 0;
                 if (main != null) mainAdd = main.def.damagePerTier * main.tier * count;
-                float sin = SinPullMultiplier(r, main, e);   // 22차: 교만(정예·보스·체력 가득) · 분노(내 체력이 낮을수록)
+                float sin = SinPullMultiplier(r, main, e, hit);   // 28차-frame: 죄종 진입점 PullScale (옛 22차 교만 · 분노)
                 float embrace = binding ? r.gearStats?.Effect(ItemEffect.Embrace) ?? 0 : 0;   // 22차 얽힌 연인의 실
                 float dealt = Round((damage * count * (binding ? 1 + db.bind.damageBonus + embrace : 1) + mainAdd) * (1 + giant) * taken * sin
                     * (crit ? Mathf.Max(1, H.critMultiplier) : 1));
                 e.hp = Mathf.Max(0, e.hp - dealt);
                 totalDealt += dealt;
+                hit.dealt = dealt;
+                pull.hits.Add(hit);
                 e.flash = F.pullEnemyFlash;
                 float gap = Hypot(p.x - e.x, (p.y - e.y) * A.projectionY);
                 if (gap == 0) gap = 1;
-                float yank = Mathf.Min((e.IsBoss ? F.yankBoss : F.yankReach) * (1 + SetEffect(r, Element.Lust)), Mathf.Max(0, gap - F.yankMinGap));   // 바람: 더 멀리 끌어온다
+                float yank = Mathf.Min((e.IsBoss ? F.yankBoss : F.yankReach) * SinsYankScale(r, hit), Mathf.Max(0, gap - F.yankMinGap));   // 28차-frame: 죄종 진입점 YankScale (옛 색욕 끌어오기)
                 var toward = new Vector2((p.x - e.x) / gap, (p.y - e.y) / gap);
                 e.yank = new Timed { x = toward.x * yank, y = toward.y * yank, time = F.yankTime };
                 e.stretch = new Timed { x = toward.x, y = toward.y * A.projectionY, time = F.stretchTime };
@@ -1049,7 +1100,9 @@ namespace TOD
                     }
                 }
             }
-            ApplySetEffects(r, wounded, direct, living, totalDealt);
+            pull.totalDealt = totalDealt;
+            pull.anyBound = wounded.Any(bound.Contains);
+            ApplySetEffects(r, pull);   // 28차-frame: 죄종 진입점 OnPullHit · OnPullEnd
             foreach (Enemy e in wounded) HitProcs(r, e, false);   // 부가 세트 충전, 발동 (처치는 아래에서)
             int pullKills = 0;
             foreach (Enemy e in wounded)
@@ -1153,7 +1206,7 @@ namespace TOD
         {
             Enemy target = r.enemies.Where(e => e.hp > 0).OrderBy(e => Distance(r.player, e)).FirstOrDefault();
             if (target == null) return false;
-            int need = Mathf.Max(2, db.bind.strands - Mathf.RoundToInt(r.gearStats?.Effect(ItemEffect.QuickBind) ?? 0));
+            int need = BindNeed(r, target);
             for (int i = 0; i < need; i++)
                 r.strands.Add(new Strand { x = target.x, y = target.y, target = target, state = StrandState.Stuck, element = r.element, birth = r.time + i * .37f, landed = r.time });
             return true;
@@ -1218,88 +1271,21 @@ namespace TOD
             return bonus;
         }
 
-        // 당기기 뒤 메인 세트 부가 효과: 화상, 둔화, 번개 튐, 저주, 흡혈, 바람 끌림, 중독 + 속성 그림 (16차: 메인만, 피해 숫자는 당기기 숫자에 합쳐짐)
-        void ApplySetEffects(RunState r, List<Enemy> wounded, Dictionary<Enemy, int> direct, List<Enemy> living, float totalDealt)
+        // 당기기 뒤: 메인 세트 속성 그림 + 죄종 진입점 (28차-frame: 옛 화상·둔화·저당·독·매혹·흡혈은 Sim/Sin/<죄종>.cs 로 옮김)
+        void ApplySetEffects(RunState r, PullInfo pull)
         {
             GearStats g = r.gearStats;
-            if (g == null || g.sets.Count == 0 || wounded.Count == 0) return;
-            Player p = r.player;
-            List<ActiveSet> mains = g.sets.Take(1).ToList();
-            foreach (Enemy e in wounded)
-            {
-                int k = 0;
-                foreach (ActiveSet set in mains)
+            if (g == null || pull.wounded.Count == 0) return;
+            ActiveSet main = MainSet(r);
+            if (main != null)
+                foreach (Enemy e in pull.wounded)
                 {
                     Fx hit = Spawn(r, FxKind.ElementHit, e.x, e.y, new FxSpec { time = db.visual.elementHitTime, alpha = 1 });
-                    hit.element = set.def.element; hit.lift = EnemyHeight(e) * .5f; hit.seed = r.random() * 100 + k++;
-                    hit.size = db.Tone(set.def.element).hitSize * (e.IsBoss ? X.bossScale : 1);
+                    hit.element = main.def.element; hit.lift = EnemyHeight(e) * .5f; hit.seed = r.random() * 100;
+                    hit.size = db.Tone(main.def.element).hitSize * (e.IsBoss ? X.bossScale : 1);
                 }
-                if (e.hp <= 0) continue;
-                foreach (ActiveSet set in mains)
-                {
-                    SetDef d = set.def;
-                    float v = d.effectPerTier * set.tier * SetScale(r, set);
-                    int hits = direct.TryGetValue(e, out int n) ? Mathf.Max(1, n) : 1;
-                    SinStatus(r, e, d, set.tier, v, hits);
-                }
-            }
-            // 색욕: 맞은 적 둘레 반경 안의 다른 적도 매혹되어 주인공 쪽으로 끌려온다
-            SetDef lust = SetOf(r, Element.Lust);
-            if (lust != null)
-            {
-                foreach (Enemy o in living.Where(o => o.hp > 0 && !wounded.Contains(o) && wounded.Any(w => Distance(w, o) <= lust.effectRange)))
-                {
-                    float gap = Mathf.Max(1, Hypot(p.x - o.x, (p.y - o.y) * A.projectionY));
-                    float yank = Mathf.Min(F.yankReach * .5f * (1 + SetEffect(r, Element.Lust)), Mathf.Max(0, gap - F.yankMinGap));
-                    o.yank = new Timed { x = (p.x - o.x) / gap * yank, y = (p.y - o.y) / gap * yank, time = F.yankTime };
-                    o.charmTime = Mathf.Max(o.charmTime, lust.effectTime);
-                }
-            }
-            // 식탐: 준 피해의 일부만큼 회복
-            Leech(r, SetEffect(r, Element.Gluttony), totalDealt);
-        }
-
-        // ---------------------------------------------------------------- 22차 칠죄종 효과
-
-        // 당기기 한 타 피해 배율: 교만 = 정예·보스·체력이 가득한 적에게 +v, 분노 = 내 체력이 낮을수록 +(1 - 체력 비율) × extra × 단계
-        public float SinPullMultiplier(RunState r, ActiveSet main, Enemy e)
-        {
-            if (main == null) return 1;
-            SetDef d = main.def;
-            float v = d.effectPerTier * main.tier;
-            switch (d.element)
-            {
-                case Element.Pride: return e.elite || e.IsBoss || e.hp >= e.maxHp - .01f ? 1 + v : 1;
-                case Element.Wrath: return 1 + (1 - Mathf.Clamp01(r.hp / Mathf.Max(1, r.maxHp))) * d.extra * main.tier;
-            }
-            return 1;
-        }
-
-        // 맞은 적 하나에 거는 죄종 상태 (메인 세트 당기기 · 부가 발동이 같이 씀). hits = 이번에 몇 번 맞았는지
-        void SinStatus(RunState r, Enemy e, SetDef d, int tier, float v, int hits)
-        {
-            if (e.hp <= 0) return;
-            switch (d.element)
-            {
-                case Element.Wrath: e.burnDps = Mathf.Max(e.burnDps, v); e.burnTime = d.effectTime; break;
-                case Element.Sloth:
-                    e.slow = Mathf.Min(d.effectCap > 0 ? d.effectCap : .8f, Mathf.Max(e.slow, v)); e.slowTime = d.effectTime;
-                    if (e.sleepTime > 0) break;
-                    e.slothStacks += hits;
-                    if (d.extra > 0 && e.slothStacks >= d.extra)
-                    {
-                        e.slothStacks = 0;
-                        e.sleepTime = d.extraTime * (e.IsBoss ? (d.bossSleepScale > 0 ? d.bossSleepScale : .3f) : 1);
-                        Event(r, "sleep");
-                    }
-                    break;
-                case Element.Greed: e.curse = Mathf.Max(e.curse, v); e.curseTime = d.effectTime; e.pawned = true; break;
-                case Element.Envy:
-                    e.poisonStacks = Mathf.Min(Mathf.Max(1, (int)d.effectCap), e.poisonStacks + hits);
-                    e.poisonDps = Mathf.Max(e.poisonDps, v); e.poisonTime = d.effectTime;
-                    break;
-                case Element.Lust: e.charmTime = Mathf.Max(e.charmTime, d.effectTime); break;
-            }
+            foreach (PullHit h in pull.hits) SinsPullHit(r, h);
+            SinsPullEnd(r, pull);
         }
 
         // 식탐: 준 피해의 rate 비율만큼 회복하고 초록 숫자 대신 식탐 글꼴로 띄운다
@@ -1312,43 +1298,6 @@ namespace TOD
             Fx number = Spawn(r, FxKind.Number, r.player.x, r.player.y, X.damageNumber);
             number.text = "+" + heal.ToString("0"); number.color = db.Tone(Element.Gluttony).color;
             number.useElement = true; number.element = Element.Gluttony;
-        }
-
-        // 처치 때 죄종 효과: 시기 = 독 겹을 옆 적에게 옮김, 식탐 = 털실, 탐욕 = 저당 잡힌 적의 금화
-        void SinOnKill(RunState r, Enemy e)
-        {
-            ActiveSet main = MainSet(r);
-            if (main == null) return;
-            SetDef d = main.def;
-            switch (d.element)
-            {
-                case Element.Envy:
-                {
-                    if (e.poisonStacks <= 0) break;
-                    int left = Mathf.Max(1, (int)d.extra);
-                    foreach (Enemy to in r.enemies.Where(o => o != e && o.hp > 0 && Distance(o, e) <= d.effectRange).OrderBy(o => Distance(o, e)).ToList())
-                    {
-                        if (left-- <= 0) break;
-                        to.poisonStacks = Mathf.Min(Mathf.Max(1, (int)d.effectCap), to.poisonStacks + e.poisonStacks);
-                        to.poisonDps = Mathf.Max(to.poisonDps, e.poisonDps); to.poisonTime = d.effectTime;
-                        Fx arc = Spawn(r, FxKind.Chain, e.x, e.y, new FxSpec { time = db.visual.chainTime, alpha = 1 });
-                        arc.toX = to.x; arc.toY = to.y; arc.element = Element.Envy; arc.seed = r.random() * 100;
-                        arc.lift = EnemyHeight(e) * .5f; arc.angle = EnemyHeight(to) * .5f;   // angle 자리에 도착점 높이
-                    }
-                    break;
-                }
-                case Element.Gluttony:
-                    if (d.extra > 0) r.yarn = Mathf.Min(YarnMax(r), r.yarn + d.extra);
-                    break;
-                case Element.Greed:
-                {
-                    int gold = Mathf.RoundToInt(d.extra * main.tier);
-                    if (!e.pawned || gold <= 0) break;
-                    int coins = Mathf.Clamp(gold, 1, Mathf.Max(1, db.rewards.maxCoins));
-                    for (int i = 0; i < coins; i++) DropPiece(r, e, new Drop { gold = gold / coins + (i < gold % coins ? 1 : 0) });
-                    break;
-                }
-            }
         }
 
         // 속성·지속 피해 (숫자 한 개). 저주가 걸려 있으면 더 들어간다. kill 이면 죽을 때 처치까지.
@@ -1377,6 +1326,7 @@ namespace TOD
             e.curseTime = Mathf.Max(0, e.curseTime - dt);
             e.poisonTime = Mathf.Max(0, e.poisonTime - dt);
             e.sleepTime = Mathf.Max(0, e.sleepTime - dt);
+            e.stunTime = Mathf.Max(0, e.stunTime - dt);
             e.charmTime = Mathf.Max(0, e.charmTime - dt);
             if (e.burnTime <= 0) e.burnDps = 0;
             if (e.slowTime <= 0) { e.slow = 0; e.slothStacks = 0; }
@@ -1452,7 +1402,7 @@ namespace TOD
             UpdateStatus(r, e, dt);
             if (e.hp <= 0) return;
             if (UpdateBossTransition(r, e, dt)) return;   // 23차-boss7: 경직 → 포효 → 체력 회복
-            if (e.sleepTime > 0) return;   // 22차 나태: 잠든 동안 움직이지도 공격하지도 않는다
+            if (e.sleepTime > 0 || e.stunTime > 0) return;   // 22차 나태: 잠든 동안 움직이지도 공격하지도 않는다. 28차-frame 기절(stunTime)도 같음
             float chill = 1 - e.slow;   // 나태 둔화: 이동·돌진·행동 대기가 함께 느려진다
             dt *= Mathf.Max(.1f, chill);
             if (e.brain != null) { UpdateBoss(r, e, dt, gap, near); return; }   // 23차-boss7: 칠죄종 보스 패턴
@@ -1585,7 +1535,8 @@ namespace TOD
                 p.motion += ((moving ? 1 : 0) - p.motion) * Mathf.Min(1, dt * H.motionLerp);
                 float factor = Mathf.Max(H.minSpeedFactor, 1 - r.knots.Count * r.encumbrance);
                 float speed = H.moveSpeed * (1 + r.Gear(StatKind.Speed)) * r.moveScale * WeatherMoveScale(r) * factor * (r.mood == Mood.Frenzy ? H.frenzySpeed : 1)
-                    * (1 - Mathf.Clamp01(p.slow));   // 얼음 보스: 둔화
+                    * (1 - Mathf.Clamp01(p.slow))   // 얼음 보스: 둔화
+                    * SinsMoveScale(r);              // 28차-frame 죄종 MoveScale
                 p.vx = move.x * speed;
                 p.vy = move.y * speed * WorldVertical;
                 p.x = Mathf.Clamp(p.x + p.vx * dt, A.wallLeft, A.wallRight);
@@ -1612,6 +1563,7 @@ namespace TOD
             else r.winding = 0;
             UpdateNeedles(r, dt);
             if (input.pull) Pull(r);
+            SinsUpdate(r, dt);   // 28차-frame 죄종 진입점 Update
             foreach (Enemy dead in r.enemies.Where(e => e.hp <= 0).ToList()) Retire(r, dead);
 
             if (r.phase == Phase.Combat && r.roundKind == RoundKind.Survival && r.elapsed < r.roundLength) UpdateSpawns(r, dt);
@@ -1705,6 +1657,7 @@ namespace TOD
             p.dashFacing = p.facing;
             Act(p, HeroAction.Dash);
             Event(r, "dash");
+            SinsDash(r);   // 28차-frame
         }
 
         void UpdateDash(RunState r, float dt)

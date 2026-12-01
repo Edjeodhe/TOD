@@ -105,15 +105,6 @@
                     <ui:VisualElement class="bar-ink" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement name="controls-hint" class="controls-hint" picking-mode="Ignore">
-                <ui:Label text="WASD 이동" />
-                <ui:Label text="좌클릭 바늘 발사" />
-                <ui:Label text="우클릭 실 당기기" />
-                <ui:Label text="Space 대쉬" />
-                <ui:Label text="E 상호작용" />
-                <ui:Label text="1~5 포션" />
-                <ui:Label text="Esc 일시 정지" />
-            </ui:VisualElement>
         </ui:VisualElement>
 
         <!-- 로비 = 15차 재봉실 허브: 방과 시설은 씬 Hub(월드)가 그리고, 여기에는 위쪽 띠와 꼬리표, 아래 안내만 (GameUI.Hub.cs, Hub.uss) -->

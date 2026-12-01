@@ -70,12 +70,14 @@ namespace TOD
         // 22차 칠죄종: 나태 겹(다 차면 잠듦) · 잠 남은 시간, 색욕 매혹 남은 시간(공격 안 함), 탐욕 저당(저주가 탐욕에서 왔는지 = 처치 때 금화)
         public int slothStacks;
         public float sleepTime, charmTime;
+        public float stunTime;               // 28차-frame 기절: 남은 시간 동안 움직이지도 공격하지도 않는다 (잠과 같지만 나태 겹·그림과 따로, 어느 죄종이든 씀)
         public bool pawned;
         public Element element;              // 16차: 층 속성 (그 층 몬스터는 모두 같은 속성)
         public bool IsBoss => type.id == "boss";
         public BossBrain brain;              // 23차-boss7: 칠죄종 보스의 패턴, 2페이즈 (CombatBoss.cs). 공용 보스, 일반 몬스터는 null
         public bool killed;                  // 처치 처리를 이미 했는지 (풀에서 꺼낼 때 ClearStatus 가 지운다)
-        public void ClearStatus() { burnDps = burnTime = slow = slowTime = curse = curseTime = poisonDps = poisonTime = dotTick = dotPending = sleepTime = charmTime = 0; poisonStacks = slothStacks = 0; pawned = false; killed = false; }
+        public void ClearStatus() { burnDps = burnTime = slow = slowTime = curse = curseTime = poisonDps = poisonTime = dotTick = dotPending = sleepTime = charmTime = stunTime = 0; poisonStacks = slothStacks = 0; pawned = false; killed = false; System.Array.Clear(sinState, 0, sinState.Length); }
+        public readonly object[] sinState = new object[SinSlots.Count];   // 28차-frame: 죄종 파일마다 이 적에게 붙이는 제 상태 (Combat.SinSet.EnemyState, 풀에서 꺼낼 때 비움)
     }
 
     public class Strand : Point
@@ -89,7 +91,8 @@ namespace TOD
         public bool moved;                    // 25차: 욕망 '집착'으로 이미 한 번 옮겨붙은 실 — 다시는 옮겨가지 않는다 (우클릭 연타 연쇄 처치 막기)
         public Element? element;              // 대쉬 흔적이 만든 실은 속성이 없다 → 등반의 속성을 쓴다
         public Vector2 bite;
-        public Strand Copy() => (Strand)MemberwiseClone();
+        public object[] sinState;             // 28차-frame: 죄종 파일이 이 바늘에 붙이는 제 상태 (Combat.SinSet.NeedleState, 처음 쓸 때 만든다)
+        public Strand Copy() { var c = (Strand)MemberwiseClone(); c.sinState = sinState == null ? null : (object[])sinState.Clone(); return c; }
     }
 
     // 보스가 실에 묶여 종이처럼 잘리는 연출 상태. 뷰가 time 으로 단계를 나눠 그린다.
@@ -106,7 +109,7 @@ namespace TOD
     public class Echo { public float until; public List<Strand> strands; }
 
     // ElementHit = 속성 피해 그림(ElementTone.hit), Chain = 번개가 옆 적에게 튀는 줄기 (x,y → toX,toY)
-    public enum FxKind { Sprite, Flip, Number, Combo, Burst, Slash, Dust, Pull, Cut, Sliced, Transfer, Afterimage, Bind, ElementHit, Chain, Proc, BossHit, Growth, Sew }   // Proc = 부가 세트 발동, BossHit = 보스 속성 공격이 주인공에 맞음, Growth = 21차 증강 성장 (주인공을 따라감, text = 오른 능력치), Sew = 24차 바느질 타격 파티클 (pop = 타수, bound = 결박)
+    public enum FxKind { Sprite, Flip, Number, Combo, Burst, Slash, Dust, Pull, Cut, Sliced, Transfer, Afterimage, Bind, ElementHit, Chain, Proc, BossHit, Growth, Sew, Sin }   // 28차-frame Sin = 죄종 파일의 이펙트 (element = 죄종, tag = 그 파일이 정한 이름, data = 아무 값) → View/Sin/<죄종>.cs DrawFx. Proc = 부가 세트 발동, BossHit = 보스 속성 공격이 주인공에 맞음, Growth = 21차 증강 성장 (주인공을 따라감, text = 오른 능력치), Sew = 24차 바느질 타격 파티클 (pop = 타수, bound = 결박)
     public enum FxSprite { None, Pull, Dash, Boss, Needle, Stitch, Streak, Launch, Dodge, Shock }
     public enum FlipSheet { Puncture, Slash, Snip, Flash, Muzzle, Thunk }
 
@@ -124,6 +127,8 @@ namespace TOD
         public bool crit;                     // 치명타 피해 숫자 (치명타 글꼴 + 아이콘)
         public Point follow;                  // 이 점을 따라 그린다 (결박 폭발 → 끌려가는 적)
         public string text;
+        public string tag;                    // 28차-frame FxKind.Sin 의 종류 이름 (죄종 파일끼리 겹쳐도 됨, element 로 나뉨)
+        public object data;                   // 28차-frame 죄종 파일이 넘기는 값
         public int pop;
         public EnemyType type;
         public float Fade => max > 0 ? time / max : 0;
@@ -143,6 +148,8 @@ namespace TOD
         public float time, elapsed, desire, maxDesire, hp, maxHp, yarn, yarnBonus, recharge, damage, dashRate = 1, encumbrance;
         // 바늘·이동 능력치 (증강으로 오른다)
         public float fireInterval, reach, needleSpeed = 1, moveScale = 1;
+        // 28차 증강 몫: 바늘 갈래(+개), 실 굵기(+배율), 층 입장 욕망 배율 (조각 능력치와 더해 같은 경로로 읽는다)
+        public float multishotBonus, threadWidthBonus, entryDesireScale = 1;
         // 라운드
         public int roundIndex;
         public RoundKind roundKind;
@@ -203,6 +210,7 @@ namespace TOD
         public int hintSerial;               // 층 암시 문구를 다시 띄울 때마다 +1 (라운드 시작 · 개발자 모드)
         public readonly Dictionary<SetDef, int> procCharges = new();   // 부가 세트 → 충전 수 (procCharge 이상 = 준비)
         public readonly List<GameEvent> events = new();
+        public readonly object[] sinState = new object[SinSlots.Count];   // 28차-frame: 죄종 파일마다 이번 등반 상태 (Combat.SinSet.RunState)
 
         public float Gear(StatKind kind) => gearStats[kind];
     }

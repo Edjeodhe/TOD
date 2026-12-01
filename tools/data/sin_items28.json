@@ -1,0 +1,3801 @@
+{
+ "pieces": [
+  {
+   "index": 0,
+   "name": "그을린 골무",
+   "set": "wrath",
+   "cost": 1,
+   "trait": "scorchedThimble",
+   "args": [
+    0.15
+   ],
+   "text": "화상 피해 +{0%}",
+   "flavor": "참다 참다 그을린 손끝.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_wrath_1",
+   "order": 0
+  },
+  {
+   "index": 1,
+   "name": "불씨 핀",
+   "set": "wrath",
+   "cost": 1,
+   "trait": "emberPin",
+   "args": [
+    0.15,
+    1
+   ],
+   "text": "바늘이 박힐 때 {0%} 확률로 화상 +{1}겹",
+   "flavor": "꽂아 두면 저절로 달아오른다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_wrath_2",
+   "order": 1
+  },
+  {
+   "index": 2,
+   "name": "성난 바늘꽂이",
+   "set": "wrath",
+   "cost": 2,
+   "trait": "angryCushion",
+   "args": [
+    1
+   ],
+   "text": "폭발 뒤에도 바늘 {0}개가 박힌 채 남음",
+   "flavor": "바늘이 전부 바깥을 겨눈다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_wrath_3",
+   "order": 8
+  },
+  {
+   "index": 3,
+   "name": "피 묻은 가위",
+   "set": "wrath",
+   "cost": 3,
+   "trait": "bloodyShears",
+   "args": [
+    0.3,
+    2
+   ],
+   "text": "체력 {0%} 이하일 때 폭발 {1}배",
+   "flavor": "닦아도 닦아도 붉다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "icon": "item_wrath_4",
+   "order": 14
+  },
+  {
+   "index": 4,
+   "name": "지옥불 재봉틀",
+   "set": "wrath",
+   "cost": 4,
+   "trait": "hellfireMachine",
+   "args": [
+    2
+   ],
+   "text": "바늘마다 작은 불덩이, 박힐 때 작게 터지고 화상 {0}겹",
+   "flavor": "밟을 때마다 지옥의 아궁이가 열린다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_wrath_5",
+   "order": 18
+  },
+  {
+   "index": 5,
+   "name": "늘어진 실타래",
+   "set": "sloth",
+   "cost": 1,
+   "trait": "saggingSkein",
+   "args": [
+    0.2
+   ],
+   "text": "바늘이 무거워지는 속도 +{0%}",
+   "flavor": "풀다 만 채로 몇 해가 지났다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_sloth_1",
+   "order": 0
+  },
+  {
+   "index": 6,
+   "name": "졸린 단추",
+   "set": "sloth",
+   "cost": 1,
+   "trait": "sleepyButton",
+   "args": [
+    0.2
+   ],
+   "text": "묵힘 최대 +{0%}",
+   "flavor": "구멍 네 개가 꾸벅꾸벅.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_sloth_2",
+   "order": 1
+  },
+  {
+   "index": 7,
+   "name": "무거운 매듭 추",
+   "set": "sloth",
+   "cost": 2,
+   "trait": "heavyKnotWeight",
+   "args": [
+    0.1
+   ],
+   "text": "깔린 매듭 하나마다 무거워지는 속도 +{0%}",
+   "flavor": "움직이지 않아도 쌓인다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_sloth_3",
+   "order": 8
+  },
+  {
+   "index": 8,
+   "name": "잠의 무게추",
+   "set": "sloth",
+   "cost": 3,
+   "trait": "sleepWeight",
+   "args": [],
+   "text": "다 묵힌 바늘을 당기면 둘레 적에게도 피해",
+   "flavor": "내려놓으면 바닥이 꺼진다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "icon": "item_sloth_4",
+   "order": 14
+  },
+  {
+   "index": 9,
+   "name": "멈춘 시계",
+   "set": "sloth",
+   "cost": 4,
+   "trait": "stoppedClock",
+   "args": [
+    0.3,
+    2
+   ],
+   "text": "당기기를 참는 동안 둘레 적이 {0%} 느려지고, 당기면 풀리며 묵힘 {1}배",
+   "flavor": "바늘이 멈춘 뒤로 아무도 늙지 않았다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_sloth_5",
+   "order": 18
+  },
+  {
+   "index": 10,
+   "name": "초록 실밥",
+   "set": "envy",
+   "cost": 1,
+   "trait": "greenStitch",
+   "args": [
+    0.15
+   ],
+   "text": "독 피해 +{0%}",
+   "flavor": "남의 옷에서 뽑아 왔다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_envy_1",
+   "order": 0
+  },
+  {
+   "index": 11,
+   "name": "곁눈질 단추",
+   "set": "envy",
+   "cost": 1,
+   "trait": "glanceButton",
+   "args": [
+    0.15,
+    1
+   ],
+   "text": "바늘이 박힐 때 {0%} 확률로 독 +{1}겹",
+   "flavor": "늘 옆 사람 외투만 본다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_envy_2",
+   "order": 1
+  },
+  {
+   "index": 12,
+   "name": "조급한 시침핀",
+   "set": "envy",
+   "cost": 2,
+   "trait": "hastyPin",
+   "args": [
+    6,
+    1
+   ],
+   "text": "독 {0}겹 이상인 적은 결박에 필요한 가닥 -{1}",
+   "flavor": "남보다 먼저 꽂아야 한다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_envy_3",
+   "order": 8
+  },
+  {
+   "index": 13,
+   "name": "질투의 거울 바늘",
+   "set": "envy",
+   "cost": 3,
+   "trait": "mirrorNeedle",
+   "args": [
+    2
+   ],
+   "text": "보스·정예는 독 겹당 피해 {0}배",
+   "flavor": "큰 것을 비출수록 날카로워진다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "icon": "item_envy_4",
+   "order": 14
+  },
+  {
+   "index": 14,
+   "name": "역병 재봉틀",
+   "set": "envy",
+   "cost": 4,
+   "trait": "plagueMachine",
+   "args": [
+    1,
+    1
+   ],
+   "text": "바늘이 박힌 자리에서 독 안개가 퍼져 둘레 적에게 {0}초마다 {1}겹",
+   "flavor": "돌릴 때마다 초록 안개를 토한다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_envy_5",
+   "order": 18
+  },
+  {
+   "index": 15,
+   "name": "구리 동전 지갑",
+   "set": "greed",
+   "cost": 1,
+   "trait": "copperPurse",
+   "args": [
+    1
+   ],
+   "text": "던질 때 동전 +{0}",
+   "flavor": "닳은 구리 동전이 짤랑짤랑 보챈다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_greed_1",
+   "order": 0
+  },
+  {
+   "index": 16,
+   "name": "무게 추 동전",
+   "set": "greed",
+   "cost": 1,
+   "trait": "weightedCoin",
+   "args": [
+    0.15
+   ],
+   "text": "동전 피해 +{0%}",
+   "flavor": "가벼운 동전 속에 납을 채웠다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_greed_2",
+   "order": 1
+  },
+  {
+   "index": 17,
+   "name": "금실 바늘",
+   "set": "greed",
+   "cost": 2,
+   "trait": "goldNeedle",
+   "args": [],
+   "text": "동전이 바늘 박힌 적을 먼저 노림",
+   "flavor": "금실이 동전에게 길을 가르쳐 준다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_greed_3",
+   "order": 8
+  },
+  {
+   "index": 18,
+   "name": "금 화살촉",
+   "set": "greed",
+   "cost": 3,
+   "trait": "goldArrowhead",
+   "args": [
+    -0.3
+   ],
+   "text": "동전이 곧게 날아가 끝없이 꿰뚫음 (피해 {0%})",
+   "flavor": "녹여 두드리니 화살촉이 되었다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "icon": "item_greed_4",
+   "order": 14
+  },
+  {
+   "index": 19,
+   "name": "마이다스의 바늘",
+   "set": "greed",
+   "cost": 4,
+   "trait": "midasNeedle",
+   "args": [
+    8
+   ],
+   "text": "동전으로 쓰러진 적이 금 조각상이 되어 터지며 동전 {0}개",
+   "flavor": "찌르는 것마다 금이 된다. 손은 잡지 마라.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_greed_5",
+   "order": 18
+  },
+  {
+   "index": 20,
+   "name": "부스러기 주머니",
+   "set": "gluttony",
+   "cost": 1,
+   "trait": "crumbPouch",
+   "args": [
+    0.15
+   ],
+   "text": "물기 피해 +{0%}",
+   "flavor": "언제 먹은 건지 모를 빵 조각.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_1",
+   "order": 0
+  },
+  {
+   "index": 21,
+   "name": "이빨 단추",
+   "set": "gluttony",
+   "cost": 1,
+   "trait": "toothButton",
+   "args": [
+    0.05
+   ],
+   "text": "물기 흡혈 +{0%}",
+   "flavor": "단추 구멍 대신 이빨이 났다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_2",
+   "order": 1
+  },
+  {
+   "index": 22,
+   "name": "끝없는 식탁보",
+   "set": "gluttony",
+   "cost": 2,
+   "trait": "endlessTablecloth",
+   "args": [
+    3,
+    3
+   ],
+   "text": "물어 처치할 때마다 {0}초 동안 물기 +1타 (최대 +{1})",
+   "flavor": "펼쳐도 펼쳐도 끝이 없다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_3",
+   "order": 8
+  },
+  {
+   "index": 23,
+   "name": "삼키는 골무",
+   "set": "gluttony",
+   "cost": 3,
+   "trait": "swallowThimble",
+   "args": [
+    1,
+    5
+   ],
+   "text": "물어 처치하면 최대 체력 +{0} (라운드당 {1}까지)",
+   "flavor": "끼운 손가락까지 삼키려 든다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_4",
+   "order": 14
+  },
+  {
+   "index": 24,
+   "name": "탐식의 아가리",
+   "set": "gluttony",
+   "cost": 4,
+   "trait": "gorgingMaw",
+   "args": [],
+   "text": "물기마다 둘레 적을 잠깐 빨아들임 (작은 소용돌이)",
+   "flavor": "벌린 입 속으로 바람이 분다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_gluttony_5",
+   "order": 18
+  },
+  {
+   "index": 25,
+   "name": "분홍 리본",
+   "set": "lust",
+   "cost": 1,
+   "trait": "pinkRibbon",
+   "args": [
+    0.05
+   ],
+   "text": "매혹 확률 +{0%}",
+   "flavor": "묶으면 풀고 싶어진다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_lust_1",
+   "order": 0
+  },
+  {
+   "index": 26,
+   "name": "향수병 단추",
+   "set": "lust",
+   "cost": 1,
+   "trait": "perfumeButton",
+   "args": [
+    0.5
+   ],
+   "text": "매혹 시간 +{0}초",
+   "flavor": "단추 구멍에서 달콤한 냄새.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_lust_2",
+   "order": 1
+  },
+  {
+   "index": 27,
+   "name": "춤추는 무용 신",
+   "set": "lust",
+   "cost": 2,
+   "trait": "dancingShoes",
+   "args": [
+    0.3
+   ],
+   "text": "대쉬로 지나친 적 {0%} 확률 매혹",
+   "flavor": "발끝이 먼저 다가간다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_lust_3",
+   "order": 8
+  },
+  {
+   "index": 28,
+   "name": "얽힌 연인의 실",
+   "set": "lust",
+   "cost": 3,
+   "trait": "entangledLovers",
+   "args": [
+    0.5
+   ],
+   "text": "매혹된 적 둘을 실로 묶어, 한쪽이 받은 피해의 {0%}를 다른 쪽도 받음",
+   "flavor": "둘이 하나로 꼬여 풀리지 않는다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "icon": "item_lust_4",
+   "order": 14
+  },
+  {
+   "index": 29,
+   "name": "사랑의 노예",
+   "set": "lust",
+   "cost": 4,
+   "trait": "loveSlave",
+   "args": [],
+   "text": "라운드에서 처음 매혹한 정예가 라운드 끝까지 내 편",
+   "flavor": "한 번 바친 마음은 돌려받지 못한다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_lust_5",
+   "order": 18
+  },
+  {
+   "index": 30,
+   "name": "광낸 단추",
+   "set": "pride",
+   "cost": 1,
+   "trait": "polishedButton",
+   "args": [
+    0.1
+   ],
+   "text": "왕관 쓴 동안 피해 +{0%}",
+   "flavor": "제 얼굴이 비칠 만큼 닦았다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_pride_1",
+   "order": 0
+  },
+  {
+   "index": 31,
+   "name": "왕관 핀",
+   "set": "pride",
+   "cost": 1,
+   "trait": "crownPin",
+   "args": [
+    0.5
+   ],
+   "text": "왕관 지속 +{0}초",
+   "flavor": "머리를 숙이면 떨어진다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_pride_2",
+   "order": 1
+  },
+  {
+   "index": 32,
+   "name": "왕좌의 계단",
+   "set": "pride",
+   "cost": 2,
+   "trait": "throneSteps",
+   "args": [
+    1
+   ],
+   "text": "왕관 지속 +{0}초",
+   "flavor": "오를수록 아래가 작아 보인다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_pride_3",
+   "order": 8
+  },
+  {
+   "index": 33,
+   "name": "높은 굽 골무",
+   "set": "pride",
+   "cost": 3,
+   "trait": "highHeelThimble",
+   "args": [
+    2
+   ],
+   "text": "왕관 쓴 동안 체력이 가득하면 피해 {0}배",
+   "flavor": "내려다보는 높이가 좋다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "icon": "item_pride_4",
+   "order": 14
+  },
+  {
+   "index": 34,
+   "name": "폭군의 홀",
+   "set": "pride",
+   "cost": 4,
+   "trait": "tyrantScepter",
+   "args": [
+    1
+   ],
+   "text": "왕관을 쓰는 순간 화면의 모든 적 {0}초 기절 + 별 비",
+   "flavor": "흔들기만 하면 모두가 엎드린다.",
+   "shape": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_pride_5",
+   "order": 18
+  },
+  {
+   "index": 49,
+   "name": "성냥 바늘",
+   "set": "wrath",
+   "cost": 1,
+   "trait": "matchNeedle",
+   "args": [
+    1
+   ],
+   "text": "화상 지속 +{0}초",
+   "flavor": "그을 때마다 짧게 화를 낸다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_wrath_1",
+   "order": 2
+  },
+  {
+   "index": 50,
+   "name": "숯 실밥",
+   "set": "wrath",
+   "cost": 1,
+   "trait": "charcoalStitch",
+   "args": [
+    1
+   ],
+   "text": "화상 걸린 적을 처치하면 둘레 적 화상 {0}겹",
+   "flavor": "타고 남은 실밥이 아직 따뜻하다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_wrath_2",
+   "order": 3
+  },
+  {
+   "index": 51,
+   "name": "달군 가위",
+   "set": "wrath",
+   "cost": 1,
+   "trait": "heatedShears",
+   "args": [
+    0.15
+   ],
+   "text": "폭발 반경 +{0%}",
+   "flavor": "날이 붉어질 때까지 불에 넣었다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_wrath_1",
+   "order": 4
+  },
+  {
+   "index": 52,
+   "name": "화난 매듭",
+   "set": "wrath",
+   "cost": 1,
+   "trait": "angryKnot",
+   "args": [
+    0.15
+   ],
+   "text": "폭발 피해 +{0%}",
+   "flavor": "풀려고 할수록 단단히 성을 낸다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_wrath_2",
+   "order": 5
+  },
+  {
+   "index": 53,
+   "name": "불티 단추",
+   "set": "wrath",
+   "cost": 1,
+   "trait": "sparkButton",
+   "args": [
+    2
+   ],
+   "text": "폭발할 때 불티 {0}개가 튀어 다른 적에게 화상",
+   "flavor": "구멍마다 불티가 들락날락한다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_wrath_1",
+   "order": 6
+  },
+  {
+   "index": 54,
+   "name": "피 묻은 천",
+   "set": "wrath",
+   "cost": 1,
+   "trait": "bloodyCloth",
+   "args": [
+    0.5,
+    0.2
+   ],
+   "text": "체력 {0%} 아래에서 화상 피해 +{1%}",
+   "flavor": "제 피로 물들인 천이 더 잘 탄다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_wrath_2",
+   "order": 7
+  },
+  {
+   "index": 55,
+   "name": "연쇄 도화선",
+   "set": "wrath",
+   "cost": 2,
+   "trait": "chainFuse",
+   "args": [
+    1
+   ],
+   "text": "폭발이 다른 화상 적에 닿으면 그 적도 터짐 ({0}번)",
+   "flavor": "한 번 붙은 불은 옆으로 옮아간다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_wrath_3",
+   "order": 9
+  },
+  {
+   "index": 56,
+   "name": "불꽃 실타래",
+   "set": "wrath",
+   "cost": 2,
+   "trait": "flameSkein",
+   "args": [
+    2
+   ],
+   "text": "결박 당기기 폭발 {0}배",
+   "flavor": "풀리는 족족 불꽃이 인다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_wrath_3",
+   "order": 10
+  },
+  {
+   "index": 57,
+   "name": "화염 대쉬 신",
+   "set": "wrath",
+   "cost": 2,
+   "trait": "flameDashShoes",
+   "args": [
+    2
+   ],
+   "text": "대쉬한 길에 불길, 닿은 적 화상 {0}겹",
+   "flavor": "발자국마다 불이 붙는 구두.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_wrath_3",
+   "order": 11
+  },
+  {
+   "index": 58,
+   "name": "그을린 장갑",
+   "set": "wrath",
+   "cost": 2,
+   "trait": "scorchedGlove",
+   "args": [
+    1,
+    3
+   ],
+   "text": "폭발할 때 체력 {0} 회복 (초당 {1}까지)",
+   "flavor": "뜨거운 것을 쥐어야 손이 낫는다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_wrath_3",
+   "order": 12
+  },
+  {
+   "index": 59,
+   "name": "불티 리본",
+   "set": "wrath",
+   "cost": 2,
+   "trait": "sparkRibbon",
+   "args": [
+    2
+   ],
+   "text": "폭발하면 다음 바늘이 화상 {0}겹",
+   "flavor": "묶어 두면 다음 불씨를 기다린다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_wrath_3",
+   "order": 13
+  },
+  {
+   "index": 60,
+   "name": "울부짖는 재봉틀",
+   "set": "wrath",
+   "cost": 3,
+   "trait": "howlingMachine",
+   "args": [
+    0.6
+   ],
+   "text": "헛당기면 털실을 돌려받고 다음 폭발 +{0%}",
+   "flavor": "헛손질할수록 더 크게 운다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_wrath_4",
+   "order": 15
+  },
+  {
+   "index": 61,
+   "name": "화산 골무",
+   "set": "wrath",
+   "cost": 3,
+   "trait": "volcanoThimble",
+   "args": [
+    8,
+    1
+   ],
+   "text": "화상 {0}겹 이상인 적은 {1}초마다 작게 터짐",
+   "flavor": "안쪽에서 무언가 끓고 있다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "icon": "item_wrath_4",
+   "order": 16
+  },
+  {
+   "index": 62,
+   "name": "불의 고리",
+   "set": "wrath",
+   "cost": 3,
+   "trait": "ringOfFire",
+   "args": [
+    0.5,
+    1
+   ],
+   "text": "내 둘레 불 고리, 닿는 적은 {0}초마다 화상 {1}겹",
+   "flavor": "둘러싼 불이 다가오는 것을 막아 준다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_wrath_4",
+   "order": 17
+  },
+  {
+   "index": 63,
+   "name": "불사조 깃털",
+   "set": "wrath",
+   "cost": 4,
+   "trait": "phoenixFeather",
+   "args": [
+    0.3,
+    10,
+    2
+   ],
+   "text": "죽을 때 불꽃 폭발과 함께 체력 {0%}로 부활 (등반당 1번), 뒤 {1}초 동안 폭발 연속 +{2}번",
+   "flavor": "재 속에서 다시 깃을 편다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "icon": "item_wrath_5",
+   "order": 19
+  },
+  {
+   "index": 64,
+   "name": "베개 솜",
+   "set": "sloth",
+   "cost": 1,
+   "trait": "pillowStuffing",
+   "args": [
+    0.02
+   ],
+   "text": "바늘 박힌 적 둔화 +{0%}",
+   "flavor": "머리를 대면 일어나기 싫어진다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_sloth_1",
+   "order": 2
+  },
+  {
+   "index": 65,
+   "name": "하품 실밥",
+   "set": "sloth",
+   "cost": 1,
+   "trait": "yawnStitch",
+   "args": [
+    0.2
+   ],
+   "text": "잠든 적에게 피해 +{0%}",
+   "flavor": "보기만 해도 하품이 옮는다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_sloth_2",
+   "order": 3
+  },
+  {
+   "index": 66,
+   "name": "꾸벅 핀",
+   "set": "sloth",
+   "cost": 1,
+   "trait": "noddingPin",
+   "args": [
+    0.5
+   ],
+   "text": "잠드는 시간 +{0}초",
+   "flavor": "고개가 떨어질 때마다 한 번 찌른다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_sloth_1",
+   "order": 4
+  },
+  {
+   "index": 67,
+   "name": "느린 모래시계",
+   "set": "sloth",
+   "cost": 1,
+   "trait": "slowHourglass",
+   "args": [
+    2
+   ],
+   "text": "바늘이 적에 박혀 있는 시간 +{0}초",
+   "flavor": "모래가 내려가기를 귀찮아한다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_sloth_2",
+   "order": 5
+  },
+  {
+   "index": 68,
+   "name": "무거운 단추",
+   "set": "sloth",
+   "cost": 1,
+   "trait": "heavyButton",
+   "args": [
+    1
+   ],
+   "text": "다 묵힌 바늘을 당기면 털실 {0} 돌려받음",
+   "flavor": "달면 옷자락이 축 처진다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_sloth_1",
+   "order": 6
+  },
+  {
+   "index": 69,
+   "name": "이불 조각",
+   "set": "sloth",
+   "cost": 1,
+   "trait": "quiltPatch",
+   "args": [
+    0.1
+   ],
+   "text": "가만히 있는 동안 받는 피해 -{0%}",
+   "flavor": "덮으면 아무 일도 없을 것 같다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_sloth_2",
+   "order": 7
+  },
+  {
+   "index": 70,
+   "name": "자장가 실",
+   "set": "sloth",
+   "cost": 2,
+   "trait": "lullabyThread",
+   "args": [
+    0.3,
+    2
+   ],
+   "text": "적이 잠들면 둘레 적 둔화 {0%} ({1}초)",
+   "flavor": "가늘게 떨며 자장가를 흥얼거린다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_sloth_3",
+   "order": 9
+  },
+  {
+   "index": 71,
+   "name": "꿈 거미줄",
+   "set": "sloth",
+   "cost": 2,
+   "trait": "dreamWeb",
+   "args": [
+    2
+   ],
+   "text": "잠든 적에게 박힌 바늘은 {0}배 빨리 무거워짐",
+   "flavor": "꿈에 걸린 것은 빠져나가지 못한다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_sloth_3",
+   "order": 10
+  },
+  {
+   "index": 72,
+   "name": "몽유 바늘",
+   "set": "sloth",
+   "cost": 2,
+   "trait": "sleepwalkNeedle",
+   "args": [
+    1
+   ],
+   "text": "잠든 적을 당겨도 깨우지 않음 ({0}번)",
+   "flavor": "자면서도 바느질을 멈추지 않는다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_sloth_3",
+   "order": 11
+  },
+  {
+   "index": 73,
+   "name": "늦잠 모자",
+   "set": "sloth",
+   "cost": 2,
+   "trait": "lateCap",
+   "args": [
+    4,
+    1
+   ],
+   "text": "당기기 사이가 {0}초 넘으면 결박에 필요한 가닥 -{1}",
+   "flavor": "해가 중천인데 아직 머리에 얹혀 있다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_sloth_3",
+   "order": 12
+  },
+  {
+   "index": 74,
+   "name": "잠든 실패",
+   "set": "sloth",
+   "cost": 2,
+   "trait": "sleepingSpool",
+   "args": [
+    1
+   ],
+   "text": "다 묵힌 바늘로 처치하면 털실 +{0}",
+   "flavor": "감긴 실이 저절로 돌아온다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_sloth_3",
+   "order": 13
+  },
+  {
+   "index": 75,
+   "name": "꿈 사냥꾼",
+   "set": "sloth",
+   "cost": 3,
+   "trait": "dreamHunter",
+   "args": [
+    3
+   ],
+   "text": "잠든 적을 처치하면 {0}초 동안 새 바늘이 다 묵힌 채 박힘",
+   "flavor": "꿈을 잡아 바늘 끝에 매단다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_sloth_4",
+   "order": 15
+  },
+  {
+   "index": 76,
+   "name": "영원한 오후",
+   "set": "sloth",
+   "cost": 3,
+   "trait": "endlessAfternoon",
+   "args": [
+    0.01
+   ],
+   "text": "라운드가 흐를수록 묵힘 최대 증가 (초당 +{0%})",
+   "flavor": "시계는 세 시에서 움직이지 않는다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "icon": "item_sloth_4",
+   "order": 16
+  },
+  {
+   "index": 77,
+   "name": "베갯잇 결박",
+   "set": "sloth",
+   "cost": 3,
+   "trait": "pillowcaseBind",
+   "args": [
+    3
+   ],
+   "text": "잠든 적은 바늘 {0}개로 결박",
+   "flavor": "베갯잇에 싸이면 누구든 얌전해진다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_sloth_4",
+   "order": 17
+  },
+  {
+   "index": 78,
+   "name": "백일몽",
+   "set": "sloth",
+   "cost": 4,
+   "trait": "daydream",
+   "args": [],
+   "text": "잠든 적이 있는 동안 분신이 나와 같이 바늘을 던짐",
+   "flavor": "눈을 뜬 채 꾸는 꿈이 대신 일한다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "icon": "item_sloth_5",
+   "order": 19
+  },
+  {
+   "index": 79,
+   "name": "독 묻은 골무",
+   "set": "envy",
+   "cost": 1,
+   "trait": "poisonThimble",
+   "args": [
+    1
+   ],
+   "text": "독 지속 +{0}초",
+   "flavor": "끼우기만 해도 손끝이 저린다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_envy_1",
+   "order": 2
+  },
+  {
+   "index": 80,
+   "name": "질투의 바늘귀",
+   "set": "envy",
+   "cost": 1,
+   "trait": "envyEye",
+   "args": [
+    2
+   ],
+   "text": "독 최대 겹 +{0}",
+   "flavor": "남의 실이 더 잘 꿰어지는 것 같다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_envy_2",
+   "order": 3
+  },
+  {
+   "index": 81,
+   "name": "이끼 실",
+   "set": "envy",
+   "cost": 1,
+   "trait": "mossThread",
+   "args": [
+    0.01
+   ],
+   "text": "독 겹마다 그 적이 주는 피해 -{0%}",
+   "flavor": "축축한 그늘에서만 자란다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_envy_1",
+   "order": 4
+  },
+  {
+   "index": 82,
+   "name": "쓴 즙 병",
+   "set": "envy",
+   "cost": 1,
+   "trait": "bitterVial",
+   "args": [
+    1
+   ],
+   "text": "독이 옮겨갈 때 +{0}겹 더",
+   "flavor": "한 방울이면 혀가 오그라든다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_envy_2",
+   "order": 5
+  },
+  {
+   "index": 83,
+   "name": "남의 골무",
+   "set": "envy",
+   "cost": 1,
+   "trait": "othersThimble",
+   "args": [
+    1
+   ],
+   "text": "독 걸린 적을 처치하면 체력 +{0}",
+   "flavor": "내 손가락에 더 잘 맞는다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_envy_1",
+   "order": 6
+  },
+  {
+   "index": 84,
+   "name": "시샘 핀",
+   "set": "envy",
+   "cost": 1,
+   "trait": "jealousPin",
+   "args": [
+    1
+   ],
+   "text": "정예·보스에게는 독이 +{0}겹 더",
+   "flavor": "높은 자의 옷깃만 골라 찌른다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_envy_2",
+   "order": 7
+  },
+  {
+   "index": 85,
+   "name": "독 웅덩이",
+   "set": "envy",
+   "cost": 2,
+   "trait": "poisonPuddle",
+   "args": [
+    3
+   ],
+   "text": "독 걸린 적이 죽은 자리에 독 웅덩이 {0}초",
+   "flavor": "쓰러진 자리마다 초록 물이 고인다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_envy_3",
+   "order": 9
+  },
+  {
+   "index": 86,
+   "name": "질투의 가시",
+   "set": "envy",
+   "cost": 2,
+   "trait": "envyThorns",
+   "args": [],
+   "text": "당기기로 맞힌 적의 독 겹만큼 가시 파편이 둘레로 튐",
+   "flavor": "가진 자를 보면 가시가 돋는다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_envy_3",
+   "order": 10
+  },
+  {
+   "index": 87,
+   "name": "전염 실타래",
+   "set": "envy",
+   "cost": 2,
+   "trait": "contagionSkein",
+   "args": [
+    0.5
+   ],
+   "text": "독이 옮겨가는 거리 +{0%}",
+   "flavor": "한 올이 풀리면 옆 올도 풀린다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_envy_3",
+   "order": 11
+  },
+  {
+   "index": 88,
+   "name": "쓴맛 대쉬",
+   "set": "envy",
+   "cost": 2,
+   "trait": "bitterDash",
+   "args": [
+    2
+   ],
+   "text": "대쉬로 지나친 적 독 {0}겹",
+   "flavor": "지나간 자리에 쓴 냄새가 남는다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_envy_3",
+   "order": 12
+  },
+  {
+   "index": 89,
+   "name": "해독 거부",
+   "set": "envy",
+   "cost": 2,
+   "trait": "refuseAntidote",
+   "args": [
+    1
+   ],
+   "text": "독이 쌓일 때마다 지속이 처음으로 + {0}초",
+   "flavor": "약을 내밀면 고개를 돌린다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_envy_3",
+   "order": 13
+  },
+  {
+   "index": 90,
+   "name": "독사 실",
+   "set": "envy",
+   "cost": 3,
+   "trait": "viperThread",
+   "args": [],
+   "text": "독이 옮겨갈 때 독 줄기가 이어져 그 사이를 지나는 적도 맞음",
+   "flavor": "꿈틀대며 다음 먹이를 찾는다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_envy_4",
+   "order": 15
+  },
+  {
+   "index": 91,
+   "name": "시기하는 눈",
+   "set": "envy",
+   "cost": 3,
+   "trait": "envyingEye",
+   "args": [
+    30,
+    0.3
+   ],
+   "text": "화면의 독 겹 합이 {0}을 넘으면 모든 독 피해 +{1%}",
+   "flavor": "모두가 앓을 때 가장 크게 뜬다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "icon": "item_envy_4",
+   "order": 16
+  },
+  {
+   "index": 92,
+   "name": "녹색 역병",
+   "set": "envy",
+   "cost": 3,
+   "trait": "greenPlague",
+   "args": [],
+   "text": "독 걸린 적끼리 닿으면 겹을 나눠 가짐",
+   "flavor": "나누면 줄지 않고 늘어난다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_envy_4",
+   "order": 17
+  },
+  {
+   "index": 93,
+   "name": "질투의 여왕",
+   "set": "envy",
+   "cost": 4,
+   "trait": "envyQueen",
+   "args": [
+    0.01,
+    20
+   ],
+   "text": "독으로 처치할 때마다 그 적의 힘(속도 또는 피해 +{0%})을 라운드 끝까지 훔침 (최대 {1})",
+   "flavor": "남의 것은 모두 제 것이어야 한다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "icon": "item_envy_5",
+   "order": 19
+  },
+  {
+   "index": 94,
+   "name": "깎은 금화",
+   "set": "greed",
+   "cost": 1,
+   "trait": "clippedCoin",
+   "args": [
+    1,
+    0.1
+   ],
+   "text": "동전 맞은 적은 {0}초 동안 받는 피해 +{1%}",
+   "flavor": "테두리를 몰래 깎아 모아 두었다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_greed_1",
+   "order": 2
+  },
+  {
+   "index": 95,
+   "name": "금박 바늘귀",
+   "set": "greed",
+   "cost": 1,
+   "trait": "gildedEye",
+   "args": [
+    0.5
+   ],
+   "text": "동전도 치명타 (치명타 확률의 {0%})",
+   "flavor": "바늘귀만 번쩍번쩍 금칠을 했다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_greed_2",
+   "order": 3
+  },
+  {
+   "index": 96,
+   "name": "동전 꿰미",
+   "set": "greed",
+   "cost": 1,
+   "trait": "coinString",
+   "args": [
+    50,
+    0.05
+   ],
+   "text": "금화 {0}개마다 동전 피해 +{1%}",
+   "flavor": "구멍 난 동전을 줄줄이 꿰었다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_greed_1",
+   "order": 4
+  },
+  {
+   "index": 97,
+   "name": "날 선 테두리",
+   "set": "greed",
+   "cost": 1,
+   "trait": "sharpRim",
+   "args": [
+    1
+   ],
+   "text": "동전이 적 {0}명을 꿰뚫음",
+   "flavor": "가장자리를 숫돌에 갈았다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_greed_2",
+   "order": 5
+  },
+  {
+   "index": 98,
+   "name": "행운 동전",
+   "set": "greed",
+   "cost": 1,
+   "trait": "luckyCoin",
+   "args": [
+    0.05,
+    2
+   ],
+   "text": "던질 때 {0%} 확률로 동전 {1}배",
+   "flavor": "앞면이 나오면 두 배, 뒷면은 없다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_greed_1",
+   "order": 6
+  },
+  {
+   "index": 99,
+   "name": "놋쇠 단추",
+   "set": "greed",
+   "cost": 1,
+   "trait": "brassButton",
+   "args": [
+    0.2
+   ],
+   "text": "동전이 정예·보스에게 피해 +{0%}",
+   "flavor": "큰 손님 앞에서만 번쩍인다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_greed_2",
+   "order": 7
+  },
+  {
+   "index": 100,
+   "name": "동전 매듭",
+   "set": "greed",
+   "cost": 2,
+   "trait": "coinKnot",
+   "args": [
+    1
+   ],
+   "text": "당기기로 맞힌 적마다 동전 +{0}",
+   "flavor": "매듭마다 동전 한 닢을 묶었다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_greed_3",
+   "order": 9
+  },
+  {
+   "index": 101,
+   "name": "금박 결박",
+   "set": "greed",
+   "cost": 2,
+   "trait": "gildedBind",
+   "args": [
+    0.05
+   ],
+   "text": "결박 당기기 때 보유 금화 {0%}만큼 동전을 한꺼번에",
+   "flavor": "묶인 자는 몸값을 치러야 한다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_greed_3",
+   "order": 10
+  },
+  {
+   "index": 102,
+   "name": "튀는 동전",
+   "set": "greed",
+   "cost": 2,
+   "trait": "bouncingCoin",
+   "args": [
+    0.3
+   ],
+   "text": "동전이 {0%} 확률로 옆 적에게 튕김",
+   "flavor": "바닥에 떨어져도 가만있지 않는다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_greed_3",
+   "order": 11
+  },
+  {
+   "index": 103,
+   "name": "금화 소나기",
+   "set": "greed",
+   "cost": 2,
+   "trait": "coinShower",
+   "args": [
+    4
+   ],
+   "text": "대쉬하면 둘레에 동전 {0}개",
+   "flavor": "주머니를 뒤집으며 달아난다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_greed_3",
+   "order": 12
+  },
+  {
+   "index": 104,
+   "name": "황금 후광",
+   "set": "greed",
+   "cost": 2,
+   "trait": "goldenHalo",
+   "args": [
+    2
+   ],
+   "text": "동전으로 쓰러진 적의 금화 {0}배",
+   "flavor": "죽은 자의 머리 위에도 금빛.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_greed_3",
+   "order": 13
+  },
+  {
+   "index": 105,
+   "name": "회전하는 금화",
+   "set": "greed",
+   "cost": 3,
+   "trait": "spinningCoins",
+   "args": [
+    3
+   ],
+   "text": "동전 {0}개가 내 둘레를 돎",
+   "flavor": "빙글빙글, 떨어질 줄을 모른다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_greed_4",
+   "order": 15
+  },
+  {
+   "index": 106,
+   "name": "자석 금괴",
+   "set": "greed",
+   "cost": 3,
+   "trait": "magnetIngot",
+   "args": [
+    0.5
+   ],
+   "text": "떨어진 동전이 {0}초 뒤 가까운 적에게 다시 날아감",
+   "flavor": "흘린 동전을 한 닢도 놓치지 않는다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "icon": "item_greed_4",
+   "order": 16
+  },
+  {
+   "index": 107,
+   "name": "탐욕의 실",
+   "set": "greed",
+   "cost": 3,
+   "trait": "greedThread",
+   "args": [
+    0.5,
+    0.4
+   ],
+   "text": "욕망 {0%} 이상일 때 동전 피해 +{1%}",
+   "flavor": "당길수록 더 원하게 된다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_greed_4",
+   "order": 17
+  },
+  {
+   "index": 108,
+   "name": "끝없는 금고",
+   "set": "greed",
+   "cost": 4,
+   "trait": "endlessVault",
+   "args": [
+    200,
+    1,
+    1
+   ],
+   "text": "금화 상한 없음, 금화 {0}개마다 동전 +{1}, 동전 관통 +{2}",
+   "flavor": "열쇠를 잃은 지 오래다. 문은 닫힌 적이 없다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "icon": "item_greed_5",
+   "order": 19
+  },
+  {
+   "index": 109,
+   "name": "기름 묻은 실",
+   "set": "gluttony",
+   "cost": 1,
+   "trait": "greasyThread",
+   "args": [
+    0.2
+   ],
+   "text": "물기가 닿는 거리 +{0%}",
+   "flavor": "미끄러지듯 바늘귀를 지난다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_1",
+   "order": 2
+  },
+  {
+   "index": 110,
+   "name": "포크 핀",
+   "set": "gluttony",
+   "cost": 1,
+   "trait": "forkPin",
+   "args": [
+    0.1
+   ],
+   "text": "물기 치명타 확률 +{0%}",
+   "flavor": "찌르기 전에 침부터 고인다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_2",
+   "order": 3
+  },
+  {
+   "index": 111,
+   "name": "빵 껍질 실밥",
+   "set": "gluttony",
+   "cost": 1,
+   "trait": "crustStitch",
+   "args": [
+    2
+   ],
+   "text": "물어 처치하면 체력 +{0}",
+   "flavor": "딱딱한 껍질까지 남김없이.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_1",
+   "order": 4
+  },
+  {
+   "index": 112,
+   "name": "큰 숟가락",
+   "set": "gluttony",
+   "cost": 1,
+   "trait": "bigSpoon",
+   "args": [
+    0.2
+   ],
+   "text": "끌려오는 속도 +{0%}",
+   "flavor": "한 번에 퍼 담는 양이 남다르다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_2",
+   "order": 5
+  },
+  {
+   "index": 113,
+   "name": "식탁보 조각",
+   "set": "gluttony",
+   "cost": 1,
+   "trait": "tableclothScrap",
+   "args": [
+    0.1
+   ],
+   "text": "체력이 가득할 때 흡혈이 보호막으로 (최대 체력 {0%}까지)",
+   "flavor": "흘린 것은 다 받아 둔다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_1",
+   "order": 6
+  },
+  {
+   "index": 114,
+   "name": "소금 결정",
+   "set": "gluttony",
+   "cost": 1,
+   "trait": "saltCrystal",
+   "args": [
+    2,
+    0.1
+   ],
+   "text": "물린 적은 {0}초 동안 받는 피해 +{1%}",
+   "flavor": "간을 쳐야 맛이 난다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_2",
+   "order": 7
+  },
+  {
+   "index": 115,
+   "name": "만찬 포크 바늘",
+   "set": "gluttony",
+   "cost": 2,
+   "trait": "feastFork",
+   "args": [
+    4,
+    0.08,
+    5
+   ],
+   "text": "물어 처치할 때마다 {0}초 동안 당기기 +{1%} ({2}번 겹침)",
+   "flavor": "한 입 먹을수록 손이 빨라진다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_gluttony_3",
+   "order": 9
+  },
+  {
+   "index": 116,
+   "name": "탐식 실타래",
+   "set": "gluttony",
+   "cost": 2,
+   "trait": "gorgeSkein",
+   "args": [
+    2
+   ],
+   "text": "결박 당기기로 끌려온 적은 물기 {0}배",
+   "flavor": "감기는 대로 꿀꺽 삼킨다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_3",
+   "order": 10
+  },
+  {
+   "index": 117,
+   "name": "고기 갈고리",
+   "set": "gluttony",
+   "cost": 2,
+   "trait": "meatHook",
+   "args": [
+    0.3
+   ],
+   "text": "당기기 끌어오는 힘 +{0%}",
+   "flavor": "걸리면 식탁까지 끌려온다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_gluttony_3",
+   "order": 11
+  },
+  {
+   "index": 118,
+   "name": "트림 주머니",
+   "set": "gluttony",
+   "cost": 2,
+   "trait": "burpPouch",
+   "args": [
+    5
+   ],
+   "text": "물기 {0}번마다 둘레 충격파",
+   "flavor": "가득 차면 참지 못한다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_gluttony_3",
+   "order": 12
+  },
+  {
+   "index": 119,
+   "name": "꿀단지",
+   "set": "gluttony",
+   "cost": 2,
+   "trait": "honeyJar",
+   "args": [
+    20,
+    1
+   ],
+   "text": "흡혈로 넘친 회복 {0}마다 털실 +{1}",
+   "flavor": "넘쳐흐른 것도 아깝다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_gluttony_3",
+   "order": 13
+  },
+  {
+   "index": 120,
+   "name": "이빨 달린 실",
+   "set": "gluttony",
+   "cost": 3,
+   "trait": "toothedThread",
+   "args": [
+    0.2
+   ],
+   "text": "끌려오는 동안 {0}초마다 실이 물어뜯음",
+   "flavor": "실 한 올마다 작은 이빨이 돋았다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_gluttony_4",
+   "order": 15
+  },
+  {
+   "index": 121,
+   "name": "위장 주머니",
+   "set": "gluttony",
+   "cost": 3,
+   "trait": "stomachPouch",
+   "args": [],
+   "text": "물어 처치한 적을 모아 두었다가 대쉬하면 뱉어 날림",
+   "flavor": "먹은 것을 버리지 않고 넣어 둔다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "icon": "item_gluttony_4",
+   "order": 16
+  },
+  {
+   "index": 122,
+   "name": "대식가의 턱",
+   "set": "gluttony",
+   "cost": 3,
+   "trait": "gluttonJaw",
+   "args": [
+    2,
+    -0.2
+   ],
+   "text": "물기 범위 {0}배 (피해 {1%})",
+   "flavor": "한 입이 식탁만 하다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_gluttony_4",
+   "order": 17
+  },
+  {
+   "index": 123,
+   "name": "끝없는 잔치",
+   "set": "gluttony",
+   "cost": 4,
+   "trait": "endlessFeast",
+   "args": [
+    10,
+    5
+   ],
+   "text": "라운드 동안 {0}처치마다 물기 타수 +1 (최대 +{1})",
+   "flavor": "접시를 치우는 자가 없다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "icon": "item_gluttony_5",
+   "order": 19
+  },
+  {
+   "index": 124,
+   "name": "입맞춤 자수",
+   "set": "lust",
+   "cost": 1,
+   "trait": "kissEmbroidery",
+   "args": [
+    0.2
+   ],
+   "text": "매혹된 적의 공격 피해 +{0%}",
+   "flavor": "한 땀마다 입술 자국.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_lust_1",
+   "order": 2
+  },
+  {
+   "index": 125,
+   "name": "하트 핀",
+   "set": "lust",
+   "cost": 1,
+   "trait": "heartPin",
+   "args": [
+    0.15
+   ],
+   "text": "매혹된 적이 받는 피해 +{0%}",
+   "flavor": "꽂힌 자리마다 가슴이 두근거린다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_lust_2",
+   "order": 3
+  },
+  {
+   "index": 126,
+   "name": "장미 꽃잎",
+   "set": "lust",
+   "cost": 1,
+   "trait": "rosePetal",
+   "args": [
+    2
+   ],
+   "text": "매혹이 풀리면 그 적 {0}초 둔화",
+   "flavor": "꽃잎이 지면 발걸음도 무거워진다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_lust_1",
+   "order": 4
+  },
+  {
+   "index": 127,
+   "name": "연서 실밥",
+   "set": "lust",
+   "cost": 1,
+   "trait": "loveLetterStitch",
+   "args": [
+    1
+   ],
+   "text": "매혹된 적을 처치하면 체력 +{0}",
+   "flavor": "부치지 못한 편지를 풀어 만든 실.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_lust_2",
+   "order": 5
+  },
+  {
+   "index": 128,
+   "name": "붉은 입술 단추",
+   "set": "lust",
+   "cost": 1,
+   "trait": "redLipButton",
+   "args": [
+    0.5
+   ],
+   "text": "정예에게도 매혹 (확률의 {0%})",
+   "flavor": "높은 분의 뺨에도 자국을 남긴다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_lust_1",
+   "order": 6
+  },
+  {
+   "index": 129,
+   "name": "레이스 끈",
+   "set": "lust",
+   "cost": 1,
+   "trait": "laceString",
+   "args": [
+    0.3
+   ],
+   "text": "매혹된 적이 다른 적에게 달려가는 속도 +{0%}",
+   "flavor": "한쪽 끝을 당기면 저쪽이 달려온다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_lust_2",
+   "order": 7
+  },
+  {
+   "index": 130,
+   "name": "사랑의 화살",
+   "set": "lust",
+   "cost": 2,
+   "trait": "loveArrow",
+   "args": [],
+   "text": "결박 당기기는 반드시 매혹",
+   "flavor": "빗나가는 법을 모르는 작은 화살.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_lust_3",
+   "order": 9
+  },
+  {
+   "index": 131,
+   "name": "질투 유발",
+   "set": "lust",
+   "cost": 2,
+   "trait": "jealousyBait",
+   "args": [],
+   "text": "매혹된 적에게 맞은 적은 그 적을 쫓아감",
+   "flavor": "누가 먼저 배신했는지 아무도 모른다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_lust_3",
+   "order": 10
+  },
+  {
+   "index": 132,
+   "name": "하트 폭죽",
+   "set": "lust",
+   "cost": 2,
+   "trait": "heartFirework",
+   "args": [
+    3
+   ],
+   "text": "매혹된 적이 죽으면 하트 {0}개가 터져 둘레 피해",
+   "flavor": "마지막 고백은 늘 요란하다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_lust_3",
+   "order": 11
+  },
+  {
+   "index": 133,
+   "name": "유혹의 노래",
+   "set": "lust",
+   "cost": 2,
+   "trait": "temptingSong",
+   "args": [
+    2,
+    0.15
+   ],
+   "text": "매혹된 적이 {0}명 이상이면 내 피해 +{1%}",
+   "flavor": "듣는 이가 많을수록 목소리가 커진다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_lust_3",
+   "order": 12
+  },
+  {
+   "index": 134,
+   "name": "붉은 실 반지",
+   "set": "lust",
+   "cost": 2,
+   "trait": "redThreadRing",
+   "args": [],
+   "text": "매혹된 적과 나 사이를 실이 이어, 지나는 적이 맞음",
+   "flavor": "새끼손가락에 묶인 실은 끊어지지 않는다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_lust_3",
+   "order": 13
+  },
+  {
+   "index": 135,
+   "name": "치명적 매력",
+   "set": "lust",
+   "cost": 3,
+   "trait": "fatalCharm",
+   "args": [
+    0.15
+   ],
+   "text": "매혹이 끝날 때 남은 체력 {0%} 피해",
+   "flavor": "눈을 뜨는 순간이 가장 아프다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_lust_4",
+   "order": 15
+  },
+  {
+   "index": 136,
+   "name": "무도회 가면",
+   "set": "lust",
+   "cost": 3,
+   "trait": "masqueradeMask",
+   "args": [
+    3,
+    2
+   ],
+   "text": "매혹된 적이 {0}명 이상이면 매혹 확률 {1}배",
+   "flavor": "가면 뒤에서는 누구나 춤을 춘다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "icon": "item_lust_4",
+   "order": 16
+  },
+  {
+   "index": 137,
+   "name": "꽃가루 바람",
+   "set": "lust",
+   "cost": 3,
+   "trait": "pollenWind",
+   "args": [],
+   "text": "매혹이 풀릴 때 둘레 적에게 하트 표식, 다음 당기기에 매혹 확정",
+   "flavor": "바람이 불면 다음 사랑이 날아온다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_lust_4",
+   "order": 17
+  },
+  {
+   "index": 138,
+   "name": "여왕의 키스",
+   "set": "lust",
+   "cost": 4,
+   "trait": "queensKiss",
+   "args": [
+    2
+   ],
+   "text": "매혹 확률 {0}배, 매혹된 적의 공격이 하트 투사체도 쏨",
+   "flavor": "입맞춤 하나에 왕국이 무릎을 꿇었다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "icon": "item_lust_5",
+   "order": 19
+  },
+  {
+   "index": 139,
+   "name": "거울 줄자",
+   "set": "pride",
+   "cost": 1,
+   "trait": "mirrorTape",
+   "args": [
+    0.1
+   ],
+   "text": "왕관 쓴 동안 치명타 확률 +{0%}",
+   "flavor": "재는 것은 언제나 나 자신.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_pride_1",
+   "order": 2
+  },
+  {
+   "index": 140,
+   "name": "금테 골무",
+   "set": "pride",
+   "cost": 1,
+   "trait": "giltThimble",
+   "args": [
+    2,
+    0.2
+   ],
+   "text": "왕관을 쓸 때 {0}초 동안 이동 속도 +{1%}",
+   "flavor": "금테 두른 손끝은 서두르지 않는다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_pride_2",
+   "order": 3
+  },
+  {
+   "index": 141,
+   "name": "높은 깃",
+   "set": "pride",
+   "cost": 1,
+   "trait": "highCollar",
+   "args": [
+    0.1
+   ],
+   "text": "왕관 쓴 동안 받는 피해 -{0%}",
+   "flavor": "고개를 숙일 수 없을 만큼 빳빳하다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_pride_1",
+   "order": 4
+  },
+  {
+   "index": 142,
+   "name": "은 단추",
+   "set": "pride",
+   "cost": 1,
+   "trait": "silverButton",
+   "args": [
+    0.2
+   ],
+   "text": "별 피해 +{0%}",
+   "flavor": "금이 못 된 것이 더 반짝이려 애쓴다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_pride_2",
+   "order": 5
+  },
+  {
+   "index": 143,
+   "name": "자랑 실밥",
+   "set": "pride",
+   "cost": 1,
+   "trait": "boastStitch",
+   "args": [
+    0.5
+   ],
+   "text": "왕관 간격 -{0}초",
+   "flavor": "묻지도 않았는데 제 자랑을 한다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_pride_1",
+   "order": 6
+  },
+  {
+   "index": 144,
+   "name": "깃털 펜",
+   "set": "pride",
+   "cost": 1,
+   "trait": "featherPen",
+   "args": [
+    0.3
+   ],
+   "text": "왕관 쓴 동안 처치하면 경험치 +{0%}",
+   "flavor": "제 업적을 받아 적느라 바쁘다.",
+   "shape": [
+    [
+     0,
+     0
+    ]
+   ],
+   "icon": "item_pride_2",
+   "order": 7
+  },
+  {
+   "index": 145,
+   "name": "대관식 바늘",
+   "set": "pride",
+   "cost": 2,
+   "trait": "coronationNeedle",
+   "args": [
+    5
+   ],
+   "text": "왕관 쓴 동안 결박 당기기하면 별 {0}타",
+   "flavor": "왕관을 꿰매 다는 데만 쓰는 바늘.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_pride_3",
+   "order": 9
+  },
+  {
+   "index": 146,
+   "name": "쓰러진 왕좌",
+   "set": "pride",
+   "cost": 2,
+   "trait": "fallenThrone",
+   "args": [
+    1
+   ],
+   "text": "왕관이 벗겨질 때 둘레 적 {0}초 기절",
+   "flavor": "무너질 때도 요란하게 무너진다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_pride_3",
+   "order": 10
+  },
+  {
+   "index": 147,
+   "name": "금빛 행차",
+   "set": "pride",
+   "cost": 2,
+   "trait": "goldenProcession",
+   "args": [
+    3
+   ],
+   "text": "왕관 쓴 동안 대쉬로 지나친 적에게 별 {0}타",
+   "flavor": "길을 비켜라, 행차시다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_pride_3",
+   "order": 11
+  },
+  {
+   "index": 148,
+   "name": "군림하는 손",
+   "set": "pride",
+   "cost": 2,
+   "trait": "reigningHand",
+   "args": [
+    1
+   ],
+   "text": "왕관 쓴 동안 바늘이 맞힐 때마다 다른 적 하나에게 별 {0}타",
+   "flavor": "가리키기만 해도 벌이 내린다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "icon": "item_pride_3",
+   "order": 12
+  },
+  {
+   "index": 149,
+   "name": "계승의 문장",
+   "set": "pride",
+   "cost": 2,
+   "trait": "successionCrest",
+   "args": [
+    1
+   ],
+   "text": "왕관 간격 -{0}초",
+   "flavor": "왕관은 언제나 다음 머리를 기다린다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_pride_3",
+   "order": 13
+  },
+  {
+   "index": 150,
+   "name": "왕좌의 바늘",
+   "set": "pride",
+   "cost": 3,
+   "trait": "throneNeedle",
+   "args": [
+    0.3
+   ],
+   "text": "왕관 쓴 동안 치명타 확률 +{0%}",
+   "flavor": "앉은 자는 일어서지 않는다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "icon": "item_pride_4",
+   "order": 15
+  },
+  {
+   "index": 151,
+   "name": "두 개의 왕관",
+   "set": "pride",
+   "cost": 3,
+   "trait": "twinCrowns",
+   "args": [
+    3,
+    0.5
+   ],
+   "text": "왕관이 벗겨지면 작은 왕관이 {0}초 더 (효과 {1%})",
+   "flavor": "하나로는 늘 모자랐다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "icon": "item_pride_4",
+   "order": 16
+  },
+  {
+   "index": 152,
+   "name": "거울의 방",
+   "set": "pride",
+   "cost": 3,
+   "trait": "hallOfMirrors",
+   "args": [
+    10
+   ],
+   "text": "왕관 쓴 동안 {0}번 맞히면 별이 화면의 모든 적에게 한 번씩",
+   "flavor": "어느 벽을 보아도 내가 있다.",
+   "shape": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "icon": "item_pride_4",
+   "order": 17
+  },
+  {
+   "index": 153,
+   "name": "영광의 망토",
+   "set": "pride",
+   "cost": 4,
+   "trait": "gloryCloak",
+   "args": [],
+   "text": "왕관 쓴 동안 쌓은 자만이 층 끝까지 남음",
+   "flavor": "자락이 길수록 영광도 오래 끌린다.",
+   "shape": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "icon": "item_pride_5",
+   "order": 19
+  }
+ ],
+ "sets": [
+  {
+   "id": "greed",
+   "powerName": "금화 비",
+   "powerText": "동전이 30번 맞힐 때마다 하늘에서 금화 비가 쏟아져 넓은 범위를 여러 번 칩니다 (동전 12개, 각 1타).",
+   "tiers": [
+    {
+     "values": [
+      0.1,
+      0.02,
+      2,
+      0.02,
+      8
+     ],
+     "hits": 1,
+     "text": "금화 획득 +{0%}, 던질 때 보유 금화의 {1%}만큼 동전 (하나 {2} + 금화 × {3%}, 최대 {4}개)",
+     "brief": "동전 {1%}, 금화 +{0%}",
+     "power": false
+    },
+    {
+     "values": [
+      0.2,
+      0.03,
+      3,
+      0.03,
+      10
+     ],
+     "hits": 2,
+     "text": "금화 획득 +{0%}, 던질 때 보유 금화의 {1%}만큼 동전 (하나 {2} + 금화 × {3%}, {h}타 튕김, 최대 {4}개)",
+     "brief": "동전 {1%} {h}타",
+     "power": false
+    },
+    {
+     "values": [
+      0.35,
+      0.04,
+      4,
+      0.04,
+      12
+     ],
+     "hits": 3,
+     "text": "금화 획득 +{0%}, 던질 때 보유 금화의 {1%}만큼 동전 (하나 {2} + 금화 × {3%}, {h}타 튕김, 최대 {4}개)",
+     "brief": "동전 {1%} {h}타",
+     "power": false
+    },
+    {
+     "values": [
+      0.5,
+      0.05,
+      5,
+      0.05,
+      16,
+      30,
+      12
+     ],
+     "hits": 3,
+     "text": "금화 획득 +{0%}, 던질 때 보유 금화의 {1%}만큼 동전 (하나 {2} + 금화 × {3%}, {h}타 튕김, 최대 {4}개)",
+     "brief": "동전 {1%} {h}타, 금화 비",
+     "power": true
+    }
+   ]
+  },
+  {
+   "id": "wrath",
+   "powerName": "불기둥",
+   "powerText": "화상 5겹 이상인 적을 당기면 불기둥이 솟아 0.5초 동안 5타, 그 둘레 적들의 화상도 모두 한꺼번에 터집니다.",
+   "tiers": [
+    {
+     "values": [
+      2,
+      1.0,
+      70,
+      1,
+      0,
+      0.3,
+      1.5
+     ],
+     "hits": 1,
+     "text": "바늘이 박히면 화상 겹당 초당 {0}, 당기면 남은 화상 × {1} 폭발 (반경 {2}). 체력 {5%} 아래에서 폭발 × {6}",
+     "brief": "화상 {0}, 폭발 × {1}",
+     "power": false
+    },
+    {
+     "values": [
+      3,
+      1.3,
+      100,
+      2,
+      0,
+      0.3,
+      1.5
+     ],
+     "hits": 2,
+     "text": "바늘이 박히면 화상 겹당 초당 {0}, 당기면 남은 화상 × {1} 폭발 (반경 {2}, {h}번 연속). 체력 {5%} 아래에서 폭발 × {6}",
+     "brief": "화상 {0}, 폭발 × {1} {h}번",
+     "power": false
+    },
+    {
+     "values": [
+      4,
+      1.6,
+      130,
+      3,
+      1,
+      0.3,
+      1.5
+     ],
+     "hits": 3,
+     "text": "바늘이 박히면 화상 겹당 초당 {0}, 당기면 남은 화상 × {1} 폭발 (반경 {2}, {h}번 연속, 옆 적에게 화상이 옮음). 체력 {5%} 아래에서 폭발 × {6}",
+     "brief": "화상 {0}, 폭발 × {1} {h}번",
+     "power": false
+    },
+    {
+     "values": [
+      5,
+      2.0,
+      130,
+      3,
+      1,
+      0.3,
+      1.5,
+      5,
+      0.5,
+      5
+     ],
+     "hits": 3,
+     "text": "바늘이 박히면 화상 겹당 초당 {0}, 당기면 남은 화상 × {1} 폭발 (반경 {2}, {h}번 연속, 옆 적에게 화상이 옮음). 체력 {5%} 아래에서 폭발 × {6}",
+     "brief": "화상 {0}, 폭발 × {1}, 불기둥",
+     "power": true
+    }
+   ]
+  },
+  {
+   "id": "sloth",
+   "powerName": "긴 낮잠",
+   "powerText": "잠든 적 둘레에 1.5초 시간이 멈춘 거품이 생겨 그 안의 적도 멈춥니다. 거품이 끝날 때 안에 박힌 바늘 피해가 연속으로 터집니다.",
+   "tiers": [
+    {
+     "values": [
+      0.15,
+      0.6,
+      0.05,
+      0
+     ],
+     "hits": 1,
+     "text": "박힌 바늘이 1초마다 당기기 +{0%} (최대 +{1%}), 바늘 박힌 적은 바늘마다 {2%} 느려짐, 다 묵힌 바늘 {h}타",
+     "brief": "묵힘 +{1%}",
+     "power": false
+    },
+    {
+     "values": [
+      0.2,
+      1.0,
+      0.06,
+      0
+     ],
+     "hits": 2,
+     "text": "박힌 바늘이 1초마다 당기기 +{0%} (최대 +{1%}), 바늘 박힌 적은 바늘마다 {2%} 느려짐, 다 묵힌 바늘 {h}타",
+     "brief": "묵힘 +{1%} {h}타",
+     "power": false
+    },
+    {
+     "values": [
+      0.25,
+      1.5,
+      0.07,
+      1
+     ],
+     "hits": 3,
+     "text": "박힌 바늘이 1초마다 당기기 +{0%} (최대 +{1%}), 바늘 박힌 적은 바늘마다 {2%} 느려짐, 다 묵힌 바늘 {h}타에 적이 잠듦",
+     "brief": "묵힘 +{1%} {h}타, 잠듦",
+     "power": false
+    },
+    {
+     "values": [
+      0.3,
+      2.0,
+      0.08,
+      1,
+      1.5
+     ],
+     "hits": 4,
+     "text": "박힌 바늘이 1초마다 당기기 +{0%} (최대 +{1%}), 바늘 박힌 적은 바늘마다 {2%} 느려짐, 다 묵힌 바늘 {h}타에 적이 잠듦",
+     "brief": "묵힘 +{1%} {h}타, 긴 낮잠",
+     "power": true
+    }
+   ]
+  },
+  {
+   "id": "envy",
+   "powerName": "질투의 폭발",
+   "powerText": "독이 12겹 꽉 찬 적은 독 폭발을 일으켜 주변을 3번 치고 독 4겹씩을 남깁니다. 그 적의 겹은 초기화됩니다.",
+   "tiers": [
+    {
+     "values": [
+      1,
+      0.03,
+      6,
+      2,
+      0
+     ],
+     "hits": 0,
+     "text": "바늘·당기기로 독이 쌓임 (겹당 초당 {0}, 최대 {2}겹), 겹마다 당기기 +{1%}, 독 걸린 적이 죽으면 {3}명에게 옮김",
+     "brief": "독 {2}겹, 옮김 {3}",
+     "power": false
+    },
+    {
+     "values": [
+      1.5,
+      0.04,
+      8,
+      3,
+      0
+     ],
+     "hits": 0,
+     "text": "바늘·당기기로 독이 쌓임 (겹당 초당 {0}, 최대 {2}겹), 겹마다 당기기 +{1%}, 독 걸린 적이 죽으면 {3}명에게 옮김",
+     "brief": "독 {2}겹, 옮김 {3}",
+     "power": false
+    },
+    {
+     "values": [
+      2,
+      0.05,
+      10,
+      4,
+      1
+     ],
+     "hits": 0,
+     "text": "바늘·당기기로 독이 쌓임 (겹당 초당 {0}, 최대 {2}겹), 겹마다 당기기 +{1%}, 독 걸린 적이 죽으면 {3}명에게 옮기고 날아가며 지나치는 적에게도 1겹",
+     "brief": "독 {2}겹, 옮김 {3}",
+     "power": false
+    },
+    {
+     "values": [
+      2.5,
+      0.06,
+      12,
+      5,
+      1,
+      3,
+      4
+     ],
+     "hits": 0,
+     "text": "바늘·당기기로 독이 쌓임 (겹당 초당 {0}, 최대 {2}겹), 겹마다 당기기 +{1%}, 독 걸린 적이 죽으면 {3}명에게 옮기고 날아가며 지나치는 적에게도 1겹",
+     "brief": "독 {2}겹, 질투의 폭발",
+     "power": true
+    }
+   ]
+  },
+  {
+   "id": "gluttony",
+   "powerName": "통째로 삼키기",
+   "powerText": "체력 20% 이하인 일반 적을 물면 통째로 삼켜 즉사시키고 최대 체력 +1 (라운드당 최대 +10).",
+   "tiers": [
+    {
+     "values": [
+      1.2,
+      0.15,
+      0,
+      1,
+      1
+     ],
+     "hits": 1,
+     "text": "끌려온 적을 {h}번 물어뜯음 (한 타 실 피해의 {0%}, 흡혈 {1%}), 물어 처치하면 털실 +{4}",
+     "brief": "물기 {h}타, 흡혈 {1%}",
+     "power": false
+    },
+    {
+     "values": [
+      1.0,
+      0.2,
+      0,
+      2,
+      1
+     ],
+     "hits": 2,
+     "text": "끌려온 적을 {h}번 물어뜯음 (한 타 실 피해의 {0%}, 흡혈 {1%}), 물어 처치하면 털실 +{4}",
+     "brief": "물기 {h}타, 흡혈 {1%}",
+     "power": false
+    },
+    {
+     "values": [
+      1.0,
+      0.25,
+      1,
+      3,
+      1
+     ],
+     "hits": 3,
+     "text": "끌려온 적을 {h}번 물어뜯음 (한 타 실 피해의 {0%}, 둘레 적에게도, 흡혈 {1%}), 물어 처치하면 털실 +{4}",
+     "brief": "물기 {h}타, 흡혈 {1%}",
+     "power": false
+    },
+    {
+     "values": [
+      1.0,
+      0.3,
+      1,
+      6,
+      1,
+      0.2,
+      1,
+      10
+     ],
+     "hits": 4,
+     "text": "끌려온 적을 {h}번 물어뜯음 (정예·보스는 {3}번, 한 타 실 피해의 {0%}, 둘레 적에게도, 흡혈 {1%}), 물어 처치하면 털실 +{4}",
+     "brief": "물기 {h}타, 통째로 삼키기",
+     "power": true
+    }
+   ]
+  },
+  {
+   "id": "lust",
+   "powerName": "사랑의 행렬",
+   "powerText": "매혹된 적이 3명 이상이면 하트 고리로 이어지고, 고리를 지나는 적이 여러 번 맞습니다. 매혹된 적이 죽으면 하트 폭죽이 5번 터집니다.",
+   "tiers": [
+    {
+     "values": [
+      0.2,
+      3.0,
+      0
+     ],
+     "hits": 1,
+     "text": "당기기로 맞힌 적이 {0%} 확률로 {1}초 매혹되어 가까운 적을 {h}번 공격",
+     "brief": "매혹 {0%}",
+     "power": false
+    },
+    {
+     "values": [
+      0.25,
+      3.5,
+      0
+     ],
+     "hits": 2,
+     "text": "당기기로 맞힌 적이 {0%} 확률로 {1}초 매혹되어 가까운 적을 {h}번 공격",
+     "brief": "매혹 {0%} {h}타",
+     "power": false
+    },
+    {
+     "values": [
+      0.3,
+      4.0,
+      1
+     ],
+     "hits": 2,
+     "text": "당기기로 맞힌 적이 {0%} 확률로 {1}초 매혹되어 가까운 적을 {h}번 공격, 풀릴 때 하트 4개가 터져 둘레 적 매혹",
+     "brief": "매혹 {0%} {h}타, 하트",
+     "power": false
+    },
+    {
+     "values": [
+      0.35,
+      5.0,
+      1,
+      3,
+      5
+     ],
+     "hits": 3,
+     "text": "당기기로 맞힌 적이 {0%} 확률로 {1}초 매혹되어 가까운 적을 {h}번 공격, 풀릴 때 하트가 터짐",
+     "brief": "매혹 {0%} {h}타, 사랑의 행렬",
+     "power": true
+    }
+   ]
+  },
+  {
+   "id": "pride",
+   "powerName": "대관식",
+   "powerText": "왕관을 쓰는 순간 둘레에 금빛 충격파 (밀쳐내고 1초 기절). 왕관 쓴 동안 처치하면 왕관 시간 +0.5초 (최대 +4초).",
+   "tiers": [
+    {
+     "values": [
+      12,
+      5,
+      0.25,
+      0,
+      0,
+      0.01
+     ],
+     "hits": 1,
+     "text": "{0}초마다 머리 위에 왕관을 {1}초 씀: 피해 +{2%}, 바늘이 맞힐 때마다 금빛 별 {h}타, 쓴 동안 처치하면 자만 +{5%} (라운드 끝까지 모든 피해)",
+     "brief": "왕관 피해 +{2%}",
+     "power": false
+    },
+    {
+     "values": [
+      10,
+      6,
+      0.35,
+      0.1,
+      0,
+      0.01
+     ],
+     "hits": 2,
+     "text": "{0}초마다 머리 위에 왕관을 {1}초 씀: 피해 +{2%}, 이동 속도 +{3%}, 바늘이 맞힐 때마다 금빛 별 {h}타, 쓴 동안 처치하면 자만 +{5%}",
+     "brief": "왕관 피해 +{2%}, 별 {h}타",
+     "power": false
+    },
+    {
+     "values": [
+      9,
+      7,
+      0.45,
+      0.15,
+      0.15,
+      0.01
+     ],
+     "hits": 3,
+     "text": "{0}초마다 머리 위에 왕관을 {1}초 씀: 피해 +{2%}, 이동 속도 +{3%}, 받는 피해 -{4%}, 바늘이 맞힐 때마다 금빛 별 {h}타, 쓴 동안 처치하면 자만 +{5%}",
+     "brief": "왕관 피해 +{2%}, 별 {h}타",
+     "power": false
+    },
+    {
+     "values": [
+      8,
+      8,
+      0.6,
+      0.15,
+      0.2,
+      0.01,
+      1,
+      0.5,
+      4
+     ],
+     "hits": 3,
+     "text": "{0}초마다 머리 위에 왕관을 {1}초 씀: 피해 +{2%}, 이동 속도 +{3%}, 받는 피해 -{4%}, 바늘이 맞힐 때마다 금빛 별 {h}타, 쓴 동안 처치하면 자만 +{5%}",
+     "brief": "왕관 피해 +{2%}, 대관식",
+     "power": true
+    }
+   ]
+  }
+ ]
+}

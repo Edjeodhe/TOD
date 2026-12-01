@@ -224,8 +224,6 @@ Button:disabled { opacity: 0.5; }
 .boss-frame .bar-ink { -unity-slice-scale: 0.6px; -unity-background-image-tint-color: #a08a70; }
 .boss-frame .meter-fill { border-right-width: 3px; }
 
-.controls-hint { position: absolute; left: 26px; bottom: 52px; flex-direction: row; color: #cbb9a6; font-size: 15px; text-shadow: 2px 2px 0px rgba(10, 4, 6, 0.85); -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset");}
-.controls-hint > Label { margin-right: 22px; }
 .kbd { background-color: #e2cfa8; border-width: 2px; border-bottom-width: 4px; border-color: #1a1013; border-radius: 3px; color: #2e2120; padding: 3px 8px; margin-right: 6px; font-size: 15px; -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset"); }
 
 /* ---------- world labels ---------- */

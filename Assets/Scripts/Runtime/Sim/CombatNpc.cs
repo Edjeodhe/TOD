@@ -172,6 +172,7 @@ namespace TOD
                         r.maxHp = Mathf.Max(1, r.maxHp + gain);
                         r.hp = Mathf.Clamp(r.hp + Mathf.Max(0, gain), 1, r.maxHp);
                         break;
+                    default: ApplyRunStat28(r, fx); break;
                 }
             }
         }

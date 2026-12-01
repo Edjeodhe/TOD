@@ -220,7 +220,7 @@ namespace TOD.Tests
             Assert.AreEqual(1, p.items.Count, "같은 종류는 한 번만 가진다");
             p.best = 99;   // 15차: 잠긴 세트는 무작위 지급에서 빠지므로 모두 연다 (잠금은 OutgameTests)
             while (Gear.AddItem(db, p) != null) { }
-            Assert.AreEqual(Enumerable.Range(0, db.gear.pieces.Length).Count(k => !Gear.IsPattern(db, k)), p.items.Count, "무작위 지급은 아직 없는 종류에서만 (17차: 아버지의 도안 제외)");
+            Assert.AreEqual(Enumerable.Range(0, db.gear.pieces.Length).Count(k => !Gear.IsPattern(db, k) && !Gear.IsBlank(db, k)), p.items.Count, "무작위 지급은 아직 없는 종류에서만 (17차: 아버지의 도안 제외, 28차: 빈 자리 제외)");
             Assert.AreEqual(p.items.Count, p.items.Select(i => i.kind).Distinct().Count());
             Assert.AreEqual(0, Gear.Unowned(db, p).Count);
         }
@@ -404,11 +404,12 @@ namespace TOD.Tests
             return p;
         }
 
-        // '세 갈래 바늘' 조각: 한 번 쏘면 털실 1개로 바늘 3개가 부채꼴로 나가고, 매듭 셈은 1, 당겨도 털실은 1발 몫만 돌아온다.
+        // 바늘 갈래 (28차: 조각 능력치에서 증강으로 옮김 = r.multishotBonus): 한 번 쏘면 털실 1개로 바늘 3개가 부채꼴로 나가고, 매듭 셈은 1, 당겨도 털실은 1발 몫만 돌아온다.
         [Test]
         public void MultishotFiresFanForOneYarn()
         {
-            RunState r = combat.CreateRun(WithPiece(StatKind.Multishot), () => .5f);
+            RunState r = NewRun();
+            r.multishotBonus = 2;
             Assert.AreEqual(2, combat.ExtraNeedles(r), "가운데 + 좌우 2개");
             r.roundLength = 999;   // 생존 시간이 0 이면 첫 프레임에 라운드가 끝나 실을 거둔다
             r.player.x = 500; r.player.y = 350;
@@ -434,11 +435,12 @@ namespace TOD.Tests
             Assert.AreEqual(1, plain.strands.Count, "조각이 없으면 한 개");
         }
 
-        // '굵은 실' 조각: 당길 때 실 선분 둘레의 판정 반경이 넓어져, 기본 실로는 비껴가던 적도 벤다. 굵기 배율은 상한까지.
+        // 실 굵기 (28차: 증강 = r.threadWidthBonus): 당길 때 실 선분 둘레의 판정 반경이 넓어져, 기본 실로는 비껴가던 적도 벤다. 굵기 배율은 상한까지.
         [Test]
         public void ThickThreadWidensPullHit()
         {
-            RunState thick = combat.CreateRun(WithPiece(StatKind.ThreadWidth), () => .5f);
+            RunState thick = NewRun();
+            thick.threadWidthBonus = .5f;
             RunState plain = NewRun();
             Assert.Greater(combat.ThreadScale(thick), 1, "굵기 배율이 커진다");
             Assert.LessOrEqual(combat.ThreadScale(thick), db.hero.threadWidthMax, "상한");
@@ -522,8 +524,7 @@ namespace TOD.Tests
             float hit = r.damage * (1 + combat.StrandBonus(1));
             combat.Update(r, .0001f, new CombatInput { pull = true, aim = new Vector2(500, 0) });
             Assert.AreEqual(a.maxHp - Combat.Round(hit + fire.damagePerTier), a.hp, "실 피해 + 화염 피해 (16차: 한 숫자로 합침)");
-            Assert.Greater(a.burnTime, 0, "화상");
-            Assert.AreEqual(fire.effectPerTier, a.burnDps, 1e-4f, "화상 초당 피해 = 1단계 값");
+            Assert.AreEqual(0f, a.burnTime, "28차-wrath: 화상은 바늘이 박힐 때 걸림 (당기기는 터뜨림, SinWrathTests)");
             Assert.IsTrue(r.effects.Any(f => f.kind == FxKind.ElementHit && f.element == Element.Wrath), "화염 그림");
         }
 
@@ -729,11 +730,11 @@ namespace TOD.Tests
         [Test]
         public void ItemEffectsApply()
         {
-            int giantKind = System.Array.FindIndex(db.gear.pieces, d => d.effect == ItemEffect.Giant);
-            int quickKind = System.Array.FindIndex(db.gear.pieces, d => d.effect == ItemEffect.QuickBind);
-            Assert.GreaterOrEqual(giantKind, 0); Assert.GreaterOrEqual(quickKind, 0);
-            PieceDef giant = db.gear.pieces[giantKind];
-            RunState r = combat.CreateRun(WithPieces((giantKind, 0, 0)), () => .5f);
+            // 28차: 죄종 조각의 고유 효과는 빠지고 신화 도안에만 남음 (도안은 등반 가방에 따로 들어감) → 효과만 직접 단다
+            Assert.GreaterOrEqual(System.Array.FindIndex(db.gear.pieces, d => d.effect == ItemEffect.Giant), 0);
+            var giant = new PieceDef { effect = ItemEffect.Giant, effectValue = .3f };
+            RunState r = NewRun();
+            r.gearStats.effects.Add(giant);
             r.player.x = 500; r.player.y = 350;
             Enemy boss = Add(r, "boss", 700, 350);
             r.strands.Add(new Strand { x = boss.x, y = boss.y, target = boss, state = StrandState.Stuck, element = Element.Plain });
@@ -742,12 +743,13 @@ namespace TOD.Tests
             combat.Update(r, .0001f, new CombatInput { pull = true, aim = new Vector2(500, 0) });
             Assert.AreEqual(boss.maxHp - Combat.Round((hit + elemental) * (1 + giant.effectValue)), boss.hp, "보스에게 +30%");
 
-            RunState q = combat.CreateRun(WithPieces((quickKind, 0, 0)), () => .5f);
+            RunState q = NewRun();   // 28차: '성급한 결박'을 단 조각이 데이터에 없어져 효과만 직접 단다 (코드 경로는 그대로)
+            q.gearStats.effects.Add(new PieceDef { effect = ItemEffect.QuickBind, effectValue = 1 });
             Assert.IsTrue(combat.Bound(q, db.bind.strands - 1), "성급한 결박: 한 가닥 모자라도 결박");
             Assert.IsFalse(combat.Bound(NewRun(), db.bind.strands - 1), "없으면 결박 아님");
         }
     
-        // 22차 칠죄종 메인 효과: 나태 3번 맞으면 잠, 시기 독이 죽을 때 옆 적에게 옮음, 탐욕 저당 잡힌 적 처치 금화
+        // 22차 칠죄종 메인 효과: 나태 3번 맞으면 잠, 시기 독이 죽을 때 옆 적에게 옮음 (28차-greed: 탐욕은 금화 투척)
         [Test]
         public void SinEffectsApply()
         {
@@ -769,9 +771,10 @@ namespace TOD.Tests
             RunState r = Run("sloth");
             Enemy a = Add(r, "stalker", 700, 350);
             a.hp = a.maxHp = 100000;
-            SetDef sloth = combat.MainSet(r).def;
-            for (int i = 0; i < sloth.extra; i++) { Assert.AreEqual(0f, a.sleepTime, $"{i}타: 아직 안 잠"); Pull(r, a); }
-            Assert.Greater(a.sleepTime, 0f, "나태: 정해진 겹이면 잠듦");
+            // 28차-sloth: 나태 미루기 — 바늘 박힌 적은 느려짐 (묵힘·연속 타·잠·거품은 SinSlothTests)
+            r.strands.Add(new Strand { x = a.x, y = a.y, target = a, state = StrandState.Stuck, element = r.element, landed = r.time });
+            combat.Update(r, 1 / 60f, new CombatInput { aim = new Vector2(500, 0) });
+            Assert.Greater(a.slow, 0f, "나태: 바늘 박힌 적은 느려짐");
 
             r = Run("envy");
             a = Add(r, "stalker", 700, 350);
@@ -783,18 +786,27 @@ namespace TOD.Tests
             b.poisonStacks = 0;
             Pull(r, a);
             Assert.LessOrEqual(a.hp, 0f);
+            for (int i = 0; i < 50; i++) { r.freeze = 0; r.frameStop = false; combat.Update(r, 1 / 60f, new CombatInput()); }   // 28차-envy: 독 방울이 날아가 닿은 뒤
             Assert.Greater(b.poisonStacks, 0, "독 걸린 적이 죽으면 옆 적에게 옮음");
 
+            // 28차-greed: 탐욕 금화 투척 — 던지면 보유 금화 비율만큼 동전이 날아가 침 (금화는 쓰지 않음)
             r = Run("greed");
             a = Add(r, "stalker", 700, 350);
             a.hp = a.maxHp = 100000;
-            Pull(r, a);
-            Assert.IsTrue(a.pawned, "탐욕 저당");
-            a.hp = 1;
-            r.drops.Clear();
-            Pull(r, a);
-            ActiveSet greed = combat.MainSet(r);
-            Assert.AreEqual((int)(a.type.gold) + Mathf.RoundToInt(greed.def.extra * greed.tier), r.drops.Sum(d => d.gold), "처치 금화 + 저당 금화");
+            r.gold = 200;
+            combat.Update(r, 1 / 60f, new CombatInput { shoot = true, aim = new Vector2(a.x, a.y) });
+            Assert.Greater(combat.GreedOf(r).launched, 0, "탐욕: 던지면 동전");
+            for (int i = 0; i < 90; i++) combat.Update(r, 1 / 60f, new CombatInput());
+            Assert.Less(a.hp, a.maxHp, "탐욕: 동전이 적을 침");
+            Assert.AreEqual(200, r.gold, "금화는 쓰지 않음");
+
+            // 28차-pride: 교만 왕관 착용 — 라운드 3초 뒤 왕관을 쓰고, 쓴 동안 당기기 피해가 오름 (간격·별·대관식은 SinPrideTests)
+            r = Run("pride");
+            a = Add(r, "stalker", 900, 350);
+            a.hp = a.maxHp = 100000;
+            for (int i = 0; i < 200; i++) { r.freeze = 0; combat.Update(r, 1 / 60f, new CombatInput()); }
+            Assert.Greater(combat.PrideCrownPower(r), 0f, "교만: 왕관을 씀");
+            Assert.Greater(combat.SinPullMultiplier(r, combat.MainSet(r), a), 1f, "교만: 쓴 동안 피해 증가");
         }
 
         // 25차: 욕망 '집착'으로 옮겨붙은 실은 한 번만 옮겨간다. 예전엔 바늘 몇 발 꽂고 우클릭을 연타하면

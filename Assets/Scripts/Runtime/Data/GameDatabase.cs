@@ -20,7 +20,8 @@ namespace TOD
     public enum WaveShape { Sine, Triangle, Sawtooth, Square }
     public enum RoundKind { Survival, Rest, Boss }
     // 증강이 바꾸는 등반 능력치
-    public enum RunStat { FireInterval, Reach, NeedleSpeed, Damage, YarnMax, Recharge, Encumbrance, DashCooldown, MoveSpeed, Desire, MaxHealth }
+    public enum RunStat { FireInterval, Reach, NeedleSpeed, Damage, YarnMax, Recharge, Encumbrance, DashCooldown, MoveSpeed, Desire, MaxHealth,
+        Multishot, ThreadWidth, EntryDesire }   // 28차: 바늘 갈래(+개), 실 굵기(+배율), 층 입장 욕망 배율(곱)
     public enum StatOp { Add, Multiply }
 
     [Serializable] public class ArenaConfig
@@ -254,6 +255,7 @@ namespace TOD
         public Sprite icon;
         public Color color;                   // 퍼즐 카드 색
         public AugmentEffect[] effects;       // 능력치형 효과
+        public float weight;                  // 28차: 등장 비중 배율 (0 = 1). 능력치형은 statWeight × weight
     }
 
     [Serializable] public class AugmentConfig
@@ -332,6 +334,10 @@ namespace TOD
         public int procCharge;                // 바늘 명중·당기기 타격 몇 번에 한 번 터지는지
         public float procDamage, procDamagePerTier;   // 발동 피해 = procDamage + procDamagePerTier × 단계 (상성 적용)
         public float procEffectScale;         // 발동 때 부가 효과 세기 = effectPerTier × 단계 × 이 값
+        [Header("28차-frame: 단계 표 (thresholds 와 같은 순서, 2/4/6/8개). 뜻은 Sim/Sin/<죄종>.cs 가 정한다 (SinData.cs)")]
+        public SetTier[] tiers;
+        public string powerName;              // 8개 새 능력 이름 (예: "금화 비")
+        [TextArea] public string powerText;   // 8개 새 능력 설명
     }
 
     [Serializable] public class PieceDef
@@ -347,6 +353,10 @@ namespace TOD
         public ItemEffect effect;             // 고유 효과 (유니크·레전더리·신화)
         public float effectValue, effectParam;
         public float desireStart;             // 22차 붉게 물든 도안: 들고 가면 이 욕망을 안고 등반을 시작한다
+        [Header("28차-frame 죄종 아이템 특성 (stat/value 는 0 = 기본 능력치 없음). 처리는 Sim/Sin/<죄종>.cs")]
+        public string trait;                  // 특성 id (죄종 파일이 문자열로 처리, 예: "copperPurse"). 비면 특성 없음
+        public float[] traitArgs;             // 특성 수치 (설계 문서 순서)
+        [TextArea] public string traitText;   // 카드·툴팁 문구 틀 (SinText.Format: {0}, {0%}, {0+})
     }
 
     // 고유 효과 이름·설명. text 의 {0} = effectValue, {1} = effectParam

@@ -1,0 +1,7 @@
+Use your built-in image generation tool to create the image (do not write code to draw it). Then copy the final generated PNG file into the current working directory at the path given below (create folders if needed). Do not modify anything else. Reply with only the saved path.
+Save path: art_src/raw/pride_crown28.png
+Size: square 1024x1024.
+A single small royal CROWN game sprite for a dark-fantasy sewing-themed 2D action game. It will sit on top of the hero's head, drawn small (about 40px wide), so it must read clearly as a crown at tiny size.
+Match the style of the attached reference icon exactly (the crown at the top of that crown-headed pin): hand-painted gold crown with five points, each tipped with a round gold ball, a deep purple velvet cap inside, small purple gems set in the band, thick dark brown ink outline, warm painterly shading with bright highlights.
+View: straight FRONT view, upright, symmetrical, NOT tilted, the whole crown centered and filling about 80% of the image width. Only the crown: no pin, no needle, no shaft, no cushion, no hands, no head, no text.
+BACKGROUND RULE (critical): the background must be ONE perfectly flat solid pure chroma-key green (#00FF00) everywhere, no gradient, no texture, no shadows. Do not use any green color inside the artwork.

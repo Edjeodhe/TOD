@@ -135,6 +135,14 @@ namespace TOD
             if (grounded) rig.Ground(frame.scale, action == HeroAction.Pull ? 1 : rig.runGroundDamp, action == HeroAction.Pull ? float.NaN : rig.RunGroundMean(frame.scale));
         }
 
+        // 28차-frame: 머리 뼈 원점 → 전투장 좌표 (Hand 와 같은 좌표, C() 로 캔버스). 머리 꼭대기는 그림 쪽에서 Scale 만큼 올려 잡는다
+        public Vector2 Head()
+        {
+            if (rig.head == null) return Vector2.zero;
+            Vector3 w = rig.head.transform.position;
+            return new Vector2(w.x * Space.Ppu, (-w.y * Space.Ppu - Space.Top) / Space.Proj);
+        }
+
         // 바늘 뼈 원점(손) → 전투장 좌표 (손에 든 실의 시작점)
         public Vector2 Hand()
         {

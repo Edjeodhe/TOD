@@ -41,39 +41,22 @@ namespace TOD
             SetDef d = set.def;
             float v = d.effectPerTier * set.tier * d.procEffectScale;
             float amount = d.procDamage + d.procDamagePerTier * set.tier;
-            if (d.element == Element.Pride && (e.elite || e.IsBoss || e.hp >= e.maxHp - .01f)) amount *= 1 + v;   // 교만: 정예·보스·체력 가득한 적에게 더 세게
+            SinCtx sin = ProcSin(r, set);
+            if (sin != null) amount *= sin.sin.ProcScale(sin, e, v);   // 28차-frame 죄종 진입점 (옛 교만: 정예·보스·체력 가득한 적에게 더 세게)
             Fx fx = Spawn(r, FxKind.Proc, e.x, e.y, new FxSpec { time = EC.procTime, alpha = 1 });
             fx.element = d.element; fx.lift = EnemyHeight(e) * .5f; fx.seed = r.random() * 100; fx.follow = e;
             fx.size = (e.IsBoss ? X.bossScale : 1);
             fx.text = EC.Def(d.element)?.procText;
             float dealt = DamageEnemy(r, e, amount, d.element, kill, EnemyHeight(e) * .5f + db.visual.elementNumberLift);
-            ApplyElementEffect(r, e, d, v, dealt, kill);
+            sin?.sin.OnProc(sin, e, v, dealt, kill);   // 28차-frame 죄종 진입점 (옛 ApplyElementEffect)
             r.shake = Mathf.Max(r.shake, EC.procShake);
             r.flash = Mathf.Max(r.flash, EC.procFlash);
             r.flashTint = db.Tone(d.element).glow;
             Event(r, "proc");
         }
 
-        // 죄종 효과 한 번 (부가 발동): 분노 화상 · 나태 둔화와 잠 겹 · 탐욕 저당 · 시기 독 · 색욕 매혹과 끌림 · 식탐 회복
-        void ApplyElementEffect(RunState r, Enemy e, SetDef d, float v, float dealt, bool kill)
-        {
-            Player p = r.player;
-            switch (d.element)
-            {
-                case Element.Envy: SinStatus(r, e, d, 1, v, Mathf.Max(1, (int)d.effectCap / 2)); break;
-                case Element.Lust:
-                    foreach (Enemy o in r.enemies.Where(o => o.hp > 0 && (o == e || Distance(o, e) <= d.effectRange)))
-                    {
-                        float gap = Mathf.Max(1, Mathf.Sqrt((p.x - o.x) * (p.x - o.x) + (p.y - o.y) * (p.y - o.y) * A.projectionY * A.projectionY));
-                        float yank = Mathf.Min(F.yankReach * (1 + v), Mathf.Max(0, gap - F.yankMinGap));
-                        o.yank = new Timed { x = (p.x - o.x) / gap * yank, y = (p.y - o.y) / gap * yank, time = F.yankTime };
-                        o.charmTime = Mathf.Max(o.charmTime, d.effectTime);
-                    }
-                    break;
-                case Element.Gluttony: Leech(r, v, dealt); break;
-                default: SinStatus(r, e, d, 1, v, 1); break;
-            }
-        }
+        // 부가 발동한 세트의 죄종 진입점 (세트가 켜져 있으니 Sins 목록에 있다)
+        SinCtx ProcSin(RunState r, ActiveSet set) => Sins(r).Find(c => c.set == set);
 
         // ---------------------------------------------------------------- 층 속성 (24차: 상성 없음, 층 날씨는 CombatWeather.cs)
 
@@ -104,7 +87,7 @@ namespace TOD
         // 적이 주인공을 때렸을 때: 보스면 속성 효과를 더한다 (일반 몬스터는 그대로)
         bool HitPlayer(RunState r, float amount, Enemy source)
         {
-            if (!DamagePlayer(r, amount)) return false;
+            if (!DamagePlayer(r, amount, source)) return false;
             if (source != null && source.IsBoss) BossElementHit(r, source, amount);
             return true;
         }
@@ -201,7 +184,7 @@ namespace TOD
             r.hp = Mathf.Max(0, r.hp - dealt);
             Fx number = Spawn(r, FxKind.Number, r.player.x, r.player.y, X.hurtNumber);
             number.text = $"-{dealt}"; number.color = db.Tone(element).color; number.useElement = true; number.element = element;
-            if (r.hp <= 0) { Act(r.player, HeroAction.Die); r.outcome = Outcome.Dead; }
+            if (r.hp <= 0 && !SinsDeath(r)) { Act(r.player, HeroAction.Die); r.outcome = Outcome.Dead; }   // 28차-frame
         }
     }
 }

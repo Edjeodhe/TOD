@@ -59,8 +59,7 @@ namespace TOD
             Text(unlockBox, "unlock-name", set.name);
             unlockBox.Q<Label>("unlock-name").style.color = ink;
             // 1단계 효과 (세트 패널과 같은 문구): "어둠 피해 +2, 저주 10%"
-            string effect = string.Format(T.pieceEffect, set.bonus, Amount(set.damagePerTier));
-            if (!string.IsNullOrEmpty(set.effectText)) effect += ", " + string.Format(set.effectText, Amount(set.effectPerTier), Amount(set.extra));
+            string effect = SetTierText(set, 0, false);   // 28차-frame: 단계 표가 있으면 그 1단계 문구
             Text(unlockBox, "unlock-text", effect);
             foreach (Label spark in unlockBox.Query<Label>(className: "unlock-spark").ToList()) spark.style.color = Color.Lerp(set.color, Color.white, .5f);
 

@@ -31,6 +31,7 @@ namespace TOD
         public CameraRig cameraRig;
         public Sprite goldIcon, shardIcon, knotIcon, needleSprite, streakSprite, barbSprite, xpOrbSprite, softSprite, heartSprite, levelUpIcon;
         public Sprite stairsSprite, altarSprite, merchantSprite, archSprite;
+        public Sprite prideCrown;             // 28차-pride 머리 위 왕관 (조율 세션이 넣음, 값은 MCP로)
         public Sprite[] stairPieces;          // 계단 조각: 0 = 꼭대기 문, 1.. = 위 단 → 아래 단 (Codex stairs_steps)
         public FxSpriteEntry[] fxSprites;
         public FlipbookEntry[] flipbooks;
@@ -191,6 +192,7 @@ namespace TOD
             DrawPlayerStatus(r, player, dt);   // 16차: 보스 속성 공격이 건 상태 (입자, 눈부심, 시야 좁힘)
             effectsDt = dt;
             renderClock = clock;
+            DrawSins(r, dt);   // 28차-frame 죄종 그리기 진입점 (View/Sin)
             DrawEffects(r);
             if (active && aim.x >= 0 && aim.x <= db.arena.width && aim.y >= 0 && aim.y <= db.arena.height)
             {
@@ -1147,6 +1149,7 @@ namespace TOD
                     case FxKind.Proc: DrawProc(fx, fade); break;
                     case FxKind.BossHit: DrawBossHit(fx, fade); break;
                     case FxKind.Growth: DrawGrowth(r, fx, fade); break;
+                    case FxKind.Sin: DrawSinFx(r, fx, fade); break;   // 28차-frame (View/Sin/<죄종>.cs)
                     case FxKind.Slash when DrawMobSlash(fx, fade): break;   // 23차: 스토커 근접 죄종 휘두름
                     case FxKind.Transfer:
                     {

@@ -5,7 +5,7 @@
 
 /* 대화 중에는 아래쪽 HUD (미니맵, 재봉실 아래 줄·등반 단추, 경험치 바, 포션 칸, 매듭 줄, 조작 안내) 를 숨긴다. root 의 talk-open 은 GameUI.ShowDialog */
 .talk-open .minimap, .talk-open .hub-menu, .talk-open .hub-prompt,
-.talk-open .exp-bar, .talk-open .potion-bar, .talk-open .knot-line, .talk-open .controls-hint, .talk-open .yarn-foot { display: none; }
+.talk-open .exp-bar, .talk-open .potion-bar, .talk-open .knot-line, .talk-open .yarn-foot { display: none; }
 
 /* 보상 알림은 상자 위로 */
 .talk-open .notice { bottom: 340px; }

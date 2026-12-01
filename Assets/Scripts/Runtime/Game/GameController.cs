@@ -839,7 +839,7 @@ namespace TOD
                 {
                     sound.PlayEvent(e.type, e.count, e.type == "pull" ? 1 + Run.combo * .12f : 1);   // 24차-hit-audio: 겹이 있는 이벤트는 여러 겹
                     if (e.type is "loot" or "empty") ui.Say(e.message);
-                    else if (!string.IsNullOrEmpty(e.message)) ui.Banner(e.message, e.type == "desire" ? 3.2f : 1.7f);
+                    else if (e.type != "pull" && !string.IsNullOrEmpty(e.message)) ui.Banner(e.message, e.type == "desire" ? 3.2f : 1.7f);   // 12-01: 당기기 결과 띠("실 명중 n회, 피해 전달 n체")는 안 띄움 (문구는 분노 울부짖는 재봉틀이 헛당기기 판정에 씀)
                 }
                 Run.events.Clear();
                 float heroTime = Run.outcome == Outcome.Dead ? Mathf.Min(deathDuration, Clock - (animatingDeath ? deathClock : Clock)) : Run.player.actionTime;

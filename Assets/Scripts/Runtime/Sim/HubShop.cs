@@ -55,7 +55,7 @@ namespace TOD
         {
             profile.hubStock ??= new List<int>();
             profile.hubTaken ??= new List<int>();
-            profile.hubStock.RemoveAll(k => k < 0 || k >= db.gear.pieces.Length);
+            profile.hubStock.RemoveAll(k => k < 0 || k >= db.gear.pieces.Length || Gear.IsBlank(db, k));   // 28차: 빈 자리 빼기
             // 25차: 고른 기록은 지금 챙겨 둔 조각만 (등반에 들고 가서 사라진 조각의 기록이 남아 "2/2개"로 막힌 옛 프로필도 풀린다)
             profile.hubTaken.RemoveAll(k => !profile.items.Any(i => i.kind == k));
             bool due = profile.hubStock.Count == 0 || (RefreshSeconds(db) > 0 && SecondsLeft(db, profile, now) <= 0) || profile.hubStockTime > now;

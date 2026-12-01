@@ -38757,6 +38757,7 @@ MonoBehaviour:
       - stat: 3
         op: 0
         value: 3
+      weight: 0
     - id: attackSpeed
       name: "\uACF5\uACA9 \uC18D\uB3C4 \uC99D\uAC00"
       text: "- \uBC14\uB298 \uB358\uC9C0\uB294 \uAC04\uACA9 10% \uB2E8\uCD95"
@@ -38767,6 +38768,7 @@ MonoBehaviour:
       - stat: 0
         op: 1
         value: 0.9
+      weight: 0
     - id: moveSpeed
       name: "\uC774\uB3D9 \uC18D\uB3C4 \uC99D\uAC00"
       text: "- \uC774\uB3D9 \uC18D\uB3C4 +8%"
@@ -38777,6 +38779,7 @@ MonoBehaviour:
       - stat: 8
         op: 1
         value: 1.08
+      weight: 0
     - id: maxHealth
       name: "\uCD5C\uB300 \uCCB4\uB825 \uC99D\uAC00"
       text: "- \uCD5C\uB300 \uCCB4\uB825 +15\n- \uB298\uC5B4\uB09C \uB9CC\uD07C \uC989\uC2DC
@@ -38788,6 +38791,7 @@ MonoBehaviour:
       - stat: 10
         op: 0
         value: 15
+      weight: 0
     - id: reach
       name: "\uC0AC\uAC70\uB9AC \uC99D\uAC00"
       text: "- \uBC14\uB298 \uC0AC\uAC70\uB9AC +12%"
@@ -38798,6 +38802,7 @@ MonoBehaviour:
       - stat: 1
         op: 1
         value: 1.12
+      weight: 0
     - id: needleSpeed
       name: "\uBC14\uB298 \uC18D\uB3C4 \uC99D\uAC00"
       text: "- \uBC14\uB298 \uBE44\uD589 \uC18D\uB3C4 +15%"
@@ -38808,6 +38813,7 @@ MonoBehaviour:
       - stat: 2
         op: 1
         value: 1.15
+      weight: 0
     - id: yarn
       name: "\uD138\uC2E4 \uCD5C\uB300\uCE58 \uC99D\uAC00"
       text: "- \uD138\uC2E4 \uCD5C\uB300 +1\uD0C0\uB798"
@@ -38818,6 +38824,7 @@ MonoBehaviour:
       - stat: 4
         op: 0
         value: 1
+      weight: 0
     - id: dashRecharge
       name: "\uB300\uC26C \uCDA9\uC804 \uC18D\uB3C4 \uC99D\uAC00"
       text: "- \uB300\uC26C \uCDA9\uC804 \uC2DC\uAC04 13% \uB2E8\uCD95"
@@ -38828,6 +38835,53 @@ MonoBehaviour:
       - stat: 7
         op: 1
         value: 0.87
+      weight: 0
+    - id: recharge
+      name: "\uCDA9\uC804 \uC18D\uB3C4 \uC99D\uAC00"
+      text: "- \uD138\uC2E4 \uCDA9\uC804 \uC18D\uB3C4 +12%"
+      rule: 0
+      icon: {fileID: 21300000, guid: 1ebc4d420957f4f42955b1b278b74db3, type: 3}
+      color: {r: 0.62, g: 0.6, b: 0.64, a: 1}
+      effects:
+      - stat: 5
+        op: 0
+        value: 0.12
+      weight: 0
+    - id: multishot
+      name: "\uBC14\uB298 \uAC08\uB798 \uC99D\uAC00"
+      text: "- \uBC14\uB298 \uAC08\uB798 +1\n- \uCD5C\uB300 3\uAC08\uB798"
+      rule: 0
+      icon: {fileID: 21300000, guid: b6a4917402db8f840ba1978c669c3663, type: 3}
+      color: {r: 0.62, g: 0.6, b: 0.64, a: 1}
+      effects:
+      - stat: 11
+        op: 0
+        value: 1
+      weight: 0.4
+    - id: threadWidth
+      name: "\uC2E4 \uAD75\uAE30 \uC99D\uAC00"
+      text: "- \uC2E4 \uAD75\uAE30 +40%\n- \uB2F9\uAE30\uAE30 \uD310\uC815 \uBC94\uC704\uB3C4
+        \uB113\uC5B4\uC9D0"
+      rule: 0
+      icon: {fileID: 21300000, guid: cbc9dc8616957df48a79dca956653066, type: 3}
+      color: {r: 0.62, g: 0.6, b: 0.64, a: 1}
+      effects:
+      - stat: 12
+        op: 0
+        value: 0.4
+      weight: 0
+    - id: entryDesire
+      name: "\uC785\uC7A5 \uC695\uB9DD \uAC10\uC18C"
+      text: "- \uCE35\uC5D0 \uB4E4\uC5B4\uC124 \uB54C \uC624\uB974\uB294 \uC695\uB9DD
+        -10%"
+      rule: 0
+      icon: {fileID: 21300000, guid: 478f91da2a9db8d4da77716b382b439d, type: 3}
+      color: {r: 0.62, g: 0.6, b: 0.64, a: 1}
+      effects:
+      - stat: 13
+        op: 1
+        value: 0.9
+      weight: 0
     choices: 3
     ruleWeight: 2
     statWeight: 1
@@ -38897,7 +38951,7 @@ MonoBehaviour:
       bonus: "\uBD84\uB178 \uD53C\uD574"
       color: {r: 0.7764706, g: 0.18039216, b: 0.18039216, a: 1}
       element: 1
-      thresholds: 020000000300000005000000
+      thresholds: 02000000040000000600000008000000
       damagePerTier: 2
       effectPerTier: 2
       effectTime: 3
@@ -38907,9 +38961,11 @@ MonoBehaviour:
         \uD53C\uD574 \uCD5C\uB300 +{1}"
       brief: "\uD654\uC0C1 \uCD08\uB2F9 {0}"
       weight: 1
-      description: "\uCE58\uC19F\uB294 \uD654\uAC00 \uC2E4 \uB05D\uC744 \uB2EC\uAD70\uB2E4.
-        \uB9DE\uC740 \uC801\uC740 \uBD88\uD0C0\uACE0, \uB0B4 \uCCB4\uB825\uC774 \uB0AE\uC744\uC218\uB85D
-        \uB354 \uC138\uAC8C \uCE5C\uB2E4."
+      description: "\uBC14\uB298\uC774 \uBC15\uD788\uBA74 \uD654\uC0C1\uC774 \uACB9\uACB9\uC774
+        \uC313\uC774\uACE0, \uD654\uC0C1 \uAC78\uB9B0 \uC801\uC744 \uB2F9\uAE30\uBA74
+        \uB0A8\uC740 \uD654\uC0C1\uC774 \uD55C\uAEBC\uBC88\uC5D0 \uD130\uC838 \uB458\uB808\uB85C
+        \uBC88\uC9D1\uB2C8\uB2E4. \uB0B4 \uCCB4\uB825\uC774 \uB0AE\uC744\uC218\uB85D
+        \uD3ED\uBC1C\uC774 \uCEE4\uC9D1\uB2C8\uB2E4."
       extra: 0.3
       extraTime: 0
       bossSleepScale: 0
@@ -38917,12 +38973,83 @@ MonoBehaviour:
       procDamage: 8
       procDamagePerTier: 4
       procEffectScale: 2
+      tiers:
+      - values:
+        - 2
+        - 1
+        - 70
+        - 1
+        - 0
+        - 0.3
+        - 1.5
+        hits: 1
+        power: 0
+        text: "\uBC14\uB298\uC774 \uBC15\uD788\uBA74 \uD654\uC0C1 \uACB9\uB2F9 \uCD08\uB2F9
+          {0}, \uB2F9\uAE30\uBA74 \uB0A8\uC740 \uD654\uC0C1 \xD7 {1} \uD3ED\uBC1C
+          (\uBC18\uACBD {2}). \uCCB4\uB825 {5%} \uC544\uB798\uC5D0\uC11C \uD3ED\uBC1C
+          \xD7 {6}"
+        brief: "\uD654\uC0C1 {0}, \uD3ED\uBC1C \xD7 {1}"
+      - values:
+        - 3
+        - 1.3
+        - 100
+        - 2
+        - 0
+        - 0.3
+        - 1.5
+        hits: 2
+        power: 0
+        text: "\uBC14\uB298\uC774 \uBC15\uD788\uBA74 \uD654\uC0C1 \uACB9\uB2F9 \uCD08\uB2F9
+          {0}, \uB2F9\uAE30\uBA74 \uB0A8\uC740 \uD654\uC0C1 \xD7 {1} \uD3ED\uBC1C
+          (\uBC18\uACBD {2}, {h}\uBC88 \uC5F0\uC18D). \uCCB4\uB825 {5%} \uC544\uB798\uC5D0\uC11C
+          \uD3ED\uBC1C \xD7 {6}"
+        brief: "\uD654\uC0C1 {0}, \uD3ED\uBC1C \xD7 {1} {h}\uBC88"
+      - values:
+        - 4
+        - 1.6
+        - 130
+        - 3
+        - 1
+        - 0.3
+        - 1.5
+        hits: 3
+        power: 0
+        text: "\uBC14\uB298\uC774 \uBC15\uD788\uBA74 \uD654\uC0C1 \uACB9\uB2F9 \uCD08\uB2F9
+          {0}, \uB2F9\uAE30\uBA74 \uB0A8\uC740 \uD654\uC0C1 \xD7 {1} \uD3ED\uBC1C
+          (\uBC18\uACBD {2}, {h}\uBC88 \uC5F0\uC18D, \uC606 \uC801\uC5D0\uAC8C \uD654\uC0C1\uC774
+          \uC62E\uC74C). \uCCB4\uB825 {5%} \uC544\uB798\uC5D0\uC11C \uD3ED\uBC1C
+          \xD7 {6}"
+        brief: "\uD654\uC0C1 {0}, \uD3ED\uBC1C \xD7 {1} {h}\uBC88"
+      - values:
+        - 5
+        - 2
+        - 130
+        - 3
+        - 1
+        - 0.3
+        - 1.5
+        - 5
+        - 0.5
+        - 5
+        hits: 3
+        power: 1
+        text: "\uBC14\uB298\uC774 \uBC15\uD788\uBA74 \uD654\uC0C1 \uACB9\uB2F9 \uCD08\uB2F9
+          {0}, \uB2F9\uAE30\uBA74 \uB0A8\uC740 \uD654\uC0C1 \xD7 {1} \uD3ED\uBC1C
+          (\uBC18\uACBD {2}, {h}\uBC88 \uC5F0\uC18D, \uC606 \uC801\uC5D0\uAC8C \uD654\uC0C1\uC774
+          \uC62E\uC74C). \uCCB4\uB825 {5%} \uC544\uB798\uC5D0\uC11C \uD3ED\uBC1C
+          \xD7 {6}"
+        brief: "\uD654\uC0C1 {0}, \uD3ED\uBC1C \xD7 {1}, \uBD88\uAE30\uB465"
+      powerName: "\uBD88\uAE30\uB465"
+      powerText: "\uD654\uC0C1 5\uACB9 \uC774\uC0C1\uC778 \uC801\uC744 \uB2F9\uAE30\uBA74
+        \uBD88\uAE30\uB465\uC774 \uC19F\uC544 0.5\uCD08 \uB3D9\uC548 5\uD0C0, \uADF8
+        \uB458\uB808 \uC801\uB4E4\uC758 \uD654\uC0C1\uB3C4 \uBAA8\uB450 \uD55C\uAEBC\uBC88\uC5D0
+        \uD130\uC9D1\uB2C8\uB2E4."
     - id: sloth
       name: "\uB098\uD0DC"
       bonus: "\uB098\uD0DC \uD53C\uD574"
       color: {r: 0.43529412, g: 0.56078434, b: 0.65882355, a: 1}
       element: 2
-      thresholds: 020000000300000005000000
+      thresholds: 02000000040000000600000008000000
       damagePerTier: 2
       effectPerTier: 0.12
       effectTime: 2.5
@@ -38931,9 +39058,10 @@ MonoBehaviour:
       effectText: "\uB454\uD654 {0}, 3\uBC88 \uB9DE\uC73C\uBA74 \uC7A0\uB4E6"
       brief: "\uB454\uD654 {0}, \uC7A0\uB4E6"
       weight: 1
-      description: "\uB298\uC5B4\uC9C0\uB294 \uC878\uC74C\uC774 \uC2E4\uC5D0 \uC2A4\uBBFC\uB2E4.
-        \uB9DE\uC740 \uC801\uC740 \uB290\uB824\uC9C0\uACE0, \uC138 \uBC88 \uB9DE\uC73C\uBA74
-        \uC7A0\uAE50 \uC7A0\uB4E0\uB2E4."
+      description: "\uC801\uC5D0\uAC8C \uBC15\uD78C \uBC14\uB298\uC740 \uC2DC\uAC04\uC774
+        \uC9C0\uB0A0\uC218\uB85D \uBB34\uAC70\uC6CC\uC838 \uB2F9\uAE38 \uB54C \uC138\uC9D1\uB2C8\uB2E4.
+        \uBC14\uB298\uC774 \uBC15\uD78C \uC801\uC740 \uBC15\uD78C \uC218\uB9CC\uD07C
+        \uB290\uB824\uC9D1\uB2C8\uB2E4."
       extra: 3
       extraTime: 1.5
       bossSleepScale: 0.3
@@ -38941,12 +39069,65 @@ MonoBehaviour:
       procDamage: 8
       procDamagePerTier: 4
       procEffectScale: 2
+      tiers:
+      - values:
+        - 0.15
+        - 0.6
+        - 0.05
+        - 0
+        hits: 1
+        power: 0
+        text: "\uBC15\uD78C \uBC14\uB298\uC774 1\uCD08\uB9C8\uB2E4 \uB2F9\uAE30\uAE30
+          +{0%} (\uCD5C\uB300 +{1%}), \uBC14\uB298 \uBC15\uD78C \uC801\uC740 \uBC14\uB298\uB9C8\uB2E4
+          {2%} \uB290\uB824\uC9D0, \uB2E4 \uBB35\uD78C \uBC14\uB298 {h}\uD0C0"
+        brief: "\uBB35\uD798 +{1%}"
+      - values:
+        - 0.2
+        - 1
+        - 0.06
+        - 0
+        hits: 2
+        power: 0
+        text: "\uBC15\uD78C \uBC14\uB298\uC774 1\uCD08\uB9C8\uB2E4 \uB2F9\uAE30\uAE30
+          +{0%} (\uCD5C\uB300 +{1%}), \uBC14\uB298 \uBC15\uD78C \uC801\uC740 \uBC14\uB298\uB9C8\uB2E4
+          {2%} \uB290\uB824\uC9D0, \uB2E4 \uBB35\uD78C \uBC14\uB298 {h}\uD0C0"
+        brief: "\uBB35\uD798 +{1%} {h}\uD0C0"
+      - values:
+        - 0.25
+        - 1.5
+        - 0.07
+        - 1
+        hits: 3
+        power: 0
+        text: "\uBC15\uD78C \uBC14\uB298\uC774 1\uCD08\uB9C8\uB2E4 \uB2F9\uAE30\uAE30
+          +{0%} (\uCD5C\uB300 +{1%}), \uBC14\uB298 \uBC15\uD78C \uC801\uC740 \uBC14\uB298\uB9C8\uB2E4
+          {2%} \uB290\uB824\uC9D0, \uB2E4 \uBB35\uD78C \uBC14\uB298 {h}\uD0C0\uC5D0
+          \uC801\uC774 \uC7A0\uB4E6"
+        brief: "\uBB35\uD798 +{1%} {h}\uD0C0, \uC7A0\uB4E6"
+      - values:
+        - 0.3
+        - 2
+        - 0.08
+        - 1
+        - 1.5
+        hits: 4
+        power: 1
+        text: "\uBC15\uD78C \uBC14\uB298\uC774 1\uCD08\uB9C8\uB2E4 \uB2F9\uAE30\uAE30
+          +{0%} (\uCD5C\uB300 +{1%}), \uBC14\uB298 \uBC15\uD78C \uC801\uC740 \uBC14\uB298\uB9C8\uB2E4
+          {2%} \uB290\uB824\uC9D0, \uB2E4 \uBB35\uD78C \uBC14\uB298 {h}\uD0C0\uC5D0
+          \uC801\uC774 \uC7A0\uB4E6"
+        brief: "\uBB35\uD798 +{1%} {h}\uD0C0, \uAE34 \uB0AE\uC7A0"
+      powerName: "\uAE34 \uB0AE\uC7A0"
+      powerText: "\uC7A0\uB4E0 \uC801 \uB458\uB808\uC5D0 1.5\uCD08 \uC2DC\uAC04\uC774
+        \uBA48\uCD98 \uAC70\uD488\uC774 \uC0DD\uACA8 \uADF8 \uC548\uC758 \uC801\uB3C4
+        \uBA48\uCDA5\uB2C8\uB2E4. \uAC70\uD488\uC774 \uB05D\uB0A0 \uB54C \uC548\uC5D0
+        \uBC15\uD78C \uBC14\uB298 \uD53C\uD574\uAC00 \uC5F0\uC18D\uC73C\uB85C \uD130\uC9D1\uB2C8\uB2E4."
     - id: envy
       name: "\uC2DC\uAE30"
       bonus: "\uC2DC\uAE30 \uD53C\uD574"
       color: {r: 0.30980393, g: 0.6392157, b: 0.2901961, a: 1}
       element: 9
-      thresholds: 020000000300000005000000
+      thresholds: 02000000040000000600000008000000
       damagePerTier: 1
       effectPerTier: 1
       effectTime: 4
@@ -38956,9 +39137,10 @@ MonoBehaviour:
         \uC606 \uC801\uC5D0 \uC62E\uC74C"
       brief: "\uB3C5 \uCD08\uB2F9 {0}, \uC62E\uC74C"
       weight: 1
-      description: "\uB0A8\uC758 \uAC83\uC744 \uD0D0\uB0B4\uB294 \uB3C5\uC774 \uBC88\uC9C4\uB2E4.
-        \uB3C5\uC740 \uACB9\uACB9\uC774 \uC313\uC774\uACE0, \uB3C5\uC5D0 \uAC78\uB9B0
-        \uC801\uC774 \uC8FD\uC73C\uBA74 \uC606 \uC801\uC5D0\uAC8C \uC62E\uB294\uB2E4."
+      description: "\uBC14\uB298\uACFC \uB2F9\uAE30\uAE30\uB85C \uB3C5 \uACB9\uC774
+        \uC313\uC774\uACE0, \uACB9 \uC218\uB9CC\uD07C \uB2F9\uAE30\uAE30 \uD53C\uD574\uAC00
+        \uB298\uC5B4\uB0A9\uB2C8\uB2E4. \uB3C5 \uAC78\uB9B0 \uC801\uC774 \uC8FD\uC73C\uBA74
+        \uB3C5\uC744 \uD1B5\uC9F8\uB85C \uC606 \uC801\uB4E4\uC5D0\uAC8C \uC62E\uAE41\uB2C8\uB2E4."
       extra: 2
       extraTime: 0
       bossSleepScale: 0
@@ -38966,12 +39148,73 @@ MonoBehaviour:
       procDamage: 8
       procDamagePerTier: 4
       procEffectScale: 2
+      tiers:
+      - values:
+        - 1
+        - 0.03
+        - 6
+        - 2
+        - 0
+        hits: 0
+        power: 0
+        text: "\uBC14\uB298\xB7\uB2F9\uAE30\uAE30\uB85C \uB3C5\uC774 \uC313\uC784
+          (\uACB9\uB2F9 \uCD08\uB2F9 {0}, \uCD5C\uB300 {2}\uACB9), \uACB9\uB9C8\uB2E4
+          \uB2F9\uAE30\uAE30 +{1%}, \uB3C5 \uAC78\uB9B0 \uC801\uC774 \uC8FD\uC73C\uBA74
+          {3}\uBA85\uC5D0\uAC8C \uC62E\uAE40"
+        brief: "\uB3C5 {2}\uACB9, \uC62E\uAE40 {3}"
+      - values:
+        - 1.5
+        - 0.04
+        - 8
+        - 3
+        - 0
+        hits: 0
+        power: 0
+        text: "\uBC14\uB298\xB7\uB2F9\uAE30\uAE30\uB85C \uB3C5\uC774 \uC313\uC784
+          (\uACB9\uB2F9 \uCD08\uB2F9 {0}, \uCD5C\uB300 {2}\uACB9), \uACB9\uB9C8\uB2E4
+          \uB2F9\uAE30\uAE30 +{1%}, \uB3C5 \uAC78\uB9B0 \uC801\uC774 \uC8FD\uC73C\uBA74
+          {3}\uBA85\uC5D0\uAC8C \uC62E\uAE40"
+        brief: "\uB3C5 {2}\uACB9, \uC62E\uAE40 {3}"
+      - values:
+        - 2
+        - 0.05
+        - 10
+        - 4
+        - 1
+        hits: 0
+        power: 0
+        text: "\uBC14\uB298\xB7\uB2F9\uAE30\uAE30\uB85C \uB3C5\uC774 \uC313\uC784
+          (\uACB9\uB2F9 \uCD08\uB2F9 {0}, \uCD5C\uB300 {2}\uACB9), \uACB9\uB9C8\uB2E4
+          \uB2F9\uAE30\uAE30 +{1%}, \uB3C5 \uAC78\uB9B0 \uC801\uC774 \uC8FD\uC73C\uBA74
+          {3}\uBA85\uC5D0\uAC8C \uC62E\uAE30\uACE0 \uB0A0\uC544\uAC00\uBA70 \uC9C0\uB098\uCE58\uB294
+          \uC801\uC5D0\uAC8C\uB3C4 1\uACB9"
+        brief: "\uB3C5 {2}\uACB9, \uC62E\uAE40 {3}"
+      - values:
+        - 2.5
+        - 0.06
+        - 12
+        - 5
+        - 1
+        - 3
+        - 4
+        hits: 0
+        power: 1
+        text: "\uBC14\uB298\xB7\uB2F9\uAE30\uAE30\uB85C \uB3C5\uC774 \uC313\uC784
+          (\uACB9\uB2F9 \uCD08\uB2F9 {0}, \uCD5C\uB300 {2}\uACB9), \uACB9\uB9C8\uB2E4
+          \uB2F9\uAE30\uAE30 +{1%}, \uB3C5 \uAC78\uB9B0 \uC801\uC774 \uC8FD\uC73C\uBA74
+          {3}\uBA85\uC5D0\uAC8C \uC62E\uAE30\uACE0 \uB0A0\uC544\uAC00\uBA70 \uC9C0\uB098\uCE58\uB294
+          \uC801\uC5D0\uAC8C\uB3C4 1\uACB9"
+        brief: "\uB3C5 {2}\uACB9, \uC9C8\uD22C\uC758 \uD3ED\uBC1C"
+      powerName: "\uC9C8\uD22C\uC758 \uD3ED\uBC1C"
+      powerText: "\uB3C5\uC774 12\uACB9 \uAF49 \uCC2C \uC801\uC740 \uB3C5 \uD3ED\uBC1C\uC744
+        \uC77C\uC73C\uCF1C \uC8FC\uBCC0\uC744 3\uBC88 \uCE58\uACE0 \uB3C5 4\uACB9\uC529\uC744
+        \uB0A8\uAE41\uB2C8\uB2E4. \uADF8 \uC801\uC758 \uACB9\uC740 \uCD08\uAE30\uD654\uB429\uB2C8\uB2E4."
     - id: greed
       name: "\uD0D0\uC695"
       bonus: "\uD0D0\uC695 \uD53C\uD574"
       color: {r: 0.8509804, g: 0.64705884, b: 0.1254902, a: 1}
       element: 6
-      thresholds: 020000000300000005000000
+      thresholds: 02000000040000000600000008000000
       damagePerTier: 2
       effectPerTier: 0.1
       effectTime: 4
@@ -38981,9 +39224,10 @@ MonoBehaviour:
         \uAE08\uD654 +{1}"
       brief: "\uC800\uB2F9 +{0}, \uAE08\uD654 +{1}"
       weight: 1
-      description: "\uC2E4\uC774 \uC801\uC744 \uC800\uB2F9 \uC7A1\uB294\uB2E4. \uC800\uB2F9
-        \uC7A1\uD78C \uC801\uC740 \uB354 \uC544\uD504\uAC8C \uB9DE\uACE0, \uC4F0\uB7EC\uC9C0\uBA74
-        \uAE08\uD654\uB97C \uB0A8\uAE34\uB2E4."
+      description: "\uBC14\uB298\uC744 \uB358\uC9C8 \uB54C\uB9C8\uB2E4 \uBCF4\uC720
+        \uAE08\uD654\uC758 \uC77C\uC815 \uBE44\uC728\uB9CC\uD07C \uB3D9\uC804\uC774
+        \uD568\uAED8 \uB0A0\uC544\uAC00 \uAC00\uC7A5 \uAC00\uAE4C\uC6B4 \uC801\uC744
+        \uCE69\uB2C8\uB2E4. \uAE08\uD654\uB294 \uC4F0\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."
       extra: 2
       extraTime: 0
       bossSleepScale: 0
@@ -38991,12 +39235,67 @@ MonoBehaviour:
       procDamage: 8
       procDamagePerTier: 4
       procEffectScale: 2
+      tiers:
+      - values:
+        - 0.1
+        - 0.02
+        - 2
+        - 0.02
+        - 8
+        hits: 1
+        power: 0
+        text: "\uAE08\uD654 \uD68D\uB4DD +{0%}, \uB358\uC9C8 \uB54C \uBCF4\uC720
+          \uAE08\uD654\uC758 {1%}\uB9CC\uD07C \uB3D9\uC804 (\uD558\uB098 {2} + \uAE08\uD654
+          \xD7 {3%}, \uCD5C\uB300 {4}\uAC1C)"
+        brief: "\uB3D9\uC804 {1%}, \uAE08\uD654 +{0%}"
+      - values:
+        - 0.2
+        - 0.03
+        - 3
+        - 0.03
+        - 10
+        hits: 2
+        power: 0
+        text: "\uAE08\uD654 \uD68D\uB4DD +{0%}, \uB358\uC9C8 \uB54C \uBCF4\uC720
+          \uAE08\uD654\uC758 {1%}\uB9CC\uD07C \uB3D9\uC804 (\uD558\uB098 {2} + \uAE08\uD654
+          \xD7 {3%}, {h}\uD0C0 \uD295\uAE40, \uCD5C\uB300 {4}\uAC1C)"
+        brief: "\uB3D9\uC804 {1%} {h}\uD0C0"
+      - values:
+        - 0.35
+        - 0.04
+        - 4
+        - 0.04
+        - 12
+        hits: 3
+        power: 0
+        text: "\uAE08\uD654 \uD68D\uB4DD +{0%}, \uB358\uC9C8 \uB54C \uBCF4\uC720
+          \uAE08\uD654\uC758 {1%}\uB9CC\uD07C \uB3D9\uC804 (\uD558\uB098 {2} + \uAE08\uD654
+          \xD7 {3%}, {h}\uD0C0 \uD295\uAE40, \uCD5C\uB300 {4}\uAC1C)"
+        brief: "\uB3D9\uC804 {1%} {h}\uD0C0"
+      - values:
+        - 0.5
+        - 0.05
+        - 5
+        - 0.05
+        - 16
+        - 30
+        - 12
+        hits: 3
+        power: 1
+        text: "\uAE08\uD654 \uD68D\uB4DD +{0%}, \uB358\uC9C8 \uB54C \uBCF4\uC720
+          \uAE08\uD654\uC758 {1%}\uB9CC\uD07C \uB3D9\uC804 (\uD558\uB098 {2} + \uAE08\uD654
+          \xD7 {3%}, {h}\uD0C0 \uD295\uAE40, \uCD5C\uB300 {4}\uAC1C)"
+        brief: "\uB3D9\uC804 {1%} {h}\uD0C0, \uAE08\uD654 \uBE44"
+      powerName: "\uAE08\uD654 \uBE44"
+      powerText: "\uB3D9\uC804\uC774 30\uBC88 \uB9DE\uD790 \uB54C\uB9C8\uB2E4 \uD558\uB298\uC5D0\uC11C
+        \uAE08\uD654 \uBE44\uAC00 \uC3DF\uC544\uC838 \uB113\uC740 \uBC94\uC704\uB97C
+        \uC5EC\uB7EC \uBC88 \uCE69\uB2C8\uB2E4 (\uB3D9\uC804 12\uAC1C, \uAC01 1\uD0C0)."
     - id: gluttony
       name: "\uC2DD\uD0D0"
       bonus: "\uC2DD\uD0D0 \uD53C\uD574"
       color: {r: 0.8784314, g: 0.47843137, b: 0.16470589, a: 1}
       element: 7
-      thresholds: 020000000300000005000000
+      thresholds: 02000000040000000600000008000000
       damagePerTier: 1
       effectPerTier: 0.04
       effectTime: 0
@@ -39005,9 +39304,10 @@ MonoBehaviour:
       effectText: "\uD761\uD608 {0}, \uCC98\uCE58\uD558\uBA74 \uD138\uC2E4 +1"
       brief: "\uD761\uD608 {0}, \uD138\uC2E4"
       weight: 1
-      description: "\uC2E4\uC774 \uC801\uC744 \uC0BC\uD0A8\uB2E4. \uC900 \uD53C\uD574\uC758
-        \uC77C\uBD80\uB9CC\uD07C \uCCB4\uB825\uC744 \uB418\uCC3E\uACE0, \uCC98\uCE58\uD558\uBA74
-        \uD138\uC2E4\uC744 \uC5BB\uB294\uB2E4."
+      description: "\uB2F9\uAE30\uAE30\uB85C \uB04C\uB824\uC628 \uC801\uC774 \uAC00\uAE4C\uC774
+        \uC624\uBA74 \uC800\uC808\uB85C \uBB3C\uC5B4\uB72F\uC2B5\uB2C8\uB2E4 (\uD53C\uD574
+        + \uD761\uD608). \uBB3C\uC5B4\uB72F\uC5B4 \uCC98\uCE58\uD558\uBA74 \uD138\uC2E4\uC744
+        \uC5BB\uC2B5\uB2C8\uB2E4."
       extra: 1
       extraTime: 0
       bossSleepScale: 0
@@ -39015,12 +39315,70 @@ MonoBehaviour:
       procDamage: 8
       procDamagePerTier: 4
       procEffectScale: 2
+      tiers:
+      - values:
+        - 1.2
+        - 0.15
+        - 0
+        - 1
+        - 1
+        hits: 1
+        power: 0
+        text: "\uB04C\uB824\uC628 \uC801\uC744 {h}\uBC88 \uBB3C\uC5B4\uB72F\uC74C
+          (\uD55C \uD0C0 \uC2E4 \uD53C\uD574\uC758 {0%}, \uD761\uD608 {1%}), \uBB3C\uC5B4
+          \uCC98\uCE58\uD558\uBA74 \uD138\uC2E4 +{4}"
+        brief: "\uBB3C\uAE30 {h}\uD0C0, \uD761\uD608 {1%}"
+      - values:
+        - 1
+        - 0.2
+        - 0
+        - 2
+        - 1
+        hits: 2
+        power: 0
+        text: "\uB04C\uB824\uC628 \uC801\uC744 {h}\uBC88 \uBB3C\uC5B4\uB72F\uC74C
+          (\uD55C \uD0C0 \uC2E4 \uD53C\uD574\uC758 {0%}, \uD761\uD608 {1%}), \uBB3C\uC5B4
+          \uCC98\uCE58\uD558\uBA74 \uD138\uC2E4 +{4}"
+        brief: "\uBB3C\uAE30 {h}\uD0C0, \uD761\uD608 {1%}"
+      - values:
+        - 1
+        - 0.25
+        - 1
+        - 3
+        - 1
+        hits: 3
+        power: 0
+        text: "\uB04C\uB824\uC628 \uC801\uC744 {h}\uBC88 \uBB3C\uC5B4\uB72F\uC74C
+          (\uD55C \uD0C0 \uC2E4 \uD53C\uD574\uC758 {0%}, \uB458\uB808 \uC801\uC5D0\uAC8C\uB3C4,
+          \uD761\uD608 {1%}), \uBB3C\uC5B4 \uCC98\uCE58\uD558\uBA74 \uD138\uC2E4
+          +{4}"
+        brief: "\uBB3C\uAE30 {h}\uD0C0, \uD761\uD608 {1%}"
+      - values:
+        - 1
+        - 0.3
+        - 1
+        - 6
+        - 1
+        - 0.2
+        - 1
+        - 10
+        hits: 4
+        power: 1
+        text: "\uB04C\uB824\uC628 \uC801\uC744 {h}\uBC88 \uBB3C\uC5B4\uB72F\uC74C
+          (\uC815\uC608\xB7\uBCF4\uC2A4\uB294 {3}\uBC88, \uD55C \uD0C0 \uC2E4 \uD53C\uD574\uC758
+          {0%}, \uB458\uB808 \uC801\uC5D0\uAC8C\uB3C4, \uD761\uD608 {1%}), \uBB3C\uC5B4
+          \uCC98\uCE58\uD558\uBA74 \uD138\uC2E4 +{4}"
+        brief: "\uBB3C\uAE30 {h}\uD0C0, \uD1B5\uC9F8\uB85C \uC0BC\uD0A4\uAE30"
+      powerName: "\uD1B5\uC9F8\uB85C \uC0BC\uD0A4\uAE30"
+      powerText: "\uCCB4\uB825 20% \uC774\uD558\uC778 \uC77C\uBC18 \uC801\uC744 \uBB3C\uBA74
+        \uD1B5\uC9F8\uB85C \uC0BC\uCF1C \uC989\uC0AC\uC2DC\uD0A4\uACE0 \uCD5C\uB300
+        \uCCB4\uB825 +1 (\uB77C\uC6B4\uB4DC\uB2F9 \uCD5C\uB300 +10)."
     - id: lust
       name: "\uC0C9\uC695"
       bonus: "\uC0C9\uC695 \uD53C\uD574"
       color: {r: 0.8509804, g: 0.25490198, b: 0.54901963, a: 1}
       element: 8
-      thresholds: 020000000300000005000000
+      thresholds: 02000000040000000600000008000000
       damagePerTier: 1
       effectPerTier: 0.3
       effectTime: 1.5
@@ -39029,9 +39387,8 @@ MonoBehaviour:
       effectText: "\uB9E4\uD639 1.5\uCD08, \uB04C\uC5B4\uC624\uAE30 +{0}"
       brief: "\uB9E4\uD639, \uB04C\uC5B4\uC624\uAE30 +{0}"
       weight: 1
-      description: "\uB2EC\uCF64\uD55C \uB9E4\uD639\uC774 \uC2E4\uC744 \uD0C0\uACE0
-        \uD750\uB978\uB2E4. \uB9DE\uC740 \uC801\uACFC \uADF8 \uACC1\uC758 \uC801\uC774
-        \uC7A0\uAE50 \uACF5\uACA9\uC744 \uC78A\uACE0 \uB0B4 \uCABD\uC73C\uB85C \uB04C\uB824\uC628\uB2E4."
+      description: "\uB2F9\uAE30\uAE30\uB85C \uB9DE\uD78C \uC801\uC774 \uD655\uB960\uB85C
+        \uB9E4\uD639\uB418\uC5B4 \uAC00\uAE4C\uC6B4 \uB2E4\uB978 \uC801\uC744 \uACF5\uACA9\uD569\uB2C8\uB2E4."
       extra: 0
       extraTime: 0
       bossSleepScale: 0
@@ -39039,12 +39396,62 @@ MonoBehaviour:
       procDamage: 8
       procDamagePerTier: 4
       procEffectScale: 2
+      tiers:
+      - values:
+        - 0.2
+        - 3
+        - 0
+        hits: 1
+        power: 0
+        text: "\uB2F9\uAE30\uAE30\uB85C \uB9DE\uD78C \uC801\uC774 {0%} \uD655\uB960\uB85C
+          {1}\uCD08 \uB9E4\uD639\uB418\uC5B4 \uAC00\uAE4C\uC6B4 \uC801\uC744 {h}\uBC88
+          \uACF5\uACA9"
+        brief: "\uB9E4\uD639 {0%}"
+      - values:
+        - 0.25
+        - 3.5
+        - 0
+        hits: 2
+        power: 0
+        text: "\uB2F9\uAE30\uAE30\uB85C \uB9DE\uD78C \uC801\uC774 {0%} \uD655\uB960\uB85C
+          {1}\uCD08 \uB9E4\uD639\uB418\uC5B4 \uAC00\uAE4C\uC6B4 \uC801\uC744 {h}\uBC88
+          \uACF5\uACA9"
+        brief: "\uB9E4\uD639 {0%} {h}\uD0C0"
+      - values:
+        - 0.3
+        - 4
+        - 1
+        hits: 2
+        power: 0
+        text: "\uB2F9\uAE30\uAE30\uB85C \uB9DE\uD78C \uC801\uC774 {0%} \uD655\uB960\uB85C
+          {1}\uCD08 \uB9E4\uD639\uB418\uC5B4 \uAC00\uAE4C\uC6B4 \uC801\uC744 {h}\uBC88
+          \uACF5\uACA9, \uD480\uB9B4 \uB54C \uD558\uD2B8 4\uAC1C\uAC00 \uD130\uC838
+          \uB458\uB808 \uC801 \uB9E4\uD639"
+        brief: "\uB9E4\uD639 {0%} {h}\uD0C0, \uD558\uD2B8"
+      - values:
+        - 0.35
+        - 5
+        - 1
+        - 3
+        - 5
+        hits: 3
+        power: 1
+        text: "\uB2F9\uAE30\uAE30\uB85C \uB9DE\uD78C \uC801\uC774 {0%} \uD655\uB960\uB85C
+          {1}\uCD08 \uB9E4\uD639\uB418\uC5B4 \uAC00\uAE4C\uC6B4 \uC801\uC744 {h}\uBC88
+          \uACF5\uACA9, \uD480\uB9B4 \uB54C \uD558\uD2B8\uAC00 \uD130\uC9D0"
+        brief: "\uB9E4\uD639 {0%} {h}\uD0C0, \uC0AC\uB791\uC758 \uD589\uB82C"
+      powerName: "\uC0AC\uB791\uC758 \uD589\uB82C"
+      powerText: "\uB9E4\uD639\uB41C \uC801\uC774 3\uBA85 \uC774\uC0C1\uC774\uBA74
+        \uD558\uD2B8 \uACE0\uB9AC\uB85C \uC774\uC5B4\uC9C0\uACE0, \uACE0\uB9AC\uB97C
+        \uC9C0\uB098\uB294 \uC801\uC774 \uC5EC\uB7EC \uBC88 \uB9DE\uC2B5\uB2C8\uB2E4.
+        \uB9E4\uD639\uB41C \uC801\uC774 \uC8FD\uC73C\uBA74 \uD558\uD2B8 \uD3ED\uC8FD\uC774
+        5\uBC88 \uD130\uC9D1\uB2C8\uB2E4."
     - id: pride
       name: "\uAD50\uB9CC"
       bonus: "\uAD50\uB9CC \uD53C\uD574"
       color: {r: 0.48235294, g: 0.30980393, b: 0.7882353, a: 1}
       element: 5
-      thresholds: 020000000300000005000000
+      thresholds: 02000000040000000600000008000000
       damagePerTier: 2
       effectPerTier: 0.2
       effectTime: 0
@@ -39054,9 +39461,11 @@ MonoBehaviour:
         +{0}"
       brief: "\uAC15\uC801 \uD53C\uD574 +{0}"
       weight: 1
-      description: "\uB192\uC740 \uC790\uB97C \uAEBE\uC744 \uB54C \uB354 \uC990\uAC81\uB2E4.
-        \uC815\uC608, \uBCF4\uC2A4, \uB2E4\uCE58\uC9C0 \uC54A\uC740 \uC801\uC5D0\uAC8C
-        \uC8FC\uB294 \uD53C\uD574\uAC00 \uB298\uC5B4\uB09C\uB2E4."
+      description: "\uC77C\uC815 \uC2DC\uAC04\uB9C8\uB2E4 \uC8FC\uC778\uACF5 \uBA38\uB9AC
+        \uC704\uC5D0 \uC655\uAD00\uC774 \uC800\uC808\uB85C \uC50C\uC6CC\uC9D1\uB2C8\uB2E4.
+        \uC4F4 \uB3D9\uC548 \uD53C\uD574\uAC00 \uB298\uACE0 \uBC84\uD504\uAC00 \uBD99\uC73C\uBA70,
+        \uBC14\uB298\uC774 \uB9DE\uD790 \uB54C\uB9C8\uB2E4 \uAE08\uBE5B \uBCC4\uC774
+        \uD291\uB2C8\uB2E4."
       extra: 0
       extraTime: 0
       bossSleepScale: 0
@@ -39064,6 +39473,74 @@ MonoBehaviour:
       procDamage: 8
       procDamagePerTier: 4
       procEffectScale: 2
+      tiers:
+      - values:
+        - 12
+        - 5
+        - 0.25
+        - 0
+        - 0
+        - 0.01
+        hits: 1
+        power: 0
+        text: "{0}\uCD08\uB9C8\uB2E4 \uBA38\uB9AC \uC704\uC5D0 \uC655\uAD00\uC744
+          {1}\uCD08 \uC500: \uD53C\uD574 +{2%}, \uBC14\uB298\uC774 \uB9DE\uD790 \uB54C\uB9C8\uB2E4
+          \uAE08\uBE5B \uBCC4 {h}\uD0C0, \uC4F4 \uB3D9\uC548 \uCC98\uCE58\uD558\uBA74
+          \uC790\uB9CC +{5%} (\uB77C\uC6B4\uB4DC \uB05D\uAE4C\uC9C0 \uBAA8\uB4E0
+          \uD53C\uD574)"
+        brief: "\uC655\uAD00 \uD53C\uD574 +{2%}"
+      - values:
+        - 10
+        - 6
+        - 0.35
+        - 0.1
+        - 0
+        - 0.01
+        hits: 2
+        power: 0
+        text: "{0}\uCD08\uB9C8\uB2E4 \uBA38\uB9AC \uC704\uC5D0 \uC655\uAD00\uC744
+          {1}\uCD08 \uC500: \uD53C\uD574 +{2%}, \uC774\uB3D9 \uC18D\uB3C4 +{3%},
+          \uBC14\uB298\uC774 \uB9DE\uD790 \uB54C\uB9C8\uB2E4 \uAE08\uBE5B \uBCC4
+          {h}\uD0C0, \uC4F4 \uB3D9\uC548 \uCC98\uCE58\uD558\uBA74 \uC790\uB9CC +{5%}"
+        brief: "\uC655\uAD00 \uD53C\uD574 +{2%}, \uBCC4 {h}\uD0C0"
+      - values:
+        - 9
+        - 7
+        - 0.45
+        - 0.15
+        - 0.15
+        - 0.01
+        hits: 3
+        power: 0
+        text: "{0}\uCD08\uB9C8\uB2E4 \uBA38\uB9AC \uC704\uC5D0 \uC655\uAD00\uC744
+          {1}\uCD08 \uC500: \uD53C\uD574 +{2%}, \uC774\uB3D9 \uC18D\uB3C4 +{3%},
+          \uBC1B\uB294 \uD53C\uD574 -{4%}, \uBC14\uB298\uC774 \uB9DE\uD790 \uB54C\uB9C8\uB2E4
+          \uAE08\uBE5B \uBCC4 {h}\uD0C0, \uC4F4 \uB3D9\uC548 \uCC98\uCE58\uD558\uBA74
+          \uC790\uB9CC +{5%}"
+        brief: "\uC655\uAD00 \uD53C\uD574 +{2%}, \uBCC4 {h}\uD0C0"
+      - values:
+        - 8
+        - 8
+        - 0.6
+        - 0.15
+        - 0.2
+        - 0.01
+        - 1
+        - 0.5
+        - 4
+        hits: 3
+        power: 1
+        text: "{0}\uCD08\uB9C8\uB2E4 \uBA38\uB9AC \uC704\uC5D0 \uC655\uAD00\uC744
+          {1}\uCD08 \uC500: \uD53C\uD574 +{2%}, \uC774\uB3D9 \uC18D\uB3C4 +{3%},
+          \uBC1B\uB294 \uD53C\uD574 -{4%}, \uBC14\uB298\uC774 \uB9DE\uD790 \uB54C\uB9C8\uB2E4
+          \uAE08\uBE5B \uBCC4 {h}\uD0C0, \uC4F4 \uB3D9\uC548 \uCC98\uCE58\uD558\uBA74
+          \uC790\uB9CC +{5%}"
+        brief: "\uC655\uAD00 \uD53C\uD574 +{2%}, \uB300\uAD00\uC2DD"
+      powerName: "\uB300\uAD00\uC2DD"
+      powerText: "\uC655\uAD00\uC744 \uC4F0\uB294 \uC21C\uAC04 \uB458\uB808\uC5D0
+        \uAE08\uBE5B \uCDA9\uACA9\uD30C (\uBC00\uCCD0\uB0B4\uACE0 1\uCD08 \uAE30\uC808).
+        \uC655\uAD00 \uC4F4 \uB3D9\uC548 \uCC98\uCE58\uD558\uBA74 \uC655\uAD00 \uC2DC\uAC04
+        +0.5\uCD08 (\uCD5C\uB300 +4\uCD08)."
     setUnlockFloor:
     - set: wrath
       floor: 0
@@ -39092,7 +39569,7 @@ MonoBehaviour:
       set: wrath
       cost: 1
       stat: 0
-      value: 2
+      value: 0
       shape:
       - {x: 0, y: 0}
       icon: {fileID: 21300000, guid: 0c691c3c65523a346bda89c59fdf8a71, type: 3}
@@ -39101,11 +39578,15 @@ MonoBehaviour:
       effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: scorchedThimble
+      traitArgs:
+      - 0.15
+      traitText: "\uD654\uC0C1 \uD53C\uD574 +{0%}"
     - name: "\uBD88\uC528 \uD540"
       set: wrath
       cost: 1
-      stat: 1
-      value: 0.04
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
       icon: {fileID: 21300000, guid: ad7828bb033a5044ca1b711f577ae3e6, type: 3}
@@ -39114,11 +39595,17 @@ MonoBehaviour:
       effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: emberPin
+      traitArgs:
+      - 0.15
+      - 1
+      traitText: "\uBC14\uB298\uC774 \uBC15\uD790 \uB54C {0%} \uD655\uB960\uB85C
+        \uD654\uC0C1 +{1}\uACB9"
     - name: "\uC131\uB09C \uBC14\uB298\uAF42\uC774"
       set: wrath
       cost: 2
       stat: 0
-      value: 3
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 1, y: 0}
@@ -39128,42 +39615,58 @@ MonoBehaviour:
       effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: angryCushion
+      traitArgs:
+      - 1
+      traitText: "\uD3ED\uBC1C \uB4A4\uC5D0\uB3C4 \uBC14\uB298 {0}\uAC1C\uAC00 \uBC15\uD78C
+        \uCC44 \uB0A8\uC74C"
     - name: "\uD53C \uBB3B\uC740 \uAC00\uC704"
       set: wrath
       cost: 3
       stat: 0
-      value: 4
+      value: 0
       shape:
-      - {x: 0, y: 0}
       - {x: 1, y: 0}
-      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 2, y: 0}
       icon: {fileID: 21300000, guid: cc370229c55bb134a8d8f71b84a3132f, type: 3}
       flavor: "\uB2E6\uC544\uB3C4 \uB2E6\uC544\uB3C4 \uBD89\uB2E4."
-      effect: 1
-      effectValue: 0.6
-      effectParam: 0.3
+      effect: 0
+      effectValue: 0
+      effectParam: 0
       desireStart: 0
-    - name: "\uC6B8\uBD80\uC9D6\uB294 \uC7AC\uBD09\uD2C0"
+      trait: bloodyShears
+      traitArgs:
+      - 0.3
+      - 2
+      traitText: "\uCCB4\uB825 {0%} \uC774\uD558\uC77C \uB54C \uD3ED\uBC1C {1}\uBC30"
+    - name: "\uC9C0\uC625\uBD88 \uC7AC\uBD09\uD2C0"
       set: wrath
       cost: 4
-      stat: 1
-      value: 0.1
+      stat: 0
+      value: 0
       shape:
       - {x: 1, y: 0}
       - {x: 0, y: 0}
+      - {x: 2, y: 0}
       - {x: 1, y: 1}
-      - {x: 2, y: 1}
       icon: {fileID: 21300000, guid: cab6b4686566d0848b42e0c108239481, type: 3}
-      flavor: "\uD5DB\uC190\uC9C8\uD560\uC218\uB85D \uB354 \uD06C\uAC8C \uC6B4\uB2E4."
-      effect: 3
-      effectValue: 0.6
+      flavor: "\uBC1F\uC744 \uB54C\uB9C8\uB2E4 \uC9C0\uC625\uC758 \uC544\uAD81\uC774\uAC00
+        \uC5F4\uB9B0\uB2E4."
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: hellfireMachine
+      traitArgs:
+      - 2
+      traitText: "\uBC14\uB298\uB9C8\uB2E4 \uC791\uC740 \uBD88\uB369\uC774, \uBC15\uD790
+        \uB54C \uC791\uAC8C \uD130\uC9C0\uACE0 \uD654\uC0C1 {0}\uACB9"
     - name: "\uB298\uC5B4\uC9C4 \uC2E4\uD0C0\uB798"
       set: sloth
       cost: 1
-      stat: 2
-      value: 10
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
       icon: {fileID: 21300000, guid: 8be1719ef82971d4b83d95e04744f10e, type: 3}
@@ -39172,11 +39675,16 @@ MonoBehaviour:
       effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: saggingSkein
+      traitArgs:
+      - 0.2
+      traitText: "\uBC14\uB298\uC774 \uBB34\uAC70\uC6CC\uC9C0\uB294 \uC18D\uB3C4
+        +{0%}"
     - name: "\uC878\uB9B0 \uB2E8\uCD94"
       set: sloth
       cost: 1
-      stat: 3
-      value: 0.1
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
       icon: {fileID: 21300000, guid: 59c9eac705ce3804a8c699ac3951e729, type: 3}
@@ -39185,198 +39693,272 @@ MonoBehaviour:
       effectValue: 0
       effectParam: 0
       desireStart: 0
-    - name: "\uBCA0\uAC1C \uC19C \uC8FC\uBA38\uB2C8"
-      set: sloth
-      cost: 2
-      stat: 2
-      value: 14
-      shape:
-      - {x: 0, y: 0}
-      - {x: 0, y: 1}
-      icon: {fileID: 21300000, guid: a4c9a06e217ec244986c2ac0ce57b1c8, type: 3}
-      flavor: "\uBA38\uB9AC\uB97C \uB300\uBA74 \uC77C\uC5B4\uB098\uAE30 \uC2EB\uC5B4\uC9C4\uB2E4."
-      effect: 0
-      effectValue: 0
-      effectParam: 0
-      desireStart: 0
+      trait: sleepyButton
+      traitArgs:
+      - 0.2
+      traitText: "\uBB35\uD798 \uCD5C\uB300 +{0%}"
     - name: "\uBB34\uAC70\uC6B4 \uB9E4\uB4ED \uCD94"
       set: sloth
-      cost: 3
-      stat: 2
-      value: 20
+      cost: 2
+      stat: 0
+      value: 0
       shape:
-      - {x: 0, y: 1}
       - {x: 0, y: 0}
-      - {x: 1, y: 1}
-      icon: {fileID: 21300000, guid: b05407f30879fe34798ce323d6a0dc62, type: 3}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: a4c9a06e217ec244986c2ac0ce57b1c8, type: 3}
       flavor: "\uC6C0\uC9C1\uC774\uC9C0 \uC54A\uC544\uB3C4 \uC313\uC778\uB2E4."
-      effect: 4
-      effectValue: 0.1
-      effectParam: 0
-      desireStart: 0
-    - name: "\uC7A0\uB4E0 \uC2E4\uD328"
-      set: sloth
-      cost: 4
-      stat: 5
-      value: 2
-      shape:
-      - {x: 0, y: 1}
-      - {x: 0, y: 0}
-      - {x: 0, y: 2}
-      - {x: 1, y: 2}
-      icon: {fileID: 21300000, guid: e189b99be434fdc4f89d9aaa02a675ec, type: 3}
-      flavor: "\uAC10\uAE34 \uC2E4\uC774 \uC800\uC808\uB85C \uB3CC\uC544\uC628\uB2E4."
-      effect: 7
-      effectValue: 1
-      effectParam: 0
-      desireStart: 0
-    - name: "\uACC1\uB208\uC9C8 \uB2E8\uCD94"
-      set: envy
-      cost: 1
-      stat: 1
-      value: 0.04
-      shape:
-      - {x: 0, y: 0}
-      icon: {fileID: 21300000, guid: e1f57d7f872fb6e4380cb2dc7bd37dfb, type: 3}
-      flavor: "\uB298 \uC606 \uC0AC\uB78C \uC678\uD22C\uB9CC \uBCF8\uB2E4."
       effect: 0
       effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: heavyKnotWeight
+      traitArgs:
+      - 0.1
+      traitText: "\uAE54\uB9B0 \uB9E4\uB4ED \uD558\uB098\uB9C8\uB2E4 \uBB34\uAC70\uC6CC\uC9C0\uB294
+        \uC18D\uB3C4 +{0%}"
+    - name: "\uC7A0\uC758 \uBB34\uAC8C\uCD94"
+      set: sloth
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 1, y: 0}
+      - {x: 0, y: 0}
+      - {x: 2, y: 0}
+      icon: {fileID: 21300000, guid: b05407f30879fe34798ce323d6a0dc62, type: 3}
+      flavor: "\uB0B4\uB824\uB193\uC73C\uBA74 \uBC14\uB2E5\uC774 \uAEBC\uC9C4\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: sleepWeight
+      traitArgs: []
+      traitText: "\uB2E4 \uBB35\uD78C \uBC14\uB298\uC744 \uB2F9\uAE30\uBA74 \uB458\uB808
+        \uC801\uC5D0\uAC8C\uB3C4 \uD53C\uD574"
+    - name: "\uBA48\uCD98 \uC2DC\uACC4"
+      set: sloth
+      cost: 4
+      stat: 0
+      value: 0
+      shape:
+      - {x: 1, y: 0}
+      - {x: 0, y: 0}
+      - {x: 2, y: 0}
+      - {x: 1, y: 1}
+      icon: {fileID: 21300000, guid: e189b99be434fdc4f89d9aaa02a675ec, type: 3}
+      flavor: "\uBC14\uB298\uC774 \uBA48\uCD98 \uB4A4\uB85C \uC544\uBB34\uB3C4 \uB299\uC9C0
+        \uC54A\uC558\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: stoppedClock
+      traitArgs:
+      - 0.3
+      - 2
+      traitText: "\uB2F9\uAE30\uAE30\uB97C \uCC38\uB294 \uB3D9\uC548 \uB458\uB808
+        \uC801\uC774 {0%} \uB290\uB824\uC9C0\uACE0, \uB2F9\uAE30\uBA74 \uD480\uB9AC\uBA70
+        \uBB35\uD798 {1}\uBC30"
     - name: "\uCD08\uB85D \uC2E4\uBC25"
       set: envy
       cost: 1
       stat: 0
-      value: 2
+      value: 0
       shape:
       - {x: 0, y: 0}
-      icon: {fileID: 21300000, guid: b6027c0eab8fbf5408bf0c547711c7d9, type: 3}
+      icon: {fileID: 21300000, guid: e1f57d7f872fb6e4380cb2dc7bd37dfb, type: 3}
       flavor: "\uB0A8\uC758 \uC637\uC5D0\uC11C \uBF51\uC544 \uC654\uB2E4."
       effect: 0
       effectValue: 0
       effectParam: 0
       desireStart: 0
-    - name: "\uB0A8\uC758 \uACE8\uBB34"
+      trait: greenStitch
+      traitArgs:
+      - 0.15
+      traitText: "\uB3C5 \uD53C\uD574 +{0%}"
+    - name: "\uACC1\uB208\uC9C8 \uB2E8\uCD94"
       set: envy
-      cost: 2
-      stat: 5
-      value: 1
+      cost: 1
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
-      - {x: 1, y: 0}
-      icon: {fileID: 21300000, guid: a95fc1943b15bb942bc983b37c5abf15, type: 3}
-      flavor: "\uB0B4 \uC190\uAC00\uB77D\uC5D0 \uB354 \uC798 \uB9DE\uB294\uB2E4."
+      icon: {fileID: 21300000, guid: b6027c0eab8fbf5408bf0c547711c7d9, type: 3}
+      flavor: "\uB298 \uC606 \uC0AC\uB78C \uC678\uD22C\uB9CC \uBCF8\uB2E4."
       effect: 0
       effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: glanceButton
+      traitArgs:
+      - 0.15
+      - 1
+      traitText: "\uBC14\uB298\uC774 \uBC15\uD790 \uB54C {0%} \uD655\uB960\uB85C
+        \uB3C5 +{1}\uACB9"
     - name: "\uC870\uAE09\uD55C \uC2DC\uCE68\uD540"
       set: envy
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: a95fc1943b15bb942bc983b37c5abf15, type: 3}
+      flavor: "\uB0A8\uBCF4\uB2E4 \uBA3C\uC800 \uAF42\uC544\uC57C \uD55C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: hastyPin
+      traitArgs:
+      - 6
+      - 1
+      traitText: "\uB3C5 {0}\uACB9 \uC774\uC0C1\uC778 \uC801\uC740 \uACB0\uBC15\uC5D0
+        \uD544\uC694\uD55C \uAC00\uB2E5 -{1}"
+    - name: "\uC9C8\uD22C\uC758 \uAC70\uC6B8 \uBC14\uB298"
+      set: envy
       cost: 3
-      stat: 6
-      value: 2
+      stat: 0
+      value: 0
       shape:
       - {x: 1, y: 0}
       - {x: 0, y: 0}
       - {x: 2, y: 0}
       icon: {fileID: 21300000, guid: 3c4a55610ad799046ae49041f720b28d, type: 3}
-      flavor: "\uB0A8\uBCF4\uB2E4 \uBA3C\uC800 \uAF42\uC544\uC57C \uD55C\uB2E4."
-      effect: 2
-      effectValue: 1
+      flavor: "\uD070 \uAC83\uC744 \uBE44\uCD9C\uC218\uB85D \uB0A0\uCE74\uB85C\uC6CC\uC9C4\uB2E4."
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
-    - name: "\uC9C8\uD22C\uC758 \uAC70\uC6B8 \uBC14\uB298"
+      trait: mirrorNeedle
+      traitArgs:
+      - 2
+      traitText: "\uBCF4\uC2A4\xB7\uC815\uC608\uB294 \uB3C5 \uACB9\uB2F9 \uD53C\uD574
+        {0}\uBC30"
+    - name: "\uC5ED\uBCD1 \uC7AC\uBD09\uD2C0"
       set: envy
       cost: 4
       stat: 0
-      value: 6
-      shape:
-      - {x: 1, y: 1}
-      - {x: 1, y: 0}
-      - {x: 0, y: 1}
-      - {x: 2, y: 1}
-      icon: {fileID: 21300000, guid: 336409ebfe5a0914784758b0c86e7fbd, type: 3}
-      flavor: "\uD070 \uAC83\uC744 \uBE44\uCD9C\uC218\uB85D \uB0A0\uCE74\uB85C\uC6CC\uC9C4\uB2E4."
-      effect: 8
-      effectValue: 0.3
-      effectParam: 0
-      desireStart: 0
-    - name: "\uAE08\uBC15 \uB2E8\uCD94"
-      set: greed
-      cost: 1
-      stat: 0
-      value: 2
-      shape:
-      - {x: 0, y: 0}
-      icon: {fileID: 21300000, guid: 24c236e9107d8ca4d9524b8673380379, type: 3}
-      flavor: "\uC18D\uC740 \uB18B\uC1E0, \uAC89\uB9CC \uAE08."
-      effect: 0
-      effectValue: 0
-      effectParam: 0
-      desireStart: 0
-    - name: "\uB3D9\uC804 \uC2E4\uD328"
-      set: greed
-      cost: 1
-      stat: 5
-      value: 1
-      shape:
-      - {x: 0, y: 0}
-      icon: {fileID: 21300000, guid: b825cf68f6363734e9d3540e1da8ccba, type: 3}
-      flavor: "\uC2E4\uBCF4\uB2E4 \uB3D9\uC804\uC774 \uB354 \uB9CE\uC774 \uAC10\uACBC\uB2E4."
-      effect: 0
-      effectValue: 0
-      effectParam: 0
-      desireStart: 0
-    - name: "\uC800\uB2F9 \uC7A1\uD78C \uBC18\uC9C0"
-      set: greed
-      cost: 2
-      stat: 3
-      value: 0.12
-      shape:
-      - {x: 0, y: 0}
-      - {x: 0, y: 1}
-      icon: {fileID: 21300000, guid: 3aab73919dca372419fdff7b470164f4, type: 3}
-      flavor: "\uB204\uAD70\uAC00\uC758 \uC57D\uC18D\uC774 \uAC78\uB824 \uC788\uB2E4."
-      effect: 0
-      effectValue: 0
-      effectParam: 0
-      desireStart: 0
-    - name: "\uD0D0\uC695\uC758 \uC2E4"
-      set: greed
-      cost: 3
-      stat: 0
-      value: 4
-      shape:
-      - {x: 0, y: 0}
-      - {x: 0, y: 1}
-      - {x: 0, y: 2}
-      icon: {fileID: 21300000, guid: c7c4065af13287e4faf440bfc7ebeddd, type: 3}
-      flavor: "\uB2F9\uAE38\uC218\uB85D \uB354 \uC6D0\uD558\uAC8C \uB41C\uB2E4."
-      effect: 6
-      effectValue: 0.25
-      effectParam: 0.5
-      desireStart: 0
-    - name: "\uAE08\uC2E4 \uBB3C\uB808"
-      set: greed
-      cost: 4
-      stat: 3
-      value: 0.2
+      value: 0
       shape:
       - {x: 1, y: 0}
       - {x: 0, y: 0}
       - {x: 2, y: 0}
-      - {x: 3, y: 0}
-      icon: {fileID: 21300000, guid: 6deaa7fcd32e1bb40a96b0f5620d1584, type: 3}
-      flavor: "\uAE08\uD654\uB97C \uBA39\uACE0 \uAE08\uC2E4\uC744 \uBC49\uB294\uB2E4."
-      effect: 9
-      effectValue: 0.01
-      effectParam: 10
+      - {x: 1, y: 1}
+      icon: {fileID: 21300000, guid: 336409ebfe5a0914784758b0c86e7fbd, type: 3}
+      flavor: "\uB3CC\uB9B4 \uB54C\uB9C8\uB2E4 \uCD08\uB85D \uC548\uAC1C\uB97C \uD1A0\uD55C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
       desireStart: 0
+      trait: plagueMachine
+      traitArgs:
+      - 1
+      - 1
+      traitText: "\uBC14\uB298\uC774 \uBC15\uD78C \uC790\uB9AC\uC5D0\uC11C \uB3C5
+        \uC548\uAC1C\uAC00 \uD37C\uC838 \uB458\uB808 \uC801\uC5D0\uAC8C {0}\uCD08\uB9C8\uB2E4
+        {1}\uACB9"
+    - name: "\uAD6C\uB9AC \uB3D9\uC804 \uC9C0\uAC11"
+      set: greed
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 24c236e9107d8ca4d9524b8673380379, type: 3}
+      flavor: "\uB2F3\uC740 \uAD6C\uB9AC \uB3D9\uC804\uC774 \uC9E4\uB791\uC9E4\uB791
+        \uBCF4\uCC48\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: copperPurse
+      traitArgs:
+      - 1
+      traitText: "\uB358\uC9C8 \uB54C \uB3D9\uC804 +{0}"
+    - name: "\uBB34\uAC8C \uCD94 \uB3D9\uC804"
+      set: greed
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: b825cf68f6363734e9d3540e1da8ccba, type: 3}
+      flavor: "\uAC00\uBCBC\uC6B4 \uB3D9\uC804 \uC18D\uC5D0 \uB0A9\uC744 \uCC44\uC6E0\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: weightedCoin
+      traitArgs:
+      - 0.15
+      traitText: "\uB3D9\uC804 \uD53C\uD574 +{0%}"
+    - name: "\uAE08\uC2E4 \uBC14\uB298"
+      set: greed
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: 3aab73919dca372419fdff7b470164f4, type: 3}
+      flavor: "\uAE08\uC2E4\uC774 \uB3D9\uC804\uC5D0\uAC8C \uAE38\uC744 \uAC00\uB974\uCCD0
+        \uC900\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: goldNeedle
+      traitArgs: []
+      traitText: "\uB3D9\uC804\uC774 \uBC14\uB298 \uBC15\uD78C \uC801\uC744 \uBA3C\uC800
+        \uB178\uB9BC"
+    - name: "\uAE08 \uD654\uC0B4\uCD09"
+      set: greed
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 1, y: 0}
+      - {x: 0, y: 0}
+      - {x: 2, y: 0}
+      icon: {fileID: 21300000, guid: c7c4065af13287e4faf440bfc7ebeddd, type: 3}
+      flavor: "\uB179\uC5EC \uB450\uB4DC\uB9AC\uB2C8 \uD654\uC0B4\uCD09\uC774 \uB418\uC5C8\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: goldArrowhead
+      traitArgs:
+      - -0.3
+      traitText: "\uB3D9\uC804\uC774 \uACE7\uAC8C \uB0A0\uC544\uAC00 \uB05D\uC5C6\uC774
+        \uAFF0\uB6AB\uC74C (\uD53C\uD574 {0%})"
+    - name: "\uB9C8\uC774\uB2E4\uC2A4\uC758 \uBC14\uB298"
+      set: greed
+      cost: 4
+      stat: 0
+      value: 0
+      shape:
+      - {x: 1, y: 0}
+      - {x: 0, y: 0}
+      - {x: 2, y: 0}
+      - {x: 1, y: 1}
+      icon: {fileID: 21300000, guid: 6deaa7fcd32e1bb40a96b0f5620d1584, type: 3}
+      flavor: "\uCC0C\uB974\uB294 \uAC83\uB9C8\uB2E4 \uAE08\uC774 \uB41C\uB2E4. \uC190\uC740
+        \uC7A1\uC9C0 \uB9C8\uB77C."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: midasNeedle
+      traitArgs:
+      - 8
+      traitText: "\uB3D9\uC804\uC73C\uB85C \uC4F0\uB7EC\uC9C4 \uC801\uC774 \uAE08
+        \uC870\uAC01\uC0C1\uC774 \uB418\uC5B4 \uD130\uC9C0\uBA70 \uB3D9\uC804 {0}\uAC1C"
     - name: "\uBD80\uC2A4\uB7EC\uAE30 \uC8FC\uBA38\uB2C8"
       set: gluttony
       cost: 1
-      stat: 2
-      value: 10
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
       icon: {fileID: 21300000, guid: d4d6078aa5c2d4f498f6d39ffb8dfaa4, type: 3}
@@ -39385,24 +39967,32 @@ MonoBehaviour:
       effectValue: 0
       effectParam: 0
       desireStart: 0
-    - name: "\uAE30\uB984 \uBB3B\uC740 \uC2E4"
+      trait: crumbPouch
+      traitArgs:
+      - 0.15
+      traitText: "\uBB3C\uAE30 \uD53C\uD574 +{0%}"
+    - name: "\uC774\uBE68 \uB2E8\uCD94"
       set: gluttony
       cost: 1
-      stat: 1
-      value: 0.04
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
       icon: {fileID: 21300000, guid: ae4b905584abd304aab86e5dfb1b7583, type: 3}
-      flavor: "\uBBF8\uB044\uB7EC\uC9C0\uB4EF \uBC14\uB298\uADC0\uB97C \uC9C0\uB09C\uB2E4."
+      flavor: "\uB2E8\uCD94 \uAD6C\uBA4D \uB300\uC2E0 \uC774\uBE68\uC774 \uB0AC\uB2E4."
       effect: 0
       effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: toothButton
+      traitArgs:
+      - 0.05
+      traitText: "\uBB3C\uAE30 \uD761\uD608 +{0%}"
     - name: "\uB05D\uC5C6\uB294 \uC2DD\uD0C1\uBCF4"
       set: gluttony
       cost: 2
-      stat: 2
-      value: 16
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 1, y: 0}
@@ -39412,42 +40002,58 @@ MonoBehaviour:
       effectValue: 0
       effectParam: 0
       desireStart: 0
-    - name: "\uB9CC\uCC2C \uD3EC\uD06C \uBC14\uB298"
+      trait: endlessTablecloth
+      traitArgs:
+      - 3
+      - 3
+      traitText: "\uBB3C\uC5B4 \uCC98\uCE58\uD560 \uB54C\uB9C8\uB2E4 {0}\uCD08 \uB3D9\uC548
+        \uBB3C\uAE30 +1\uD0C0 (\uCD5C\uB300 +{1})"
+    - name: "\uC0BC\uD0A4\uB294 \uACE8\uBB34"
       set: gluttony
       cost: 3
       stat: 0
-      value: 4
+      value: 0
       shape:
-      - {x: 0, y: 0}
       - {x: 1, y: 0}
+      - {x: 0, y: 0}
       - {x: 2, y: 0}
       icon: {fileID: 21300000, guid: da6ecd6b6320ec841a83c0eed7fbc109, type: 3}
-      flavor: "\uD55C \uC785 \uBA39\uC744\uC218\uB85D \uC190\uC774 \uBE68\uB77C\uC9C4\uB2E4."
-      effect: 10
-      effectValue: 0.08
-      effectParam: 4
-      desireStart: 0
-    - name: "\uC0BC\uD0A4\uB294 \uACE8\uBB34"
-      set: gluttony
-      cost: 4
-      stat: 2
-      value: 30
-      shape:
-      - {x: 0, y: 1}
-      - {x: 0, y: 0}
-      - {x: 0, y: 2}
-      - {x: 1, y: 2}
-      icon: {fileID: 21300000, guid: 12d31ac6058dfb5469298591becd89e5, type: 3}
       flavor: "\uB07C\uC6B4 \uC190\uAC00\uB77D\uAE4C\uC9C0 \uC0BC\uD0A4\uB824 \uB4E0\uB2E4."
-      effect: 11
-      effectValue: 2
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: swallowThimble
+      traitArgs:
+      - 1
+      - 5
+      traitText: "\uBB3C\uC5B4 \uCC98\uCE58\uD558\uBA74 \uCD5C\uB300 \uCCB4\uB825
+        +{0} (\uB77C\uC6B4\uB4DC\uB2F9 {1}\uAE4C\uC9C0)"
+    - name: "\uD0D0\uC2DD\uC758 \uC544\uAC00\uB9AC"
+      set: gluttony
+      cost: 4
+      stat: 0
+      value: 0
+      shape:
+      - {x: 1, y: 0}
+      - {x: 0, y: 0}
+      - {x: 2, y: 0}
+      - {x: 1, y: 1}
+      icon: {fileID: 21300000, guid: 12d31ac6058dfb5469298591becd89e5, type: 3}
+      flavor: "\uBC8C\uB9B0 \uC785 \uC18D\uC73C\uB85C \uBC14\uB78C\uC774 \uBD84\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: gorgingMaw
+      traitArgs: []
+      traitText: "\uBB3C\uAE30\uB9C8\uB2E4 \uB458\uB808 \uC801\uC744 \uC7A0\uAE50
+        \uBE68\uC544\uB4E4\uC784 (\uC791\uC740 \uC18C\uC6A9\uB3CC\uC774)"
     - name: "\uBD84\uD64D \uB9AC\uBCF8"
       set: lust
       cost: 1
-      stat: 1
-      value: 0.04
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
       icon: {fileID: 21300000, guid: 10ca2ddb542c69f4985a881f15a88f57, type: 3}
@@ -39456,11 +40062,15 @@ MonoBehaviour:
       effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: pinkRibbon
+      traitArgs:
+      - 0.05
+      traitText: "\uB9E4\uD639 \uD655\uB960 +{0%}"
     - name: "\uD5A5\uC218\uBCD1 \uB2E8\uCD94"
       set: lust
       cost: 1
-      stat: 3
-      value: 0.1
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
       icon: {fileID: 21300000, guid: 693d33cfb2b1c984382cc64aec597ac2, type: 3}
@@ -39469,56 +40079,76 @@ MonoBehaviour:
       effectValue: 0
       effectParam: 0
       desireStart: 0
-    - name: "\uC785\uB9DE\uCDA4 \uC790\uC218"
+      trait: perfumeButton
+      traitArgs:
+      - 0.5
+      traitText: "\uB9E4\uD639 \uC2DC\uAC04 +{0}\uCD08"
+    - name: "\uCDA4\uCD94\uB294 \uBB34\uC6A9 \uC2E0"
       set: lust
       cost: 2
-      stat: 7
-      value: 0.5
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
-      - {x: 0, y: 1}
+      - {x: 1, y: 0}
       icon: {fileID: 21300000, guid: 1587f0a4e8326bd42b639c2ae39f50d6, type: 3}
-      flavor: "\uD55C \uB540\uB9C8\uB2E4 \uC785\uC220 \uC790\uAD6D."
+      flavor: "\uBC1C\uB05D\uC774 \uBA3C\uC800 \uB2E4\uAC00\uAC04\uB2E4."
       effect: 0
       effectValue: 0
       effectParam: 0
       desireStart: 0
-    - name: "\uCDA4\uCD94\uB294 \uBB34\uC6A9 \uC2E0"
+      trait: dancingShoes
+      traitArgs:
+      - 0.3
+      traitText: "\uB300\uC26C\uB85C \uC9C0\uB098\uCE5C \uC801 {0%} \uD655\uB960
+        \uB9E4\uD639"
+    - name: "\uC5BD\uD78C \uC5F0\uC778\uC758 \uC2E4"
       set: lust
       cost: 3
-      stat: 3
-      value: 0.18
+      stat: 0
+      value: 0
       shape:
       - {x: 1, y: 0}
       - {x: 0, y: 0}
       - {x: 2, y: 0}
       icon: {fileID: 21300000, guid: 629049f02b1037c4bb0be6a1d02e0990, type: 3}
-      flavor: "\uBC1C\uB05D\uC774 \uBA3C\uC800 \uB2E4\uAC00\uAC04\uB2E4."
-      effect: 5
-      effectValue: 0.5
-      effectParam: 1
+      flavor: "\uB458\uC774 \uD558\uB098\uB85C \uAF2C\uC5EC \uD480\uB9AC\uC9C0 \uC54A\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
       desireStart: 0
-    - name: "\uC5BD\uD78C \uC5F0\uC778\uC758 \uC2E4"
+      trait: entangledLovers
+      traitArgs:
+      - 0.5
+      traitText: "\uB9E4\uD639\uB41C \uC801 \uB458\uC744 \uC2E4\uB85C \uBB36\uC5B4,
+        \uD55C\uCABD\uC774 \uBC1B\uC740 \uD53C\uD574\uC758 {0%}\uB97C \uB2E4\uB978
+        \uCABD\uB3C4 \uBC1B\uC74C"
+    - name: "\uC0AC\uB791\uC758 \uB178\uC608"
       set: lust
       cost: 4
       stat: 0
-      value: 6
+      value: 0
       shape:
       - {x: 1, y: 0}
       - {x: 0, y: 0}
+      - {x: 2, y: 0}
       - {x: 1, y: 1}
-      - {x: 2, y: 1}
       icon: {fileID: 21300000, guid: 2f6177eff8d010a438457f207e43a476, type: 3}
-      flavor: "\uB458\uC774 \uD558\uB098\uB85C \uAF2C\uC5EC \uD480\uB9AC\uC9C0 \uC54A\uB294\uB2E4."
-      effect: 12
-      effectValue: 0.5
+      flavor: "\uD55C \uBC88 \uBC14\uCE5C \uB9C8\uC74C\uC740 \uB3CC\uB824\uBC1B\uC9C0
+        \uBABB\uD55C\uB2E4."
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: loveSlave
+      traitArgs: []
+      traitText: "\uB77C\uC6B4\uB4DC\uC5D0\uC11C \uCC98\uC74C \uB9E4\uD639\uD55C
+        \uC815\uC608\uAC00 \uB77C\uC6B4\uB4DC \uB05D\uAE4C\uC9C0 \uB0B4 \uD3B8"
     - name: "\uAD11\uB0B8 \uB2E8\uCD94"
       set: pride
       cost: 1
       stat: 0
-      value: 2
+      value: 0
       shape:
       - {x: 0, y: 0}
       icon: {fileID: 21300000, guid: 8002b194e81071c40a542e7a39a759b0, type: 3}
@@ -39527,11 +40157,15 @@ MonoBehaviour:
       effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: polishedButton
+      traitArgs:
+      - 0.1
+      traitText: "\uC655\uAD00 \uC4F4 \uB3D9\uC548 \uD53C\uD574 +{0%}"
     - name: "\uC655\uAD00 \uD540"
       set: pride
       cost: 1
-      stat: 2
-      value: 10
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
       icon: {fileID: 21300000, guid: 6045deada905d70478db498c88aeafc1, type: 3}
@@ -39540,51 +40174,69 @@ MonoBehaviour:
       effectValue: 0
       effectParam: 0
       desireStart: 0
-    - name: "\uAC70\uC6B8 \uB2EC\uB9B0 \uC904\uC790"
+      trait: crownPin
+      traitArgs:
+      - 0.5
+      traitText: "\uC655\uAD00 \uC9C0\uC18D +{0}\uCD08"
+    - name: "\uC655\uC88C\uC758 \uACC4\uB2E8"
       set: pride
       cost: 2
-      stat: 7
-      value: 0.5
+      stat: 0
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 1, y: 0}
       icon: {fileID: 21300000, guid: 0c649a934dcd4774c8fbff2aa76f7736, type: 3}
-      flavor: "\uC7AC\uB294 \uAC83\uC740 \uC5B8\uC81C\uB098 \uB098 \uC790\uC2E0."
+      flavor: "\uC624\uB97C\uC218\uB85D \uC544\uB798\uAC00 \uC791\uC544 \uBCF4\uC778\uB2E4."
       effect: 0
       effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: throneSteps
+      traitArgs:
+      - 1
+      traitText: "\uC655\uAD00 \uC9C0\uC18D +{0}\uCD08"
     - name: "\uB192\uC740 \uAD7D \uACE8\uBB34"
       set: pride
       cost: 3
       stat: 0
-      value: 4
+      value: 0
       shape:
+      - {x: 1, y: 0}
       - {x: 0, y: 0}
-      - {x: 0, y: 1}
-      - {x: 1, y: 1}
+      - {x: 2, y: 0}
       icon: {fileID: 21300000, guid: 889627b6297894f43b0fe8c8da55950b, type: 3}
       flavor: "\uB0B4\uB824\uB2E4\uBCF4\uB294 \uB192\uC774\uAC00 \uC88B\uB2E4."
-      effect: 13
-      effectValue: 0.35
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
-    - name: "\uC655\uC88C\uC758 \uBC14\uB298"
+      trait: highHeelThimble
+      traitArgs:
+      - 2
+      traitText: "\uC655\uAD00 \uC4F4 \uB3D9\uC548 \uCCB4\uB825\uC774 \uAC00\uB4DD\uD558\uBA74
+        \uD53C\uD574 {0}\uBC30"
+    - name: "\uD3ED\uAD70\uC758 \uD640"
       set: pride
       cost: 4
       stat: 0
-      value: 5
+      value: 0
       shape:
       - {x: 1, y: 0}
       - {x: 0, y: 0}
       - {x: 2, y: 0}
       - {x: 1, y: 1}
       icon: {fileID: 21300000, guid: 0c3033edbe5beca438070226ce6950d1, type: 3}
-      flavor: "\uC549\uC740 \uC790\uB294 \uC77C\uC5B4\uC11C\uC9C0 \uC54A\uB294\uB2E4."
-      effect: 14
-      effectValue: 0.15
+      flavor: "\uD754\uB4E4\uAE30\uB9CC \uD558\uBA74 \uBAA8\uB450\uAC00 \uC5CE\uB4DC\uB9B0\uB2E4."
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
+      trait: tyrantScepter
+      traitArgs:
+      - 1
+      traitText: "\uC655\uAD00\uC744 \uC4F0\uB294 \uC21C\uAC04 \uD654\uBA74\uC758
+        \uBAA8\uB4E0 \uC801 {0}\uCD08 \uAE30\uC808 + \uBCC4 \uBE44"
     - name: "\uC544\uBC84\uC9C0\uC758 \uC7AC\uB2E8 \uB3C4\uC548"
       set: 
       cost: 5
@@ -39600,6 +40252,9 @@ MonoBehaviour:
       effectValue: 0.2
       effectParam: 0
       desireStart: 0
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uD0D1 \uBB38\uC7A5 \uACE8\uBB34"
       set: 
       cost: 5
@@ -39615,6 +40270,9 @@ MonoBehaviour:
       effectValue: 3
       effectParam: 0
       desireStart: 0
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uB0A1\uC740 \uBC14\uB298\uC9D1"
       set: 
       cost: 5
@@ -39631,6 +40289,9 @@ MonoBehaviour:
       effectValue: 1
       effectParam: 0
       desireStart: 0
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uAE08 \uAC04 \uC548\uACBD"
       set: 
       cost: 5
@@ -39647,6 +40308,9 @@ MonoBehaviour:
       effectValue: 0.15
       effectParam: 0
       desireStart: 0
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uBBF8\uC644\uC131 \uC790\uC218\uD2C0"
       set: 
       cost: 5
@@ -39663,6 +40327,9 @@ MonoBehaviour:
       effectValue: 0.3
       effectParam: 0
       desireStart: 0
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uC544\uBC84\uC9C0\uC758 \uBE48 \uC2E4\uD328"
       set: 
       cost: 5
@@ -39678,6 +40345,9 @@ MonoBehaviour:
       effectValue: 0.1
       effectParam: 4
       desireStart: 0
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uC774\uB984 \uC5C6\uB294 \uC218\uD2C0"
       set: 
       cost: 5
@@ -39695,6 +40365,9 @@ MonoBehaviour:
       effectValue: 0.6
       effectParam: 0
       desireStart: 0
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uC544\uBC84\uC9C0\uC758 \uC7AC\uB2E8 \uB3C4\uC548"
       set: 
       cost: 5
@@ -39711,6 +40384,9 @@ MonoBehaviour:
       effectValue: 0.35
       effectParam: 0
       desireStart: 15
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uD0D1 \uBB38\uC7A5 \uACE8\uBB34"
       set: 
       cost: 5
@@ -39727,6 +40403,9 @@ MonoBehaviour:
       effectValue: 5
       effectParam: 0
       desireStart: 15
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uB0A1\uC740 \uBC14\uB298\uC9D1"
       set: 
       cost: 5
@@ -39744,6 +40423,9 @@ MonoBehaviour:
       effectValue: 2
       effectParam: 0
       desireStart: 15
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uAE08 \uAC04 \uC548\uACBD"
       set: 
       cost: 5
@@ -39760,6 +40442,9 @@ MonoBehaviour:
       effectValue: 0.25
       effectParam: 0
       desireStart: 15
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uBBF8\uC644\uC131 \uC790\uC218\uD2C0"
       set: 
       cost: 5
@@ -39777,6 +40462,9 @@ MonoBehaviour:
       effectValue: 0.5
       effectParam: 0
       desireStart: 15
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uC544\uBC84\uC9C0\uC758 \uBE48 \uC2E4\uD328"
       set: 
       cost: 5
@@ -39793,6 +40481,9 @@ MonoBehaviour:
       effectValue: 0.15
       effectParam: 4
       desireStart: 15
+      trait: 
+      traitArgs: []
+      traitText: 
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uC774\uB984 \uC5C6\uB294 \uC218\uD2C0"
       set: 
       cost: 5
@@ -39810,6 +40501,2015 @@ MonoBehaviour:
       effectValue: 1
       effectParam: 0
       desireStart: 15
+      trait: 
+      traitArgs: []
+      traitText: 
+    - name: "\uC131\uB0E5 \uBC14\uB298"
+      set: wrath
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 0c691c3c65523a346bda89c59fdf8a71, type: 3}
+      flavor: "\uADF8\uC744 \uB54C\uB9C8\uB2E4 \uC9E7\uAC8C \uD654\uB97C \uB0B8\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: matchNeedle
+      traitArgs:
+      - 1
+      traitText: "\uD654\uC0C1 \uC9C0\uC18D +{0}\uCD08"
+    - name: "\uC22F \uC2E4\uBC25"
+      set: wrath
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: ad7828bb033a5044ca1b711f577ae3e6, type: 3}
+      flavor: "\uD0C0\uACE0 \uB0A8\uC740 \uC2E4\uBC25\uC774 \uC544\uC9C1 \uB530\uB73B\uD558\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: charcoalStitch
+      traitArgs:
+      - 1
+      traitText: "\uD654\uC0C1 \uAC78\uB9B0 \uC801\uC744 \uCC98\uCE58\uD558\uBA74
+        \uB458\uB808 \uC801 \uD654\uC0C1 {0}\uACB9"
+    - name: "\uB2EC\uAD70 \uAC00\uC704"
+      set: wrath
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 0c691c3c65523a346bda89c59fdf8a71, type: 3}
+      flavor: "\uB0A0\uC774 \uBD89\uC5B4\uC9C8 \uB54C\uAE4C\uC9C0 \uBD88\uC5D0 \uB123\uC5C8\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: heatedShears
+      traitArgs:
+      - 0.15
+      traitText: "\uD3ED\uBC1C \uBC18\uACBD +{0%}"
+    - name: "\uD654\uB09C \uB9E4\uB4ED"
+      set: wrath
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: ad7828bb033a5044ca1b711f577ae3e6, type: 3}
+      flavor: "\uD480\uB824\uACE0 \uD560\uC218\uB85D \uB2E8\uB2E8\uD788 \uC131\uC744
+        \uB0B8\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: angryKnot
+      traitArgs:
+      - 0.15
+      traitText: "\uD3ED\uBC1C \uD53C\uD574 +{0%}"
+    - name: "\uBD88\uD2F0 \uB2E8\uCD94"
+      set: wrath
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 0c691c3c65523a346bda89c59fdf8a71, type: 3}
+      flavor: "\uAD6C\uBA4D\uB9C8\uB2E4 \uBD88\uD2F0\uAC00 \uB4E4\uB77D\uB0A0\uB77D\uD55C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: sparkButton
+      traitArgs:
+      - 2
+      traitText: "\uD3ED\uBC1C\uD560 \uB54C \uBD88\uD2F0 {0}\uAC1C\uAC00 \uD280\uC5B4
+        \uB2E4\uB978 \uC801\uC5D0\uAC8C \uD654\uC0C1"
+    - name: "\uD53C \uBB3B\uC740 \uCC9C"
+      set: wrath
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: ad7828bb033a5044ca1b711f577ae3e6, type: 3}
+      flavor: "\uC81C \uD53C\uB85C \uBB3C\uB4E4\uC778 \uCC9C\uC774 \uB354 \uC798
+        \uD0C4\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: bloodyCloth
+      traitArgs:
+      - 0.5
+      - 0.2
+      traitText: "\uCCB4\uB825 {0%} \uC544\uB798\uC5D0\uC11C \uD654\uC0C1 \uD53C\uD574
+        +{1%}"
+    - name: "\uC5F0\uC1C4 \uB3C4\uD654\uC120"
+      set: wrath
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: eb2055ac0861003489e05bf44a88f104, type: 3}
+      flavor: "\uD55C \uBC88 \uBD99\uC740 \uBD88\uC740 \uC606\uC73C\uB85C \uC62E\uC544\uAC04\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: chainFuse
+      traitArgs:
+      - 1
+      traitText: "\uD3ED\uBC1C\uC774 \uB2E4\uB978 \uD654\uC0C1 \uC801\uC5D0 \uB2FF\uC73C\uBA74
+        \uADF8 \uC801\uB3C4 \uD130\uC9D0 ({0}\uBC88)"
+    - name: "\uBD88\uAF43 \uC2E4\uD0C0\uB798"
+      set: wrath
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: eb2055ac0861003489e05bf44a88f104, type: 3}
+      flavor: "\uD480\uB9AC\uB294 \uC871\uC871 \uBD88\uAF43\uC774 \uC778\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: flameSkein
+      traitArgs:
+      - 2
+      traitText: "\uACB0\uBC15 \uB2F9\uAE30\uAE30 \uD3ED\uBC1C {0}\uBC30"
+    - name: "\uD654\uC5FC \uB300\uC26C \uC2E0"
+      set: wrath
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: eb2055ac0861003489e05bf44a88f104, type: 3}
+      flavor: "\uBC1C\uC790\uAD6D\uB9C8\uB2E4 \uBD88\uC774 \uBD99\uB294 \uAD6C\uB450."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: flameDashShoes
+      traitArgs:
+      - 2
+      traitText: "\uB300\uC26C\uD55C \uAE38\uC5D0 \uBD88\uAE38, \uB2FF\uC740 \uC801
+        \uD654\uC0C1 {0}\uACB9"
+    - name: "\uADF8\uC744\uB9B0 \uC7A5\uAC11"
+      set: wrath
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: eb2055ac0861003489e05bf44a88f104, type: 3}
+      flavor: "\uB728\uAC70\uC6B4 \uAC83\uC744 \uC950\uC5B4\uC57C \uC190\uC774 \uB0AB\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: scorchedGlove
+      traitArgs:
+      - 1
+      - 3
+      traitText: "\uD3ED\uBC1C\uD560 \uB54C \uCCB4\uB825 {0} \uD68C\uBCF5 (\uCD08\uB2F9
+        {1}\uAE4C\uC9C0)"
+    - name: "\uBD88\uD2F0 \uB9AC\uBCF8"
+      set: wrath
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: eb2055ac0861003489e05bf44a88f104, type: 3}
+      flavor: "\uBB36\uC5B4 \uB450\uBA74 \uB2E4\uC74C \uBD88\uC528\uB97C \uAE30\uB2E4\uB9B0\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: sparkRibbon
+      traitArgs:
+      - 2
+      traitText: "\uD3ED\uBC1C\uD558\uBA74 \uB2E4\uC74C \uBC14\uB298\uC774 \uD654\uC0C1
+        {0}\uACB9"
+    - name: "\uC6B8\uBD80\uC9D6\uB294 \uC7AC\uBD09\uD2C0"
+      set: wrath
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: cc370229c55bb134a8d8f71b84a3132f, type: 3}
+      flavor: "\uD5DB\uC190\uC9C8\uD560\uC218\uB85D \uB354 \uD06C\uAC8C \uC6B4\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: howlingMachine
+      traitArgs:
+      - 0.6
+      traitText: "\uD5DB\uB2F9\uAE30\uBA74 \uD138\uC2E4\uC744 \uB3CC\uB824\uBC1B\uACE0
+        \uB2E4\uC74C \uD3ED\uBC1C +{0%}"
+    - name: "\uD654\uC0B0 \uACE8\uBB34"
+      set: wrath
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      icon: {fileID: 21300000, guid: cc370229c55bb134a8d8f71b84a3132f, type: 3}
+      flavor: "\uC548\uCABD\uC5D0\uC11C \uBB34\uC5B8\uAC00 \uB053\uACE0 \uC788\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: volcanoThimble
+      traitArgs:
+      - 8
+      - 1
+      traitText: "\uD654\uC0C1 {0}\uACB9 \uC774\uC0C1\uC778 \uC801\uC740 {1}\uCD08\uB9C8\uB2E4
+        \uC791\uAC8C \uD130\uC9D0"
+    - name: "\uBD88\uC758 \uACE0\uB9AC"
+      set: wrath
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      - {x: 1, y: 1}
+      icon: {fileID: 21300000, guid: cc370229c55bb134a8d8f71b84a3132f, type: 3}
+      flavor: "\uB458\uB7EC\uC2FC \uBD88\uC774 \uB2E4\uAC00\uC624\uB294 \uAC83\uC744
+        \uB9C9\uC544 \uC900\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: ringOfFire
+      traitArgs:
+      - 0.5
+      - 1
+      traitText: "\uB0B4 \uB458\uB808 \uBD88 \uACE0\uB9AC, \uB2FF\uB294 \uC801\uC740
+        {0}\uCD08\uB9C8\uB2E4 \uD654\uC0C1 {1}\uACB9"
+    - name: "\uBD88\uC0AC\uC870 \uAE43\uD138"
+      set: wrath
+      cost: 4
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      - {x: 1, y: 2}
+      icon: {fileID: 21300000, guid: cab6b4686566d0848b42e0c108239481, type: 3}
+      flavor: "\uC7AC \uC18D\uC5D0\uC11C \uB2E4\uC2DC \uAE43\uC744 \uD3B8\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: phoenixFeather
+      traitArgs:
+      - 0.3
+      - 10
+      - 2
+      traitText: "\uC8FD\uC744 \uB54C \uBD88\uAF43 \uD3ED\uBC1C\uACFC \uD568\uAED8
+        \uCCB4\uB825 {0%}\uB85C \uBD80\uD65C (\uB4F1\uBC18\uB2F9 1\uBC88), \uB4A4
+        {1}\uCD08 \uB3D9\uC548 \uD3ED\uBC1C \uC5F0\uC18D +{2}\uBC88"
+    - name: "\uBCA0\uAC1C \uC19C"
+      set: sloth
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 8be1719ef82971d4b83d95e04744f10e, type: 3}
+      flavor: "\uBA38\uB9AC\uB97C \uB300\uBA74 \uC77C\uC5B4\uB098\uAE30 \uC2EB\uC5B4\uC9C4\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: pillowStuffing
+      traitArgs:
+      - 0.02
+      traitText: "\uBC14\uB298 \uBC15\uD78C \uC801 \uB454\uD654 +{0%}"
+    - name: "\uD558\uD488 \uC2E4\uBC25"
+      set: sloth
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 59c9eac705ce3804a8c699ac3951e729, type: 3}
+      flavor: "\uBCF4\uAE30\uB9CC \uD574\uB3C4 \uD558\uD488\uC774 \uC62E\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: yawnStitch
+      traitArgs:
+      - 0.2
+      traitText: "\uC7A0\uB4E0 \uC801\uC5D0\uAC8C \uD53C\uD574 +{0%}"
+    - name: "\uAFB8\uBC85 \uD540"
+      set: sloth
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 8be1719ef82971d4b83d95e04744f10e, type: 3}
+      flavor: "\uACE0\uAC1C\uAC00 \uB5A8\uC5B4\uC9C8 \uB54C\uB9C8\uB2E4 \uD55C \uBC88
+        \uCC0C\uB978\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: noddingPin
+      traitArgs:
+      - 0.5
+      traitText: "\uC7A0\uB4DC\uB294 \uC2DC\uAC04 +{0}\uCD08"
+    - name: "\uB290\uB9B0 \uBAA8\uB798\uC2DC\uACC4"
+      set: sloth
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 59c9eac705ce3804a8c699ac3951e729, type: 3}
+      flavor: "\uBAA8\uB798\uAC00 \uB0B4\uB824\uAC00\uAE30\uB97C \uADC0\uCC2E\uC544\uD55C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: slowHourglass
+      traitArgs:
+      - 2
+      traitText: "\uBC14\uB298\uC774 \uC801\uC5D0 \uBC15\uD600 \uC788\uB294 \uC2DC\uAC04
+        +{0}\uCD08"
+    - name: "\uBB34\uAC70\uC6B4 \uB2E8\uCD94"
+      set: sloth
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 8be1719ef82971d4b83d95e04744f10e, type: 3}
+      flavor: "\uB2EC\uBA74 \uC637\uC790\uB77D\uC774 \uCD95 \uCC98\uC9C4\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: heavyButton
+      traitArgs:
+      - 1
+      traitText: "\uB2E4 \uBB35\uD78C \uBC14\uB298\uC744 \uB2F9\uAE30\uBA74 \uD138\uC2E4
+        {0} \uB3CC\uB824\uBC1B\uC74C"
+    - name: "\uC774\uBD88 \uC870\uAC01"
+      set: sloth
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 59c9eac705ce3804a8c699ac3951e729, type: 3}
+      flavor: "\uB36E\uC73C\uBA74 \uC544\uBB34 \uC77C\uB3C4 \uC5C6\uC744 \uAC83 \uAC19\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: quiltPatch
+      traitArgs:
+      - 0.1
+      traitText: "\uAC00\uB9CC\uD788 \uC788\uB294 \uB3D9\uC548 \uBC1B\uB294 \uD53C\uD574
+        -{0%}"
+    - name: "\uC790\uC7A5\uAC00 \uC2E4"
+      set: sloth
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: a4c9a06e217ec244986c2ac0ce57b1c8, type: 3}
+      flavor: "\uAC00\uB298\uAC8C \uB5A8\uBA70 \uC790\uC7A5\uAC00\uB97C \uD765\uC5BC\uAC70\uB9B0\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: lullabyThread
+      traitArgs:
+      - 0.3
+      - 2
+      traitText: "\uC801\uC774 \uC7A0\uB4E4\uBA74 \uB458\uB808 \uC801 \uB454\uD654
+        {0%} ({1}\uCD08)"
+    - name: "\uAFC8 \uAC70\uBBF8\uC904"
+      set: sloth
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: a4c9a06e217ec244986c2ac0ce57b1c8, type: 3}
+      flavor: "\uAFC8\uC5D0 \uAC78\uB9B0 \uAC83\uC740 \uBE60\uC838\uB098\uAC00\uC9C0
+        \uBABB\uD55C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: dreamWeb
+      traitArgs:
+      - 2
+      traitText: "\uC7A0\uB4E0 \uC801\uC5D0\uAC8C \uBC15\uD78C \uBC14\uB298\uC740
+        {0}\uBC30 \uBE68\uB9AC \uBB34\uAC70\uC6CC\uC9D0"
+    - name: "\uBABD\uC720 \uBC14\uB298"
+      set: sloth
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: a4c9a06e217ec244986c2ac0ce57b1c8, type: 3}
+      flavor: "\uC790\uBA74\uC11C\uB3C4 \uBC14\uB290\uC9C8\uC744 \uBA48\uCD94\uC9C0
+        \uC54A\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: sleepwalkNeedle
+      traitArgs:
+      - 1
+      traitText: "\uC7A0\uB4E0 \uC801\uC744 \uB2F9\uACA8\uB3C4 \uAE68\uC6B0\uC9C0
+        \uC54A\uC74C ({0}\uBC88)"
+    - name: "\uB2A6\uC7A0 \uBAA8\uC790"
+      set: sloth
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: a4c9a06e217ec244986c2ac0ce57b1c8, type: 3}
+      flavor: "\uD574\uAC00 \uC911\uCC9C\uC778\uB370 \uC544\uC9C1 \uBA38\uB9AC\uC5D0
+        \uC5B9\uD600 \uC788\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: lateCap
+      traitArgs:
+      - 4
+      - 1
+      traitText: "\uB2F9\uAE30\uAE30 \uC0AC\uC774\uAC00 {0}\uCD08 \uB118\uC73C\uBA74
+        \uACB0\uBC15\uC5D0 \uD544\uC694\uD55C \uAC00\uB2E5 -{1}"
+    - name: "\uC7A0\uB4E0 \uC2E4\uD328"
+      set: sloth
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: a4c9a06e217ec244986c2ac0ce57b1c8, type: 3}
+      flavor: "\uAC10\uAE34 \uC2E4\uC774 \uC800\uC808\uB85C \uB3CC\uC544\uC628\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: sleepingSpool
+      traitArgs:
+      - 1
+      traitText: "\uB2E4 \uBB35\uD78C \uBC14\uB298\uB85C \uCC98\uCE58\uD558\uBA74
+        \uD138\uC2E4 +{0}"
+    - name: "\uAFC8 \uC0AC\uB0E5\uAFBC"
+      set: sloth
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: b05407f30879fe34798ce323d6a0dc62, type: 3}
+      flavor: "\uAFC8\uC744 \uC7A1\uC544 \uBC14\uB298 \uB05D\uC5D0 \uB9E4\uB2E8\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: dreamHunter
+      traitArgs:
+      - 3
+      traitText: "\uC7A0\uB4E0 \uC801\uC744 \uCC98\uCE58\uD558\uBA74 {0}\uCD08 \uB3D9\uC548
+        \uC0C8 \uBC14\uB298\uC774 \uB2E4 \uBB35\uD78C \uCC44 \uBC15\uD798"
+    - name: "\uC601\uC6D0\uD55C \uC624\uD6C4"
+      set: sloth
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      icon: {fileID: 21300000, guid: b05407f30879fe34798ce323d6a0dc62, type: 3}
+      flavor: "\uC2DC\uACC4\uB294 \uC138 \uC2DC\uC5D0\uC11C \uC6C0\uC9C1\uC774\uC9C0
+        \uC54A\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: endlessAfternoon
+      traitArgs:
+      - 0.01
+      traitText: "\uB77C\uC6B4\uB4DC\uAC00 \uD750\uB97C\uC218\uB85D \uBB35\uD798
+        \uCD5C\uB300 \uC99D\uAC00 (\uCD08\uB2F9 +{0%})"
+    - name: "\uBCA0\uAC2F\uC787 \uACB0\uBC15"
+      set: sloth
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      - {x: 1, y: 1}
+      icon: {fileID: 21300000, guid: b05407f30879fe34798ce323d6a0dc62, type: 3}
+      flavor: "\uBCA0\uAC2F\uC787\uC5D0 \uC2F8\uC774\uBA74 \uB204\uAD6C\uB4E0 \uC58C\uC804\uD574\uC9C4\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: pillowcaseBind
+      traitArgs:
+      - 3
+      traitText: "\uC7A0\uB4E0 \uC801\uC740 \uBC14\uB298 {0}\uAC1C\uB85C \uACB0\uBC15"
+    - name: "\uBC31\uC77C\uBABD"
+      set: sloth
+      cost: 4
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      - {x: 1, y: 2}
+      icon: {fileID: 21300000, guid: e189b99be434fdc4f89d9aaa02a675ec, type: 3}
+      flavor: "\uB208\uC744 \uB72C \uCC44 \uAFB8\uB294 \uAFC8\uC774 \uB300\uC2E0
+        \uC77C\uD55C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: daydream
+      traitArgs: []
+      traitText: "\uC7A0\uB4E0 \uC801\uC774 \uC788\uB294 \uB3D9\uC548 \uBD84\uC2E0\uC774
+        \uB098\uC640 \uAC19\uC774 \uBC14\uB298\uC744 \uB358\uC9D0"
+    - name: "\uB3C5 \uBB3B\uC740 \uACE8\uBB34"
+      set: envy
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: e1f57d7f872fb6e4380cb2dc7bd37dfb, type: 3}
+      flavor: "\uB07C\uC6B0\uAE30\uB9CC \uD574\uB3C4 \uC190\uB05D\uC774 \uC800\uB9B0\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: poisonThimble
+      traitArgs:
+      - 1
+      traitText: "\uB3C5 \uC9C0\uC18D +{0}\uCD08"
+    - name: "\uC9C8\uD22C\uC758 \uBC14\uB298\uADC0"
+      set: envy
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: b6027c0eab8fbf5408bf0c547711c7d9, type: 3}
+      flavor: "\uB0A8\uC758 \uC2E4\uC774 \uB354 \uC798 \uAFF0\uC5B4\uC9C0\uB294 \uAC83
+        \uAC19\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: envyEye
+      traitArgs:
+      - 2
+      traitText: "\uB3C5 \uCD5C\uB300 \uACB9 +{0}"
+    - name: "\uC774\uB07C \uC2E4"
+      set: envy
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: e1f57d7f872fb6e4380cb2dc7bd37dfb, type: 3}
+      flavor: "\uCD95\uCD95\uD55C \uADF8\uB298\uC5D0\uC11C\uB9CC \uC790\uB780\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: mossThread
+      traitArgs:
+      - 0.01
+      traitText: "\uB3C5 \uACB9\uB9C8\uB2E4 \uADF8 \uC801\uC774 \uC8FC\uB294 \uD53C\uD574
+        -{0%}"
+    - name: "\uC4F4 \uC999 \uBCD1"
+      set: envy
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: b6027c0eab8fbf5408bf0c547711c7d9, type: 3}
+      flavor: "\uD55C \uBC29\uC6B8\uC774\uBA74 \uD600\uAC00 \uC624\uADF8\uB77C\uB4E0\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: bitterVial
+      traitArgs:
+      - 1
+      traitText: "\uB3C5\uC774 \uC62E\uACA8\uAC08 \uB54C +{0}\uACB9 \uB354"
+    - name: "\uB0A8\uC758 \uACE8\uBB34"
+      set: envy
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: e1f57d7f872fb6e4380cb2dc7bd37dfb, type: 3}
+      flavor: "\uB0B4 \uC190\uAC00\uB77D\uC5D0 \uB354 \uC798 \uB9DE\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: othersThimble
+      traitArgs:
+      - 1
+      traitText: "\uB3C5 \uAC78\uB9B0 \uC801\uC744 \uCC98\uCE58\uD558\uBA74 \uCCB4\uB825
+        +{0}"
+    - name: "\uC2DC\uC0D8 \uD540"
+      set: envy
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: b6027c0eab8fbf5408bf0c547711c7d9, type: 3}
+      flavor: "\uB192\uC740 \uC790\uC758 \uC637\uAE43\uB9CC \uACE8\uB77C \uCC0C\uB978\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: jealousPin
+      traitArgs:
+      - 1
+      traitText: "\uC815\uC608\xB7\uBCF4\uC2A4\uC5D0\uAC8C\uB294 \uB3C5\uC774 +{0}\uACB9
+        \uB354"
+    - name: "\uB3C5 \uC6C5\uB369\uC774"
+      set: envy
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: a95fc1943b15bb942bc983b37c5abf15, type: 3}
+      flavor: "\uC4F0\uB7EC\uC9C4 \uC790\uB9AC\uB9C8\uB2E4 \uCD08\uB85D \uBB3C\uC774
+        \uACE0\uC778\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: poisonPuddle
+      traitArgs:
+      - 3
+      traitText: "\uB3C5 \uAC78\uB9B0 \uC801\uC774 \uC8FD\uC740 \uC790\uB9AC\uC5D0
+        \uB3C5 \uC6C5\uB369\uC774 {0}\uCD08"
+    - name: "\uC9C8\uD22C\uC758 \uAC00\uC2DC"
+      set: envy
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: a95fc1943b15bb942bc983b37c5abf15, type: 3}
+      flavor: "\uAC00\uC9C4 \uC790\uB97C \uBCF4\uBA74 \uAC00\uC2DC\uAC00 \uB3CB\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: envyThorns
+      traitArgs: []
+      traitText: "\uB2F9\uAE30\uAE30\uB85C \uB9DE\uD78C \uC801\uC758 \uB3C5 \uACB9\uB9CC\uD07C
+        \uAC00\uC2DC \uD30C\uD3B8\uC774 \uB458\uB808\uB85C \uD290"
+    - name: "\uC804\uC5FC \uC2E4\uD0C0\uB798"
+      set: envy
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: a95fc1943b15bb942bc983b37c5abf15, type: 3}
+      flavor: "\uD55C \uC62C\uC774 \uD480\uB9AC\uBA74 \uC606 \uC62C\uB3C4 \uD480\uB9B0\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: contagionSkein
+      traitArgs:
+      - 0.5
+      traitText: "\uB3C5\uC774 \uC62E\uACA8\uAC00\uB294 \uAC70\uB9AC +{0%}"
+    - name: "\uC4F4\uB9DB \uB300\uC26C"
+      set: envy
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: a95fc1943b15bb942bc983b37c5abf15, type: 3}
+      flavor: "\uC9C0\uB098\uAC04 \uC790\uB9AC\uC5D0 \uC4F4 \uB0C4\uC0C8\uAC00 \uB0A8\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: bitterDash
+      traitArgs:
+      - 2
+      traitText: "\uB300\uC26C\uB85C \uC9C0\uB098\uCE5C \uC801 \uB3C5 {0}\uACB9"
+    - name: "\uD574\uB3C5 \uAC70\uBD80"
+      set: envy
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: a95fc1943b15bb942bc983b37c5abf15, type: 3}
+      flavor: "\uC57D\uC744 \uB0B4\uBC00\uBA74 \uACE0\uAC1C\uB97C \uB3CC\uB9B0\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: refuseAntidote
+      traitArgs:
+      - 1
+      traitText: "\uB3C5\uC774 \uC313\uC77C \uB54C\uB9C8\uB2E4 \uC9C0\uC18D\uC774
+        \uCC98\uC74C\uC73C\uB85C + {0}\uCD08"
+    - name: "\uB3C5\uC0AC \uC2E4"
+      set: envy
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 3c4a55610ad799046ae49041f720b28d, type: 3}
+      flavor: "\uAFC8\uD2C0\uB300\uBA70 \uB2E4\uC74C \uBA39\uC774\uB97C \uCC3E\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: viperThread
+      traitArgs: []
+      traitText: "\uB3C5\uC774 \uC62E\uACA8\uAC08 \uB54C \uB3C5 \uC904\uAE30\uAC00
+        \uC774\uC5B4\uC838 \uADF8 \uC0AC\uC774\uB97C \uC9C0\uB098\uB294 \uC801\uB3C4
+        \uB9DE\uC74C"
+    - name: "\uC2DC\uAE30\uD558\uB294 \uB208"
+      set: envy
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      icon: {fileID: 21300000, guid: 3c4a55610ad799046ae49041f720b28d, type: 3}
+      flavor: "\uBAA8\uB450\uAC00 \uC553\uC744 \uB54C \uAC00\uC7A5 \uD06C\uAC8C \uB72C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: envyingEye
+      traitArgs:
+      - 30
+      - 0.3
+      traitText: "\uD654\uBA74\uC758 \uB3C5 \uACB9 \uD569\uC774 {0}\uC744 \uB118\uC73C\uBA74
+        \uBAA8\uB4E0 \uB3C5 \uD53C\uD574 +{1%}"
+    - name: "\uB179\uC0C9 \uC5ED\uBCD1"
+      set: envy
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      - {x: 1, y: 1}
+      icon: {fileID: 21300000, guid: 3c4a55610ad799046ae49041f720b28d, type: 3}
+      flavor: "\uB098\uB204\uBA74 \uC904\uC9C0 \uC54A\uACE0 \uB298\uC5B4\uB09C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: greenPlague
+      traitArgs: []
+      traitText: "\uB3C5 \uAC78\uB9B0 \uC801\uB07C\uB9AC \uB2FF\uC73C\uBA74 \uACB9\uC744
+        \uB098\uB220 \uAC00\uC9D0"
+    - name: "\uC9C8\uD22C\uC758 \uC5EC\uC655"
+      set: envy
+      cost: 4
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      - {x: 1, y: 2}
+      icon: {fileID: 21300000, guid: 336409ebfe5a0914784758b0c86e7fbd, type: 3}
+      flavor: "\uB0A8\uC758 \uAC83\uC740 \uBAA8\uB450 \uC81C \uAC83\uC774\uC5B4\uC57C
+        \uD55C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: envyQueen
+      traitArgs:
+      - 0.01
+      - 20
+      traitText: "\uB3C5\uC73C\uB85C \uCC98\uCE58\uD560 \uB54C\uB9C8\uB2E4 \uADF8
+        \uC801\uC758 \uD798(\uC18D\uB3C4 \uB610\uB294 \uD53C\uD574 +{0%})\uC744 \uB77C\uC6B4\uB4DC
+        \uB05D\uAE4C\uC9C0 \uD6D4\uCE68 (\uCD5C\uB300 {1})"
+    - name: "\uAE4E\uC740 \uAE08\uD654"
+      set: greed
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 24c236e9107d8ca4d9524b8673380379, type: 3}
+      flavor: "\uD14C\uB450\uB9AC\uB97C \uBAB0\uB798 \uAE4E\uC544 \uBAA8\uC544 \uB450\uC5C8\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: clippedCoin
+      traitArgs:
+      - 1
+      - 0.1
+      traitText: "\uB3D9\uC804 \uB9DE\uC740 \uC801\uC740 {0}\uCD08 \uB3D9\uC548 \uBC1B\uB294
+        \uD53C\uD574 +{1%}"
+    - name: "\uAE08\uBC15 \uBC14\uB298\uADC0"
+      set: greed
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: b825cf68f6363734e9d3540e1da8ccba, type: 3}
+      flavor: "\uBC14\uB298\uADC0\uB9CC \uBC88\uCA4D\uBC88\uCA4D \uAE08\uCE60\uC744
+        \uD588\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: gildedEye
+      traitArgs:
+      - 0.5
+      traitText: "\uB3D9\uC804\uB3C4 \uCE58\uBA85\uD0C0 (\uCE58\uBA85\uD0C0 \uD655\uB960\uC758
+        {0%})"
+    - name: "\uB3D9\uC804 \uAFF0\uBBF8"
+      set: greed
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 24c236e9107d8ca4d9524b8673380379, type: 3}
+      flavor: "\uAD6C\uBA4D \uB09C \uB3D9\uC804\uC744 \uC904\uC904\uC774 \uAFF0\uC5C8\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: coinString
+      traitArgs:
+      - 50
+      - 0.05
+      traitText: "\uAE08\uD654 {0}\uAC1C\uB9C8\uB2E4 \uB3D9\uC804 \uD53C\uD574 +{1%}"
+    - name: "\uB0A0 \uC120 \uD14C\uB450\uB9AC"
+      set: greed
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: b825cf68f6363734e9d3540e1da8ccba, type: 3}
+      flavor: "\uAC00\uC7A5\uC790\uB9AC\uB97C \uC22B\uB3CC\uC5D0 \uAC08\uC558\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: sharpRim
+      traitArgs:
+      - 1
+      traitText: "\uB3D9\uC804\uC774 \uC801 {0}\uBA85\uC744 \uAFF0\uB6AB\uC74C"
+    - name: "\uD589\uC6B4 \uB3D9\uC804"
+      set: greed
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 24c236e9107d8ca4d9524b8673380379, type: 3}
+      flavor: "\uC55E\uBA74\uC774 \uB098\uC624\uBA74 \uB450 \uBC30, \uB4B7\uBA74\uC740
+        \uC5C6\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: luckyCoin
+      traitArgs:
+      - 0.05
+      - 2
+      traitText: "\uB358\uC9C8 \uB54C {0%} \uD655\uB960\uB85C \uB3D9\uC804 {1}\uBC30"
+    - name: "\uB18B\uC1E0 \uB2E8\uCD94"
+      set: greed
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: b825cf68f6363734e9d3540e1da8ccba, type: 3}
+      flavor: "\uD070 \uC190\uB2D8 \uC55E\uC5D0\uC11C\uB9CC \uBC88\uCA4D\uC778\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: brassButton
+      traitArgs:
+      - 0.2
+      traitText: "\uB3D9\uC804\uC774 \uC815\uC608\xB7\uBCF4\uC2A4\uC5D0\uAC8C \uD53C\uD574
+        +{0%}"
+    - name: "\uB3D9\uC804 \uB9E4\uB4ED"
+      set: greed
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 3aab73919dca372419fdff7b470164f4, type: 3}
+      flavor: "\uB9E4\uB4ED\uB9C8\uB2E4 \uB3D9\uC804 \uD55C \uB2E2\uC744 \uBB36\uC5C8\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: coinKnot
+      traitArgs:
+      - 1
+      traitText: "\uB2F9\uAE30\uAE30\uB85C \uB9DE\uD78C \uC801\uB9C8\uB2E4 \uB3D9\uC804
+        +{0}"
+    - name: "\uAE08\uBC15 \uACB0\uBC15"
+      set: greed
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: 3aab73919dca372419fdff7b470164f4, type: 3}
+      flavor: "\uBB36\uC778 \uC790\uB294 \uBAB8\uAC12\uC744 \uCE58\uB7EC\uC57C \uD55C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: gildedBind
+      traitArgs:
+      - 0.05
+      traitText: "\uACB0\uBC15 \uB2F9\uAE30\uAE30 \uB54C \uBCF4\uC720 \uAE08\uD654
+        {0%}\uB9CC\uD07C \uB3D9\uC804\uC744 \uD55C\uAEBC\uBC88\uC5D0"
+    - name: "\uD280\uB294 \uB3D9\uC804"
+      set: greed
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 3aab73919dca372419fdff7b470164f4, type: 3}
+      flavor: "\uBC14\uB2E5\uC5D0 \uB5A8\uC5B4\uC838\uB3C4 \uAC00\uB9CC\uC788\uC9C0
+        \uC54A\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: bouncingCoin
+      traitArgs:
+      - 0.3
+      traitText: "\uB3D9\uC804\uC774 {0%} \uD655\uB960\uB85C \uC606 \uC801\uC5D0\uAC8C
+        \uD295\uAE40"
+    - name: "\uAE08\uD654 \uC18C\uB098\uAE30"
+      set: greed
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: 3aab73919dca372419fdff7b470164f4, type: 3}
+      flavor: "\uC8FC\uBA38\uB2C8\uB97C \uB4A4\uC9D1\uC73C\uBA70 \uB2EC\uC544\uB09C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: coinShower
+      traitArgs:
+      - 4
+      traitText: "\uB300\uC26C\uD558\uBA74 \uB458\uB808\uC5D0 \uB3D9\uC804 {0}\uAC1C"
+    - name: "\uD669\uAE08 \uD6C4\uAD11"
+      set: greed
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 3aab73919dca372419fdff7b470164f4, type: 3}
+      flavor: "\uC8FD\uC740 \uC790\uC758 \uBA38\uB9AC \uC704\uC5D0\uB3C4 \uAE08\uBE5B."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: goldenHalo
+      traitArgs:
+      - 2
+      traitText: "\uB3D9\uC804\uC73C\uB85C \uC4F0\uB7EC\uC9C4 \uC801\uC758 \uAE08\uD654
+        {0}\uBC30"
+    - name: "\uD68C\uC804\uD558\uB294 \uAE08\uD654"
+      set: greed
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: c7c4065af13287e4faf440bfc7ebeddd, type: 3}
+      flavor: "\uBE59\uAE00\uBE59\uAE00, \uB5A8\uC5B4\uC9C8 \uC904\uC744 \uBAA8\uB978\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: spinningCoins
+      traitArgs:
+      - 3
+      traitText: "\uB3D9\uC804 {0}\uAC1C\uAC00 \uB0B4 \uB458\uB808\uB97C \uB3CE"
+    - name: "\uC790\uC11D \uAE08\uAD34"
+      set: greed
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      icon: {fileID: 21300000, guid: c7c4065af13287e4faf440bfc7ebeddd, type: 3}
+      flavor: "\uD758\uB9B0 \uB3D9\uC804\uC744 \uD55C \uB2E2\uB3C4 \uB193\uCE58\uC9C0
+        \uC54A\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: magnetIngot
+      traitArgs:
+      - 0.5
+      traitText: "\uB5A8\uC5B4\uC9C4 \uB3D9\uC804\uC774 {0}\uCD08 \uB4A4 \uAC00\uAE4C\uC6B4
+        \uC801\uC5D0\uAC8C \uB2E4\uC2DC \uB0A0\uC544\uAC10"
+    - name: "\uD0D0\uC695\uC758 \uC2E4"
+      set: greed
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      - {x: 1, y: 1}
+      icon: {fileID: 21300000, guid: c7c4065af13287e4faf440bfc7ebeddd, type: 3}
+      flavor: "\uB2F9\uAE38\uC218\uB85D \uB354 \uC6D0\uD558\uAC8C \uB41C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: greedThread
+      traitArgs:
+      - 0.5
+      - 0.4
+      traitText: "\uC695\uB9DD {0%} \uC774\uC0C1\uC77C \uB54C \uB3D9\uC804 \uD53C\uD574
+        +{1%}"
+    - name: "\uB05D\uC5C6\uB294 \uAE08\uACE0"
+      set: greed
+      cost: 4
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      - {x: 1, y: 2}
+      icon: {fileID: 21300000, guid: 6deaa7fcd32e1bb40a96b0f5620d1584, type: 3}
+      flavor: "\uC5F4\uC1E0\uB97C \uC783\uC740 \uC9C0 \uC624\uB798\uB2E4. \uBB38\uC740
+        \uB2EB\uD78C \uC801\uC774 \uC5C6\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: endlessVault
+      traitArgs:
+      - 200
+      - 1
+      - 1
+      traitText: "\uAE08\uD654 \uC0C1\uD55C \uC5C6\uC74C, \uAE08\uD654 {0}\uAC1C\uB9C8\uB2E4
+        \uB3D9\uC804 +{1}, \uB3D9\uC804 \uAD00\uD1B5 +{2}"
+    - name: "\uAE30\uB984 \uBB3B\uC740 \uC2E4"
+      set: gluttony
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: d4d6078aa5c2d4f498f6d39ffb8dfaa4, type: 3}
+      flavor: "\uBBF8\uB044\uB7EC\uC9C0\uB4EF \uBC14\uB298\uADC0\uB97C \uC9C0\uB09C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: greasyThread
+      traitArgs:
+      - 0.2
+      traitText: "\uBB3C\uAE30\uAC00 \uB2FF\uB294 \uAC70\uB9AC +{0%}"
+    - name: "\uD3EC\uD06C \uD540"
+      set: gluttony
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: ae4b905584abd304aab86e5dfb1b7583, type: 3}
+      flavor: "\uCC0C\uB974\uAE30 \uC804\uC5D0 \uCE68\uBD80\uD130 \uACE0\uC778\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: forkPin
+      traitArgs:
+      - 0.1
+      traitText: "\uBB3C\uAE30 \uCE58\uBA85\uD0C0 \uD655\uB960 +{0%}"
+    - name: "\uBE75 \uAECD\uC9C8 \uC2E4\uBC25"
+      set: gluttony
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: d4d6078aa5c2d4f498f6d39ffb8dfaa4, type: 3}
+      flavor: "\uB531\uB531\uD55C \uAECD\uC9C8\uAE4C\uC9C0 \uB0A8\uAE40\uC5C6\uC774."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: crustStitch
+      traitArgs:
+      - 2
+      traitText: "\uBB3C\uC5B4 \uCC98\uCE58\uD558\uBA74 \uCCB4\uB825 +{0}"
+    - name: "\uD070 \uC21F\uAC00\uB77D"
+      set: gluttony
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: ae4b905584abd304aab86e5dfb1b7583, type: 3}
+      flavor: "\uD55C \uBC88\uC5D0 \uD37C \uB2F4\uB294 \uC591\uC774 \uB0A8\uB2E4\uB974\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: bigSpoon
+      traitArgs:
+      - 0.2
+      traitText: "\uB04C\uB824\uC624\uB294 \uC18D\uB3C4 +{0%}"
+    - name: "\uC2DD\uD0C1\uBCF4 \uC870\uAC01"
+      set: gluttony
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: d4d6078aa5c2d4f498f6d39ffb8dfaa4, type: 3}
+      flavor: "\uD758\uB9B0 \uAC83\uC740 \uB2E4 \uBC1B\uC544 \uB454\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: tableclothScrap
+      traitArgs:
+      - 0.1
+      traitText: "\uCCB4\uB825\uC774 \uAC00\uB4DD\uD560 \uB54C \uD761\uD608\uC774
+        \uBCF4\uD638\uB9C9\uC73C\uB85C (\uCD5C\uB300 \uCCB4\uB825 {0%}\uAE4C\uC9C0)"
+    - name: "\uC18C\uAE08 \uACB0\uC815"
+      set: gluttony
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: ae4b905584abd304aab86e5dfb1b7583, type: 3}
+      flavor: "\uAC04\uC744 \uCCD0\uC57C \uB9DB\uC774 \uB09C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: saltCrystal
+      traitArgs:
+      - 2
+      - 0.1
+      traitText: "\uBB3C\uB9B0 \uC801\uC740 {0}\uCD08 \uB3D9\uC548 \uBC1B\uB294 \uD53C\uD574
+        +{1%}"
+    - name: "\uB9CC\uCC2C \uD3EC\uD06C \uBC14\uB298"
+      set: gluttony
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 60fc30a64f4e27e498f2f5aa83991bfc, type: 3}
+      flavor: "\uD55C \uC785 \uBA39\uC744\uC218\uB85D \uC190\uC774 \uBE68\uB77C\uC9C4\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: feastFork
+      traitArgs:
+      - 4
+      - 0.08
+      - 5
+      traitText: "\uBB3C\uC5B4 \uCC98\uCE58\uD560 \uB54C\uB9C8\uB2E4 {0}\uCD08 \uB3D9\uC548
+        \uB2F9\uAE30\uAE30 +{1%} ({2}\uBC88 \uACB9\uCE68)"
+    - name: "\uD0D0\uC2DD \uC2E4\uD0C0\uB798"
+      set: gluttony
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: 60fc30a64f4e27e498f2f5aa83991bfc, type: 3}
+      flavor: "\uAC10\uAE30\uB294 \uB300\uB85C \uAFC0\uAEBD \uC0BC\uD0A8\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: gorgeSkein
+      traitArgs:
+      - 2
+      traitText: "\uACB0\uBC15 \uB2F9\uAE30\uAE30\uB85C \uB04C\uB824\uC628 \uC801\uC740
+        \uBB3C\uAE30 {0}\uBC30"
+    - name: "\uACE0\uAE30 \uAC08\uACE0\uB9AC"
+      set: gluttony
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 60fc30a64f4e27e498f2f5aa83991bfc, type: 3}
+      flavor: "\uAC78\uB9AC\uBA74 \uC2DD\uD0C1\uAE4C\uC9C0 \uB04C\uB824\uC628\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: meatHook
+      traitArgs:
+      - 0.3
+      traitText: "\uB2F9\uAE30\uAE30 \uB04C\uC5B4\uC624\uB294 \uD798 +{0%}"
+    - name: "\uD2B8\uB9BC \uC8FC\uBA38\uB2C8"
+      set: gluttony
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: 60fc30a64f4e27e498f2f5aa83991bfc, type: 3}
+      flavor: "\uAC00\uB4DD \uCC28\uBA74 \uCC38\uC9C0 \uBABB\uD55C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: burpPouch
+      traitArgs:
+      - 5
+      traitText: "\uBB3C\uAE30 {0}\uBC88\uB9C8\uB2E4 \uB458\uB808 \uCDA9\uACA9\uD30C"
+    - name: "\uAFC0\uB2E8\uC9C0"
+      set: gluttony
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 60fc30a64f4e27e498f2f5aa83991bfc, type: 3}
+      flavor: "\uB118\uCCD0\uD750\uB978 \uAC83\uB3C4 \uC544\uAE5D\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: honeyJar
+      traitArgs:
+      - 20
+      - 1
+      traitText: "\uD761\uD608\uB85C \uB118\uCE5C \uD68C\uBCF5 {0}\uB9C8\uB2E4 \uD138\uC2E4
+        +{1}"
+    - name: "\uC774\uBE68 \uB2EC\uB9B0 \uC2E4"
+      set: gluttony
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: da6ecd6b6320ec841a83c0eed7fbc109, type: 3}
+      flavor: "\uC2E4 \uD55C \uC62C\uB9C8\uB2E4 \uC791\uC740 \uC774\uBE68\uC774 \uB3CB\uC558\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: toothedThread
+      traitArgs:
+      - 0.2
+      traitText: "\uB04C\uB824\uC624\uB294 \uB3D9\uC548 {0}\uCD08\uB9C8\uB2E4 \uC2E4\uC774
+        \uBB3C\uC5B4\uB72F\uC74C"
+    - name: "\uC704\uC7A5 \uC8FC\uBA38\uB2C8"
+      set: gluttony
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      icon: {fileID: 21300000, guid: da6ecd6b6320ec841a83c0eed7fbc109, type: 3}
+      flavor: "\uBA39\uC740 \uAC83\uC744 \uBC84\uB9AC\uC9C0 \uC54A\uACE0 \uB123\uC5B4
+        \uB454\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: stomachPouch
+      traitArgs: []
+      traitText: "\uBB3C\uC5B4 \uCC98\uCE58\uD55C \uC801\uC744 \uBAA8\uC544 \uB450\uC5C8\uB2E4\uAC00
+        \uB300\uC26C\uD558\uBA74 \uBC49\uC5B4 \uB0A0\uB9BC"
+    - name: "\uB300\uC2DD\uAC00\uC758 \uD131"
+      set: gluttony
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      - {x: 1, y: 1}
+      icon: {fileID: 21300000, guid: da6ecd6b6320ec841a83c0eed7fbc109, type: 3}
+      flavor: "\uD55C \uC785\uC774 \uC2DD\uD0C1\uB9CC \uD558\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: gluttonJaw
+      traitArgs:
+      - 2
+      - -0.2
+      traitText: "\uBB3C\uAE30 \uBC94\uC704 {0}\uBC30 (\uD53C\uD574 {1%})"
+    - name: "\uB05D\uC5C6\uB294 \uC794\uCE58"
+      set: gluttony
+      cost: 4
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      - {x: 1, y: 2}
+      icon: {fileID: 21300000, guid: 12d31ac6058dfb5469298591becd89e5, type: 3}
+      flavor: "\uC811\uC2DC\uB97C \uCE58\uC6B0\uB294 \uC790\uAC00 \uC5C6\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: endlessFeast
+      traitArgs:
+      - 10
+      - 5
+      traitText: "\uB77C\uC6B4\uB4DC \uB3D9\uC548 {0}\uCC98\uCE58\uB9C8\uB2E4 \uBB3C\uAE30
+        \uD0C0\uC218 +1 (\uCD5C\uB300 +{1})"
+    - name: "\uC785\uB9DE\uCDA4 \uC790\uC218"
+      set: lust
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 10ca2ddb542c69f4985a881f15a88f57, type: 3}
+      flavor: "\uD55C \uB540\uB9C8\uB2E4 \uC785\uC220 \uC790\uAD6D."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: kissEmbroidery
+      traitArgs:
+      - 0.2
+      traitText: "\uB9E4\uD639\uB41C \uC801\uC758 \uACF5\uACA9 \uD53C\uD574 +{0%}"
+    - name: "\uD558\uD2B8 \uD540"
+      set: lust
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 693d33cfb2b1c984382cc64aec597ac2, type: 3}
+      flavor: "\uAF42\uD78C \uC790\uB9AC\uB9C8\uB2E4 \uAC00\uC2B4\uC774 \uB450\uADFC\uAC70\uB9B0\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: heartPin
+      traitArgs:
+      - 0.15
+      traitText: "\uB9E4\uD639\uB41C \uC801\uC774 \uBC1B\uB294 \uD53C\uD574 +{0%}"
+    - name: "\uC7A5\uBBF8 \uAF43\uC78E"
+      set: lust
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 10ca2ddb542c69f4985a881f15a88f57, type: 3}
+      flavor: "\uAF43\uC78E\uC774 \uC9C0\uBA74 \uBC1C\uAC78\uC74C\uB3C4 \uBB34\uAC70\uC6CC\uC9C4\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: rosePetal
+      traitArgs:
+      - 2
+      traitText: "\uB9E4\uD639\uC774 \uD480\uB9AC\uBA74 \uADF8 \uC801 {0}\uCD08 \uB454\uD654"
+    - name: "\uC5F0\uC11C \uC2E4\uBC25"
+      set: lust
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 693d33cfb2b1c984382cc64aec597ac2, type: 3}
+      flavor: "\uBD80\uCE58\uC9C0 \uBABB\uD55C \uD3B8\uC9C0\uB97C \uD480\uC5B4 \uB9CC\uB4E0
+        \uC2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: loveLetterStitch
+      traitArgs:
+      - 1
+      traitText: "\uB9E4\uD639\uB41C \uC801\uC744 \uCC98\uCE58\uD558\uBA74 \uCCB4\uB825
+        +{0}"
+    - name: "\uBD89\uC740 \uC785\uC220 \uB2E8\uCD94"
+      set: lust
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 10ca2ddb542c69f4985a881f15a88f57, type: 3}
+      flavor: "\uB192\uC740 \uBD84\uC758 \uBEA8\uC5D0\uB3C4 \uC790\uAD6D\uC744 \uB0A8\uAE34\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: redLipButton
+      traitArgs:
+      - 0.5
+      traitText: "\uC815\uC608\uC5D0\uAC8C\uB3C4 \uB9E4\uD639 (\uD655\uB960\uC758
+        {0%})"
+    - name: "\uB808\uC774\uC2A4 \uB048"
+      set: lust
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 693d33cfb2b1c984382cc64aec597ac2, type: 3}
+      flavor: "\uD55C\uCABD \uB05D\uC744 \uB2F9\uAE30\uBA74 \uC800\uCABD\uC774 \uB2EC\uB824\uC628\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: laceString
+      traitArgs:
+      - 0.3
+      traitText: "\uB9E4\uD639\uB41C \uC801\uC774 \uB2E4\uB978 \uC801\uC5D0\uAC8C
+        \uB2EC\uB824\uAC00\uB294 \uC18D\uB3C4 +{0%}"
+    - name: "\uC0AC\uB791\uC758 \uD654\uC0B4"
+      set: lust
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 1587f0a4e8326bd42b639c2ae39f50d6, type: 3}
+      flavor: "\uBE57\uB098\uAC00\uB294 \uBC95\uC744 \uBAA8\uB974\uB294 \uC791\uC740
+        \uD654\uC0B4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: loveArrow
+      traitArgs: []
+      traitText: "\uACB0\uBC15 \uB2F9\uAE30\uAE30\uB294 \uBC18\uB4DC\uC2DC \uB9E4\uD639"
+    - name: "\uC9C8\uD22C \uC720\uBC1C"
+      set: lust
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: 1587f0a4e8326bd42b639c2ae39f50d6, type: 3}
+      flavor: "\uB204\uAC00 \uBA3C\uC800 \uBC30\uC2E0\uD588\uB294\uC9C0 \uC544\uBB34\uB3C4
+        \uBAA8\uB978\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: jealousyBait
+      traitArgs: []
+      traitText: "\uB9E4\uD639\uB41C \uC801\uC5D0\uAC8C \uB9DE\uC740 \uC801\uC740
+        \uADF8 \uC801\uC744 \uCAD3\uC544\uAC10"
+    - name: "\uD558\uD2B8 \uD3ED\uC8FD"
+      set: lust
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 1587f0a4e8326bd42b639c2ae39f50d6, type: 3}
+      flavor: "\uB9C8\uC9C0\uB9C9 \uACE0\uBC31\uC740 \uB298 \uC694\uB780\uD558\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: heartFirework
+      traitArgs:
+      - 3
+      traitText: "\uB9E4\uD639\uB41C \uC801\uC774 \uC8FD\uC73C\uBA74 \uD558\uD2B8
+        {0}\uAC1C\uAC00 \uD130\uC838 \uB458\uB808 \uD53C\uD574"
+    - name: "\uC720\uD639\uC758 \uB178\uB798"
+      set: lust
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: 1587f0a4e8326bd42b639c2ae39f50d6, type: 3}
+      flavor: "\uB4E3\uB294 \uC774\uAC00 \uB9CE\uC744\uC218\uB85D \uBAA9\uC18C\uB9AC\uAC00
+        \uCEE4\uC9C4\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: temptingSong
+      traitArgs:
+      - 2
+      - 0.15
+      traitText: "\uB9E4\uD639\uB41C \uC801\uC774 {0}\uBA85 \uC774\uC0C1\uC774\uBA74
+        \uB0B4 \uD53C\uD574 +{1%}"
+    - name: "\uBD89\uC740 \uC2E4 \uBC18\uC9C0"
+      set: lust
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 1587f0a4e8326bd42b639c2ae39f50d6, type: 3}
+      flavor: "\uC0C8\uB07C\uC190\uAC00\uB77D\uC5D0 \uBB36\uC778 \uC2E4\uC740 \uB04A\uC5B4\uC9C0\uC9C0
+        \uC54A\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: redThreadRing
+      traitArgs: []
+      traitText: "\uB9E4\uD639\uB41C \uC801\uACFC \uB098 \uC0AC\uC774\uB97C \uC2E4\uC774
+        \uC774\uC5B4, \uC9C0\uB098\uB294 \uC801\uC774 \uB9DE\uC74C"
+    - name: "\uCE58\uBA85\uC801 \uB9E4\uB825"
+      set: lust
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 629049f02b1037c4bb0be6a1d02e0990, type: 3}
+      flavor: "\uB208\uC744 \uB728\uB294 \uC21C\uAC04\uC774 \uAC00\uC7A5 \uC544\uD504\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: fatalCharm
+      traitArgs:
+      - 0.15
+      traitText: "\uB9E4\uD639\uC774 \uB05D\uB0A0 \uB54C \uB0A8\uC740 \uCCB4\uB825
+        {0%} \uD53C\uD574"
+    - name: "\uBB34\uB3C4\uD68C \uAC00\uBA74"
+      set: lust
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      icon: {fileID: 21300000, guid: 629049f02b1037c4bb0be6a1d02e0990, type: 3}
+      flavor: "\uAC00\uBA74 \uB4A4\uC5D0\uC11C\uB294 \uB204\uAD6C\uB098 \uCDA4\uC744
+        \uCD98\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: masqueradeMask
+      traitArgs:
+      - 3
+      - 2
+      traitText: "\uB9E4\uD639\uB41C \uC801\uC774 {0}\uBA85 \uC774\uC0C1\uC774\uBA74
+        \uB9E4\uD639 \uD655\uB960 {1}\uBC30"
+    - name: "\uAF43\uAC00\uB8E8 \uBC14\uB78C"
+      set: lust
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      - {x: 1, y: 1}
+      icon: {fileID: 21300000, guid: 629049f02b1037c4bb0be6a1d02e0990, type: 3}
+      flavor: "\uBC14\uB78C\uC774 \uBD88\uBA74 \uB2E4\uC74C \uC0AC\uB791\uC774 \uB0A0\uC544\uC628\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: pollenWind
+      traitArgs: []
+      traitText: "\uB9E4\uD639\uC774 \uD480\uB9B4 \uB54C \uB458\uB808 \uC801\uC5D0\uAC8C
+        \uD558\uD2B8 \uD45C\uC2DD, \uB2E4\uC74C \uB2F9\uAE30\uAE30\uC5D0 \uB9E4\uD639
+        \uD655\uC815"
+    - name: "\uC5EC\uC655\uC758 \uD0A4\uC2A4"
+      set: lust
+      cost: 4
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      - {x: 1, y: 2}
+      icon: {fileID: 21300000, guid: 2f6177eff8d010a438457f207e43a476, type: 3}
+      flavor: "\uC785\uB9DE\uCDA4 \uD558\uB098\uC5D0 \uC655\uAD6D\uC774 \uBB34\uB98E\uC744
+        \uAFC7\uC5C8\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: queensKiss
+      traitArgs:
+      - 2
+      traitText: "\uB9E4\uD639 \uD655\uB960 {0}\uBC30, \uB9E4\uD639\uB41C \uC801\uC758
+        \uACF5\uACA9\uC774 \uD558\uD2B8 \uD22C\uC0AC\uCCB4\uB3C4 \uC3E8"
+    - name: "\uAC70\uC6B8 \uC904\uC790"
+      set: pride
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 8002b194e81071c40a542e7a39a759b0, type: 3}
+      flavor: "\uC7AC\uB294 \uAC83\uC740 \uC5B8\uC81C\uB098 \uB098 \uC790\uC2E0."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: mirrorTape
+      traitArgs:
+      - 0.1
+      traitText: "\uC655\uAD00 \uC4F4 \uB3D9\uC548 \uCE58\uBA85\uD0C0 \uD655\uB960
+        +{0%}"
+    - name: "\uAE08\uD14C \uACE8\uBB34"
+      set: pride
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 6045deada905d70478db498c88aeafc1, type: 3}
+      flavor: "\uAE08\uD14C \uB450\uB978 \uC190\uB05D\uC740 \uC11C\uB450\uB974\uC9C0
+        \uC54A\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: giltThimble
+      traitArgs:
+      - 2
+      - 0.2
+      traitText: "\uC655\uAD00\uC744 \uC4F8 \uB54C {0}\uCD08 \uB3D9\uC548 \uC774\uB3D9
+        \uC18D\uB3C4 +{1%}"
+    - name: "\uB192\uC740 \uAE43"
+      set: pride
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 8002b194e81071c40a542e7a39a759b0, type: 3}
+      flavor: "\uACE0\uAC1C\uB97C \uC219\uC77C \uC218 \uC5C6\uC744 \uB9CC\uD07C \uBE73\uBE73\uD558\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: highCollar
+      traitArgs:
+      - 0.1
+      traitText: "\uC655\uAD00 \uC4F4 \uB3D9\uC548 \uBC1B\uB294 \uD53C\uD574 -{0%}"
+    - name: "\uC740 \uB2E8\uCD94"
+      set: pride
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 6045deada905d70478db498c88aeafc1, type: 3}
+      flavor: "\uAE08\uC774 \uBABB \uB41C \uAC83\uC774 \uB354 \uBC18\uC9DD\uC774\uB824
+        \uC560\uC4F4\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: silverButton
+      traitArgs:
+      - 0.2
+      traitText: "\uBCC4 \uD53C\uD574 +{0%}"
+    - name: "\uC790\uB791 \uC2E4\uBC25"
+      set: pride
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 8002b194e81071c40a542e7a39a759b0, type: 3}
+      flavor: "\uBB3B\uC9C0\uB3C4 \uC54A\uC558\uB294\uB370 \uC81C \uC790\uB791\uC744
+        \uD55C\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: boastStitch
+      traitArgs:
+      - 0.5
+      traitText: "\uC655\uAD00 \uAC04\uACA9 -{0}\uCD08"
+    - name: "\uAE43\uD138 \uD39C"
+      set: pride
+      cost: 1
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      icon: {fileID: 21300000, guid: 6045deada905d70478db498c88aeafc1, type: 3}
+      flavor: "\uC81C \uC5C5\uC801\uC744 \uBC1B\uC544 \uC801\uB290\uB77C \uBC14\uC058\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: featherPen
+      traitArgs:
+      - 0.3
+      traitText: "\uC655\uAD00 \uC4F4 \uB3D9\uC548 \uCC98\uCE58\uD558\uBA74 \uACBD\uD5D8\uCE58
+        +{0%}"
+    - name: "\uB300\uAD00\uC2DD \uBC14\uB298"
+      set: pride
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 0c649a934dcd4774c8fbff2aa76f7736, type: 3}
+      flavor: "\uC655\uAD00\uC744 \uAFF0\uB9E4 \uB2E4\uB294 \uB370\uB9CC \uC4F0\uB294
+        \uBC14\uB298."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: coronationNeedle
+      traitArgs:
+      - 5
+      traitText: "\uC655\uAD00 \uC4F4 \uB3D9\uC548 \uACB0\uBC15 \uB2F9\uAE30\uAE30\uD558\uBA74
+        \uBCC4 {0}\uD0C0"
+    - name: "\uC4F0\uB7EC\uC9C4 \uC655\uC88C"
+      set: pride
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: 0c649a934dcd4774c8fbff2aa76f7736, type: 3}
+      flavor: "\uBB34\uB108\uC9C8 \uB54C\uB3C4 \uC694\uB780\uD558\uAC8C \uBB34\uB108\uC9C4\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: fallenThrone
+      traitArgs:
+      - 1
+      traitText: "\uC655\uAD00\uC774 \uBC97\uACA8\uC9C8 \uB54C \uB458\uB808 \uC801
+        {0}\uCD08 \uAE30\uC808"
+    - name: "\uAE08\uBE5B \uD589\uCC28"
+      set: pride
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 0c649a934dcd4774c8fbff2aa76f7736, type: 3}
+      flavor: "\uAE38\uC744 \uBE44\uCF1C\uB77C, \uD589\uCC28\uC2DC\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: goldenProcession
+      traitArgs:
+      - 3
+      traitText: "\uC655\uAD00 \uC4F4 \uB3D9\uC548 \uB300\uC26C\uB85C \uC9C0\uB098\uCE5C
+        \uC801\uC5D0\uAC8C \uBCC4 {0}\uD0C0"
+    - name: "\uAD70\uB9BC\uD558\uB294 \uC190"
+      set: pride
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      icon: {fileID: 21300000, guid: 0c649a934dcd4774c8fbff2aa76f7736, type: 3}
+      flavor: "\uAC00\uB9AC\uD0A4\uAE30\uB9CC \uD574\uB3C4 \uBC8C\uC774 \uB0B4\uB9B0\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: reigningHand
+      traitArgs:
+      - 1
+      traitText: "\uC655\uAD00 \uC4F4 \uB3D9\uC548 \uBC14\uB298\uC774 \uB9DE\uD790
+        \uB54C\uB9C8\uB2E4 \uB2E4\uB978 \uC801 \uD558\uB098\uC5D0\uAC8C \uBCC4 {0}\uD0C0"
+    - name: "\uACC4\uC2B9\uC758 \uBB38\uC7A5"
+      set: pride
+      cost: 2
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 0c649a934dcd4774c8fbff2aa76f7736, type: 3}
+      flavor: "\uC655\uAD00\uC740 \uC5B8\uC81C\uB098 \uB2E4\uC74C \uBA38\uB9AC\uB97C
+        \uAE30\uB2E4\uB9B0\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: successionCrest
+      traitArgs:
+      - 1
+      traitText: "\uC655\uAD00 \uAC04\uACA9 -{0}\uCD08"
+    - name: "\uC655\uC88C\uC758 \uBC14\uB298"
+      set: pride
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 1, y: 0}
+      - {x: 0, y: 1}
+      icon: {fileID: 21300000, guid: 889627b6297894f43b0fe8c8da55950b, type: 3}
+      flavor: "\uC549\uC740 \uC790\uB294 \uC77C\uC5B4\uC11C\uC9C0 \uC54A\uB294\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: throneNeedle
+      traitArgs:
+      - 0.3
+      traitText: "\uC655\uAD00 \uC4F4 \uB3D9\uC548 \uCE58\uBA85\uD0C0 \uD655\uB960
+        +{0%}"
+    - name: "\uB450 \uAC1C\uC758 \uC655\uAD00"
+      set: pride
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      icon: {fileID: 21300000, guid: 889627b6297894f43b0fe8c8da55950b, type: 3}
+      flavor: "\uD558\uB098\uB85C\uB294 \uB298 \uBAA8\uC790\uB790\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: twinCrowns
+      traitArgs:
+      - 3
+      - 0.5
+      traitText: "\uC655\uAD00\uC774 \uBC97\uACA8\uC9C0\uBA74 \uC791\uC740 \uC655\uAD00\uC774
+        {0}\uCD08 \uB354 (\uD6A8\uACFC {1%})"
+    - name: "\uAC70\uC6B8\uC758 \uBC29"
+      set: pride
+      cost: 3
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 0}
+      - {x: 0, y: 1}
+      - {x: 1, y: 1}
+      icon: {fileID: 21300000, guid: 889627b6297894f43b0fe8c8da55950b, type: 3}
+      flavor: "\uC5B4\uB290 \uBCBD\uC744 \uBCF4\uC544\uB3C4 \uB0B4\uAC00 \uC788\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: hallOfMirrors
+      traitArgs:
+      - 10
+      traitText: "\uC655\uAD00 \uC4F4 \uB3D9\uC548 {0}\uBC88 \uB9DE\uD788\uBA74 \uBCC4\uC774
+        \uD654\uBA74\uC758 \uBAA8\uB4E0 \uC801\uC5D0\uAC8C \uD55C \uBC88\uC529"
+    - name: "\uC601\uAD11\uC758 \uB9DD\uD1A0"
+      set: pride
+      cost: 4
+      stat: 0
+      value: 0
+      shape:
+      - {x: 0, y: 1}
+      - {x: 0, y: 0}
+      - {x: 0, y: 2}
+      - {x: 1, y: 2}
+      icon: {fileID: 21300000, guid: 0c3033edbe5beca438070226ce6950d1, type: 3}
+      flavor: "\uC790\uB77D\uC774 \uAE38\uC218\uB85D \uC601\uAD11\uB3C4 \uC624\uB798
+        \uB04C\uB9B0\uB2E4."
+      effect: 0
+      effectValue: 0
+      effectParam: 0
+      desireStart: 0
+      trait: gloryCloak
+      traitArgs: []
+      traitText: "\uC655\uAD00 \uC4F4 \uB3D9\uC548 \uC313\uC740 \uC790\uB9CC\uC774
+        \uCE35 \uB05D\uAE4C\uC9C0 \uB0A8\uC74C"
     rankNames:
     - 
     - "\uC77C\uBC18"
@@ -46111,6 +48811,9 @@ MonoBehaviour:
     - "\uC774\uB3D9\uC18D\uB3C4"
     - "\uC695\uB9DD"
     - "\uCD5C\uB300 \uCCB4\uB825"
+    - "\uBC14\uB298 \uAC08\uB798"
+    - "\uC2E4 \uAD75\uAE30"
+    - "\uC785\uC7A5 \uC695\uB9DD"
     npcs:
     - kind: 0
       id: nun
@@ -47582,6 +50285,7 @@ MonoBehaviour:
   altarSprite: {fileID: 21300000, guid: b2df8e71992b8ec47a0f34c8207a973c, type: 3}
   merchantSprite: {fileID: 21300000, guid: 2b8ec106a11c86344916c24a00271767, type: 3}
   archSprite: {fileID: 21300000, guid: 79693c395314e0d44922e4d0e039dc7b, type: 3}
+  prideCrown: {fileID: 21300000, guid: 41de98dd80543a04e816fde3695cd442, type: 3}
   stairPieces:
   - {fileID: 21300000, guid: cc584e3125be92846a908bffc94a8c0c, type: 3}
   - {fileID: 21300000, guid: 1b4238355c5a46a4ab3041f8f577f6ca, type: 3}

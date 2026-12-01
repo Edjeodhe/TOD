@@ -480,10 +480,7 @@ namespace TOD
         {
             PieceDef def = db.gear.pieces[kind];
             SetDef set = PieceSet(def);
-            string value = def.value < 1 ? $"{Mathf.RoundToInt(def.value * 100)}%" : def.value.ToString("0.##");
-            string effect = string.Format(T.pieceEffect, T.statNames[(int)def.stat], value);
-            string unique = UniqueText(def);
-            if (unique != null) effect += "\n" + unique;
+            string effect = PieceEffectText(def) ?? "";   // 28차-frame: 죄종 조각은 특성 문구만 (기본 능력치 없음)
             // 23차: 카드 아래 "N칸 조각, 세트: 보너스" 줄과 소개 글은 쓰지 않는다 (세트는 띠, 효과는 effect 에 이미 있음)
             // 24차: 카드 색(종이·돌기·아이콘 테두리·띠)은 세트 색. 등급 색은 띠의 등급 글씨(일반 회색 · 레어 하늘색 · 유니크 노란색 · 레전더리 붉은색)에만.
             Color[] ranks = db.gear.rankColors;
@@ -626,6 +623,16 @@ namespace TOD
 
         static string Amount(float value) => value < 1 ? $"{Mathf.RoundToInt(value * 100)}%" : value.ToString("0.##");
         static string Percent(float value) => $"{Mathf.RoundToInt(value * 100)}%";   // 27차: 비율 (1 = 100%)
+
+        // 28차-frame 조각 효과 문구: 특성(trait) 문구가 있으면 그것, 없으면 기본 능력치(값이 0 이 아닐 때) + 고유 효과. 다 없으면 null
+        string PieceEffectText(PieceDef def)
+        {
+            string trait = SinText.Trait(def);
+            string stat = def.value != 0 ? string.Format(T.pieceEffect, T.statNames[(int)def.stat], Amount(def.value)) : null;
+            string unique = UniqueText(def);
+            string text = string.Join("\n", new[] { trait, stat, unique }.Where(t => !string.IsNullOrEmpty(t)));
+            return text.Length > 0 ? text : null;
+        }
 
         // 고유 효과 한 줄: "★ 벼랑 끝 — 체력 30% 이하일 때 당기기 피해 +60%" (없으면 null)
         string UniqueText(PieceDef def)
@@ -856,8 +863,12 @@ namespace TOD
         }
 
         // 단계 i(0부터) 효과: "분노 피해 +2, 화상 초당 2". brief = 목록용 짧은 문구(set.brief, 없으면 effectText)
+        // 28차-frame: 단계 표(set.tiers[i].text, brief)가 있으면 그것 (SinText.Format: {0} {0%} {h}). 8개 새 능력은 창에서 따로
         string SetTierText(SetDef set, int i, bool brief)
         {
+            SetTier tier = set.tiers != null && i >= 0 && i < set.tiers.Length ? set.tiers[i] : null;
+            if (tier != null && !string.IsNullOrEmpty(tier.text))
+                return SinText.Format(brief && !string.IsNullOrEmpty(tier.brief) ? tier.brief : tier.text, tier.values, tier.hits);
             string text = string.Format(T.pieceEffect, set.bonus, Amount(set.damagePerTier * (i + 1)));
             string extra = brief && !string.IsNullOrEmpty(set.brief) ? set.brief : set.effectText;
             if (!string.IsNullOrEmpty(extra)) text += ", " + string.Format(extra, Amount(set.effectPerTier * (i + 1)), Amount(set.extra * (i + 1)));   // 22차 {1} = extra × 단계
@@ -900,7 +911,10 @@ namespace TOD
             {
                 VisualElement line = Slot(slots, "set-tip-tier");
                 Text(line, "need", string.Format(T.setTierLine, set.thresholds[i]));   // "(2)" 칸 (긴 효과가 줄바꿈돼도 숫자 아래로 안 들어가게 나눔)
-                Text(line, "effect", SetTierText(set, i, false));
+                string effect = SetTierText(set, i, false);
+                SetTier row = set.tiers != null && i < set.tiers.Length ? set.tiers[i] : null;
+                if (row != null && row.power && !string.IsNullOrEmpty(set.powerName)) effect += $"\n★ {set.powerName} — {set.powerText}";   // 28차-frame: 8개 새 능력
+                Text(line, "effect", effect);
                 line.EnableInClassList("done", i < group.tier);
                 tiers.Add(line);
             }
@@ -1476,7 +1490,11 @@ namespace TOD
             tip.Q<Label>("tip-rank").style.color = Color.Lerp(rank, Color.black, .4f);
             MiniShape(tip.Q("tip-shape"), Gear.Rotate(def.shape, 0), set.color, 14);
             Text(tip, "tip-cells", string.Format(T.pieceCells, def.shape.Length));
-            Text(tip, "tip-effect", string.Format(T.pieceEffect, T.statNames[(int)def.stat], Amount(def.value)));
+            string trait = SinText.Trait(def);   // 28차-frame: 죄종 조각은 특성 한 줄, 기본 능력치 줄은 값이 있을 때만
+            string statLine = def.value != 0 ? string.Format(T.pieceEffect, T.statNames[(int)def.stat], Amount(def.value)) : null;
+            string effectLine = string.Join("\n", new[] { trait, statLine }.Where(t => !string.IsNullOrEmpty(t)));
+            Text(tip, "tip-effect", effectLine);
+            tip.Q("tip-effect").style.display = effectLine.Length == 0 ? DisplayStyle.None : DisplayStyle.Flex;
             string unique = UniqueText(def);
             Text(tip, "tip-unique", unique ?? "");
             tip.Q("tip-unique").style.display = unique == null ? DisplayStyle.None : DisplayStyle.Flex;

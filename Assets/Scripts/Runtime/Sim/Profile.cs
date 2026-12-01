@@ -71,6 +71,7 @@ namespace TOD
         public readonly Dictionary<string, SetGroup> groups = new();
         public readonly List<ActiveSet> sets = new();
         public readonly List<PieceDef> effects = new();   // 장착한 조각의 고유 효과
+        public readonly List<PieceDef> traits = new();    // 28차-frame: 장착한 죄종 조각의 특성 (PieceDef.trait, 처리는 Sim/Sin/<죄종>.cs)
         public float Effect(ItemEffect kind) { float v = 0; foreach (PieceDef d in effects) if (d.effect == kind) v += d.effectValue; return v; }
         public float Param(ItemEffect kind) { foreach (PieceDef d in effects) if (d.effect == kind) return d.effectParam; return 0; }
         public bool Has(ItemEffect kind) { foreach (PieceDef d in effects) if (d.effect == kind) return true; return false; }
@@ -157,6 +158,9 @@ namespace TOD
         }
 
         // 17차 아버지의 도안: 일기로만 풀리는 전용 시작 조각 (탑 보상, 상점 무작위 진열에는 나오지 않는다)
+        // 28차-frame: 이름 없는 빈 자리 (색욕·교만 아이템을 정하기 전 자리). 무작위로 안 나오고, 저장에 있으면 버린다.
+        public static bool IsBlank(GameDatabase db, int kind) => kind >= 0 && kind < db.gear.pieces.Length && string.IsNullOrEmpty(db.gear.pieces[kind].name);
+
         public static bool IsPattern(GameDatabase db, int kind) => kind >= 0 && db.diary?.entries != null && System.Array.Exists(db.diary.entries, e => e.patternKind == kind || e.patternTainted == kind);
 
         public static void Save(GameDatabase db, Profile profile)
@@ -179,7 +183,7 @@ namespace TOD
 
         // 아직 갖지 않은 종류 (쉬어가기 탑 선택지·상점 조각이 여기서 뽑는다). 15차: 잠긴 세트 조각은 빠진다 (Unlocks). 17차: 아버지의 도안도 빠진다.
         public static List<int> Unowned(GameDatabase db, Profile profile) =>
-            Enumerable.Range(0, db.gear.pieces.Length).Where(k => !Owns(profile, k) && Unlocks.KindOpen(db, profile, k) && !IsPattern(db, k)).ToList();
+            Enumerable.Range(0, db.gear.pieces.Length).Where(k => !Owns(profile, k) && Unlocks.KindOpen(db, profile, k) && !IsPattern(db, k) && !IsBlank(db, k)).ToList();
 
         // 저장된 프로필에 같은 종류가 여럿이면 처음 것만 남긴다 (빠진 것의 배치도 지움).
         static Profile Dedupe(GameDatabase db, Profile profile)
@@ -188,7 +192,7 @@ namespace TOD
             var removed = new HashSet<int>();
             profile.items.RemoveAll(i =>
             {
-                bool drop = i.kind < 0 || i.kind >= db.gear.pieces.Length || !seen.Add(i.kind);
+                bool drop = i.kind < 0 || i.kind >= db.gear.pieces.Length || IsBlank(db, i.kind) || !seen.Add(i.kind);   // 28차: 빈 자리가 된 옛 번호(색욕·교만)는 버린다
                 if (drop) removed.Add(i.id);
                 return drop;
             });
@@ -375,7 +379,10 @@ namespace TOD
             }
             // 장착한 조각의 고유 효과 (같은 효과가 여럿이면 값을 더한다)
             foreach (PlacedPiece piece in pieces)
+            {
                 if (piece.def.effect != ItemEffect.None) result.effects.Add(piece.def);
+                if (!string.IsNullOrEmpty(piece.def.trait)) result.traits.Add(piece.def);
+            }
             result.sets.Sort(MainFirst);
             return result;
         }

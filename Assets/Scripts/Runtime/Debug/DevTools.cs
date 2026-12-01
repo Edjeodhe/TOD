@@ -202,7 +202,7 @@ namespace TOD
                 ? (Db.diary?.entries ?? new DiaryEntry[0]).SelectMany(e => new[] { e.patternKind, e.patternTainted })
                     .Where(k => k >= 0 && k < Db.gear.pieces.Length && !Gear.Owns(bag, k)).Distinct().ToList()
                 : Enumerable.Range(0, Db.gear.pieces.Length)
-                    .Where(k => Db.gear.pieces[k].cost == LegendaryRank && !Gear.IsPattern(Db, k) && !Gear.Owns(bag, k)).ToList();
+                    .Where(k => Db.gear.pieces[k].cost == LegendaryRank && !Gear.IsPattern(Db, k) && !Gear.IsBlank(Db, k) && !Gear.Owns(bag, k)).ToList();
             if (kinds.Count == 0) { Say("더 받을 조각이 없습니다"); return; }
             PieceDef def = Gear.AddItem(Db, bag, kinds[Random.Range(0, kinds.Count)]);
             game.DevGearChanged();
@@ -214,7 +214,7 @@ namespace TOD
         {
             int given = 0;
             for (int kind = 0; kind < Db.gear.pieces.Length; kind++)
-                if (Unlocks.KindOpen(Db, Profile, kind) && !Gear.IsPattern(Db, kind)) { Gear.AddItem(Db, Bag, kind); given++; }   // 잠긴 세트는 '잠금 무시'일 때만
+                if (Unlocks.KindOpen(Db, Profile, kind) && !Gear.IsPattern(Db, kind) && !Gear.IsBlank(Db, kind)) { Gear.AddItem(Db, Bag, kind); given++; }   // 잠긴 세트는 '잠금 무시'일 때만
             game.DevGearChanged();
             Say($"조각 {given}종을 하나씩 지급했습니다");
         }
@@ -222,7 +222,7 @@ namespace TOD
         // 그 세트 조각 하나를 지급하고, 같은 세트 조각과 맞닿는 자리에 바로 놓는다 (세트 단계가 하나씩 오르게)
         void AddSetPiece(string setId)
         {
-            int[] kinds = Enumerable.Range(0, Db.gear.pieces.Length).Where(k => Db.gear.pieces[k].set == setId).OrderBy(k => Db.gear.pieces[k].cost).ToArray();
+            int[] kinds = Enumerable.Range(0, Db.gear.pieces.Length).Where(k => Db.gear.pieces[k].set == setId && !Gear.IsBlank(Db, k)).OrderBy(k => Db.gear.pieces[k].cost).ToArray();
             if (kinds.Length == 0) return;
             if (!Unlocks.IsOpen(Db, Profile, setId)) { Say($"{Db.Set(setId).name} 세트는 아직 잠겨 있습니다 (잠금 무시로 지급)"); return; }
             Profile bag = Bag;
