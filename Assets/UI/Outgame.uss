@@ -1,5 +1,5 @@
 /* 15차 아웃게임: 세트 해금 알림 띠, 다락 '시작 조각' 줄과 고르는 창. (Main.uxml 이 함께 불러온다)
-   해금 알림 움직임: hidden 해제 → 다음 프레임 .show (띠가 튀어나오고 빛줄기가 지나가며 별이 터짐)
+   해금 알림 움직임: hidden 해제 → 다음 프레임 .show (띠가 튀어나오고 별이 터짐, 띠 위 죄종 무늬)
    → .fade (빛과 별이 사그라듦) → .leave (띠가 위로 사라짐). 시간은 GameUI.Outgame.cs 상수. */
 
 /* ---------- 해금 알림 ---------- */
@@ -15,7 +15,7 @@
     transition-property: opacity, scale; transition-duration: 0.28s, 0.5s; transition-timing-function: ease-out, ease-out;
 }
 .unlock-ribbon {
-    min-width: 620px; padding: 22px 90px 26px 90px;
+    min-width: 640px; padding: 22px 124px 26px 124px;   /* 29차: 양옆 124px 은 죄종 무늬 자리 */
     align-items: center;
     background-image: url("project://database/Assets/UI/Paper/button.png");
     -unity-slice-left: 64; -unity-slice-right: 64; -unity-slice-top: 44; -unity-slice-bottom: 44;
@@ -26,16 +26,11 @@
     transition-duration: 0.22s, 0.42s, 0.42s, 0.42s;
     transition-timing-function: ease-out, ease-out-back, ease-out-back, ease-out-back;
 }
-.unlock-shine-clip { position: absolute; left: 10px; right: 10px; top: 8px; bottom: 8px; overflow: hidden; }
-.unlock-shine {
-    position: absolute; top: -20px; bottom: -20px; width: 90px; left: -160px;
-    background-color: rgba(255, 252, 236, 0.55);
-    rotate: 18deg;
-    transition-property: translate; transition-duration: 0.9s; transition-delay: 0.3s; transition-timing-function: ease-in-out;
-}
+/* 29차: 흰 빛줄기(unlock-shine) 뺌. 죄종 무늬는 이 판에 Painter2D 로 그림 (GameUI.UnlockPaper.cs) */
+.unlock-deco { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
 .unlock-eyebrow { font-size: 18px; color: #5a3b32; letter-spacing: 2px; }
 .unlock-name { font-size: 62px; color: #2e2120; margin-top: 2px; }
-.unlock-text { font-size: 22px; color: #3b2a26; margin-top: 4px; -unity-text-align: middle-center; }
+.unlock-text { font-size: 22px; color: #3b2a26; margin-top: 4px; -unity-text-align: middle-center; max-width: 1180px; white-space: normal; }   /* 29차: 긴 문구는 두 줄로 (색욕 보스 문구가 화면 밖으로 나갔음) */
 .unlock-foot { font-size: 17px; color: #5f4a3c; margin-top: 6px; }
 
 .unlock-sparks { position: absolute; left: 0; right: 0; top: 0; height: 200px; }
@@ -57,7 +52,6 @@
 
 .unlock-notice.show .unlock-flash { opacity: 0.85; scale: 1.15 1.15; }
 .unlock-notice.show .unlock-ribbon { opacity: 1; scale: 1 1; rotate: -1deg; translate: 0 0; }
-.unlock-notice.show .unlock-shine { translate: 900px 0; }
 .unlock-notice.show .unlock-spark { opacity: 1; scale: 1 1; rotate: 45deg; }
 
 .unlock-notice.fade .unlock-flash { opacity: 0; scale: 1.6 1.6; transition-duration: 0.8s, 0.8s; }

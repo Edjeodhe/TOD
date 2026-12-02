@@ -1,0 +1,568 @@
+Reading prompt from stdin...
+OpenAI Codex v0.167.0-alpha.3.2
+--------
+workdir: C:\Project\TOD
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a23557-145e-7301-bf14-ca5180b7ab03
+--------
+user
+Use your built-in image generation tool to create the image (do not write code to draw it). Then copy the final generated PNG file into the current working directory at the path given below (create folders if needed). Do not modify anything else. Reply with only the saved path.
+Save path: art_src/raw/paper29_strips.png
+Size: landscape 1536x1024.
+A UI sprite sheet of FOUR different empty horizontal label strips for a dark-fantasy sewing-themed 2D game (a stitched rag-doll world: needles, thread, cloth, old paper). Each strip is a background that game text will be printed on later, so the whole middle of every strip must stay EMPTY, plain and evenly textured: no text, no letters, no numbers, no symbols in the middle. All decoration goes only on the LEFT and RIGHT ENDS and thinly along the top and bottom edges, so the strips can be stretched horizontally (9-slice).
+Match the hand-painted style of the attached reference (the torn parchment strip and the stitched red cloth tag): thick dark brown/black ink outline, warm painterly texture, slightly worn.
+Layout: four strips stacked vertically, each one about 1350 px wide and 150 to 190 px tall, centered, with at least 60 px of empty background between strips and around the edges. Strips are straight and level (not rotated).
+1 (top row) - PLACE NAME RIBBON: a strip of faded linen cloth ribbon, warm grey-beige, with a neat running stitch of cream thread just inside the top and bottom edges, and both ends cut as swallowtail (V-notch) ribbon tails. Calm and simple.
+2 - SCROLL: an unrolled old parchment scroll, pale warm ivory, with a thick rolled-up paper curl at the left end and at the right end (the rolls are slightly darker with shading), gentle wavy top and bottom edges. Feels like a message delivered by a character.
+3 - PINNED NOTE: a torn strip of light grey-blue writing paper, with rough torn edges on the top and bottom, the left end held by a sewing pin with a small round red pin head stuck through it, the right end slightly curled. Feels like a quick scribbled note.
+4 (bottom row) - TAILOR TAPE: a strip of yellowed tailor's measuring tape fabric, soft mustard yellow, with small evenly spaced tick marks ONLY along the very top edge and very bottom edge (no numbers), metal tip caps on both ends (dull brass). Feels like a small helpful hint.
+BACKGROUND RULE (critical): the background must be ONE perfectly flat solid pure chroma-key green (#00FF00) everywhere, no gradient, no texture, no shadows. Do not use any green color inside the artwork.
+
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\user\.codex\config.toml): `features.rmcp_client` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (C:\Users\user\.codex\config.toml): `features.rmcp_client` is ignored.
+codex
+I’ll use the imagegen skill to create the sprite sheet from your reference, then verify the PNG at the requested path.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'C:/Users/user/.codex/skills/.system/imagegen/SKILL.md'" in C:\Project\TOD
+ succeeded in 229ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural ??candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup ??product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup ??app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram ??diagrams/infographics with structured layout and text.
+- scientific-educational ??classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing ??campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual ??slide, chart, workflow, and data-heavy business visuals.
+- logo-brand ??logo/mark exploration, vector-friendly.
+- illustration-story ??comics, children?셲 book art, narrative scenes.
+- stylized-concept ??style-driven concept art, 3D/stylized renders.
+- historical-scene ??period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization ??translate/replace in-image text, preserve layout.
+- identity-preserve ??try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit ??remove/replace a specific element (including interior swaps).
+- lighting-weather ??time-of-day/season/atmosphere changes only.
+- background-extraction ??transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer ??apply reference style while changing subject/scene.
+- compositing ??multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render ??drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Add-Type -AssemblyName System.Drawing
+$img = [System.Drawing.Bitmap]::new('"'C:\\Users\\user\\.codex\\generated_images\\01a23557-145e-7301-bf14-ca5180b7ab03\\exec-a23f1bd3-24bf-49fc-aaae-5a07d7a5b59e.png')
+try {
+  \"Size "'$($img.Width)x$($img.Height)"
+  foreach ($y in @(0,30,60,265,295,505,535,745,775,980,1023)) {
+    if ($y -lt $img.Height) { 
+      $colors = foreach ($x in @(0,30,70,350,768,1300,1500)) { if ($x -lt $img.Width) { $img.GetPixel($x,$y).Name } }
+      "$y $($colors -join '"' ')\"
+    }
+  }
+} finally { "'$img.Dispose() }
+"Destination exists: $(Test-Path -LiteralPath '"'art_src/raw/paper29_strips.png')\"" in C:\Project\TOD
+ succeeded in 302ms:
+Size 1536x1024
+0 ff17f20e ff06f806 ff06f907 ff05f805 ff05f805 ff05f805 ff05f905
+30 ff04fa03 ff02f902 ff02fa03 ff01f902 ff02fa03 ff02fa03 ff02fa02
+60 ff05f903 ff02fa02 ff02fa01 ff01fa01 ff02fa02 ff02fb02 ff03fa02
+265 ff04f902 ff02fb01 ff03fa02 ff02fa02 ff02fa03 ff02fb03 ff02fa02
+295 ff04fa03 ff02fa02 ff02f901 ff02fa03 ff01fa01 ff03fb03 ff02fb02
+505 ff04f903 ff02fa02 ff01f901 ff03f902 ff01fa03 ff02fa03 ff03fa03
+535 ff06fa04 ff02f902 ff03f905 ff03fa03 ff02fa02 ff02fb03 ff01fa02
+745 ff04f902 ff02f901 ff02fa01 ff01fb00 ff01fa02 ff01fb02 ff02fa02
+775 ff06fb04 ff02fb02 ff01fa02 ff01fa01 ff02fb02 ff02f902 ff01fb03
+980 ff05fa03 ff01fa02 ff03f903 ff01fa02 ff02fa02 ff01f901 ff01fa02
+1023 ff11f30d ff03f803 ff03f804 ff03f803 ff03f903 ff03f803 ff02f802
+Destination exists: False
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Add-Type -AssemblyName System.Drawing
+$img = [System.Drawing.Bitmap]::new('"'C:\\Users\\user\\.codex\\generated_images\\01a23557-145e-7301-bf14-ca5180b7ab03\\exec-41fe0208-49c9-45c8-8910-efb2e56e533e.png')
+try {
+  \"Size "'$($img.Width)x$($img.Height)"
+  foreach ($y in @(0,30,60,265,295,505,535,745,775,980,1023)) {
+    if ($y -lt $img.Height) { 
+      $colors = foreach ($x in @(0,30,70,350,768,1300,1500)) { if ($x -lt $img.Width) { $img.GetPixel($x,$y).Name } }
+      "$y $($colors -join '"' ')\"
+    }
+  }
+} finally { "'$img.Dispose() }' in C:\Project\TOD
+ succeeded in 268ms:
+Size 1536x1024
+0 ff14f20d ff06f806 ff06f906 ff04f805 ff06f906 ff05f705 ff05f806
+30 ff05f904 ff02fa02 ff01f902 ff01fa02 ff02f903 ff02fa02 ff02fa03
+60 ff04f903 ff02f902 ff02f903 ff01f902 ff02f902 ff02fa02 ff01f902
+265 ff04f903 ff02fa03 ff01fa02 ff03f904 ff02fa04 ff03fa03 ff01f902
+295 ff05f904 ff02fa02 ff01f802 ff01f902 ff01fa02 ff03fb03 ff02fb03
+505 ff03f803 ff02f902 ff02fa02 ff0bf905 ff45240d ff0f6202 ff03fb02
+535 ff05fa03 ff02fa03 ff03f903 ff03fb04 ff02fa04 ff03fb04 ff01fa01
+745 ff03f902 ff02f902 ff02fa03 ff17710b ff0dcf05 ff02fa02 ff02f902
+775 ff06fa03 ff02f903 ff01f902 ff02fa02 ff02fa03 ff02fa02 ff03fb03
+980 ff04f904 ff02fa03 ff02fa03 ff01fa02 ff02fa03 ff01f902 ff01fa02
+1023 ff10f30c ff03f904 ff03f904 ff03f804 ff03f904 ff03f804 ff02f802
+
+codex
+The second render has all four strips at the requested size. The generator produced near-green pixels in the background, so I’ll normalize the chroma key to exact `#00FF00` for export.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command magick, ffmpeg, python -ErrorAction SilentlyContinue | Select-Object Name, Source' in C:\Project\TOD
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Item -LiteralPath 'art_src/raw','art_src/raw/paper29_ref.png' | Select-Object FullName, Length" in C:\Project\TOD
+ succeeded in 221ms:
+
+FullName                                   Length
+--------                                   ------
+C:\Project\TOD\art_src\raw                       
+C:\Project\TOD\art_src\raw\paper29_ref.png 449652
+
+
+
+ exited 1 in 1534ms:
+
+Name       Source                 
+----       ------                 
+python.exe C:\Python314\python.exe
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Add-Type -AssemblyName System.Drawing
+$source = '"'C:\\Users\\user\\.codex\\generated_images\\01a23557-145e-7301-bf14-ca5180b7ab03\\exec-41fe0208-49c9-45c8-8910-efb2e56e533e.png'
+"'$destination = Join-Path (Get-Location) '"'art_src/raw/paper29_strips.png'
+if (Test-Path -LiteralPath "'$destination) { throw "Destination already exists." }
+$bitmap = [System.Drawing.Bitmap]::new($source)
+try {
+  $bounds = [System.Drawing.Rectangle]::new(0, 0, $bitmap.Width, $bitmap.Height)
+  $pixels = $bitmap.LockBits($bounds, [System.Drawing.Imaging.ImageLockMode]::ReadWrite, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  try {
+    $buffer = [byte[]]::new($pixels.Stride * $bitmap.Height)
+    [System.Runtime.InteropServices.Marshal]::Copy($pixels.Scan0, $buffer, 0, $buffer.Length)
+    $rows = [bool[]]::new($bitmap.Height)
+    for ($y = 0; $y -lt $bitmap.Height; $y++) {
+      for ($x = 0; $x -lt $bitmap.Width; $x++) {
+        $index = $y * $pixels.Stride + 4 * $x
+        $blue = [int]$buffer[$index]
+        $green = [int]$buffer[$index + 1]
+        $red = [int]$buffer[$index + 2]
+        if ($green -gt 55 -and $green -gt ($red + 20) -and $green -gt ($blue + 20)) {
+          $buffer[$index] = 0
+          $buffer[$index + 1] = 255
+          $buffer[$index + 2] = 0
+        } else {
+          $rows[$y] = $true
+        }
+      }
+    }
+    $bands = [System.Collections.Generic.List[object]]::new()
+    $start = -1
+    for ($y = 0; $y -lt $bitmap.Height; $y++) {
+      if ($rows[$y] -and $start -eq -1) { $start = $y }
+      if (!$rows[$y] -and $start -ne -1) {
+        $bands.Add([pscustomobject]@{ Top = $start; Bottom = $y - 1 })
+        $start = -1
+      }
+    }
+    if ($bands.Count -ne 4 -or $start -ne -1) { throw "Expected four distinct sprite bands." }
+    $export = [byte[]]::new($buffer.Length)
+    for ($y = 0; $y -lt $bitmap.Height; $y++) {
+      [Array]::Copy($buffer, 0, $export, $y * $pixels.Stride, $pixels.Stride)
+    }
+    $previousBottom = 59
+    foreach ($band in $bands) {
+      $targetTop = [Math]::Max($band.Top, $previousBottom + 61)
+      $rowCount = $band.Bottom - $band.Top + 1
+      [Array]::Copy($buffer, $band.Top * $pixels.Stride, $export, $targetTop * $pixels.Stride, $rowCount * $pixels.Stride)
+      $previousBottom = $targetTop + $rowCount - 1
+      "Sprite rows $targetTop–$previousBottom"
+    }
+    if ($previousBottom -ge ($bitmap.Height - 60)) { throw "Expected at least 60 pixels of bottom margin." }
+    [System.Runtime.InteropServices.Marshal]::Copy($export, 0, $pixels.Scan0, $export.Length)
+  } finally { $bitmap.UnlockBits($pixels) }
+  $bitmap.Save($destination, [System.Drawing.Imaging.ImageFormat]::Png)
+} finally { $bitmap.Dispose() }
+$final = [System.Drawing.Bitmap]::new($destination)
+try {
+  "Saved $($final.Width)x$($final.Height), corner colors $($final.GetPixel(0,0).Name), $($final.GetPixel(1535,1023).Name)"
+} finally { $final.Dispose() }' in C:\Project\TOD
+ exited 1 in 11591ms:
+Sprite rows 120–278
+Sprite rows 339–524
+Sprite rows 585–760
+Sprite rows 821–967
+Expected at least 60 pixels of bottom margin.
+위치 줄:51 문자:54
++ ... ight - 60)) { throw "Expected at least 60 pixels of bottom margin." }
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Expected at lea... bottom margin.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Expected at least 60 pixels of bottom margin.
+ 
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Add-Type -AssemblyName System.Drawing
+$destination = Join-Path (Get-Location) '"'art_src/raw/paper29_strips.png'
+if (Test-Path -LiteralPath "'$destination) { throw '"'Destination already exists.' }
+"'$bitmap = [System.Drawing.Bitmap]::new('"'C:\\Users\\user\\.codex\\generated_images\\01a23557-145e-7301-bf14-ca5180b7ab03\\exec-41fe0208-49c9-45c8-8910-efb2e56e533e.png')
+try {
+  "'$rect = [System.Drawing.Rectangle]::new(0, 0, $bitmap.Width, $bitmap.Height)
+  $pixels = $bitmap.LockBits($rect, [System.Drawing.Imaging.ImageLockMode]::ReadWrite, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  try {
+    $buffer = [byte[]]::new($pixels.Stride * $bitmap.Height)
+    [System.Runtime.InteropServices.Marshal]::Copy($pixels.Scan0, $buffer, 0, $buffer.Length)
+    $occupied = [bool[]]::new($bitmap.Height)
+    for ($y = 0; $y -lt $bitmap.Height; $y++) {
+      for ($x = 0; $x -lt $bitmap.Width; $x++) {
+        $index = $y * $pixels.Stride + 4 * $x
+        $green = [int]$buffer[$index + 1]
+        if ($green -gt 55 -and $green -gt ([int]$buffer[$index] + 20) -and $green -gt ([int]$buffer[$index + 2] + 20)) {
+          $buffer[$index] = 0
+          $buffer[$index + 1] = 255
+          $buffer[$index + 2] = 0
+        } else {
+          if ($x -lt 60 -or $x -ge $bitmap.Width - 60) { throw '"'Expected 60px horizontal margins.' }
+          "'$occupied[$y] = $true
+        }
+      }
+    }
+    if ($occupied[0] -or $occupied[$bitmap.Height - 1]) { throw '"'Expected clear canvas edges.' }
+    "'$export = [byte[]]::new($buffer.Length)
+    for ($y = 0; $y -lt $bitmap.Height; $y++) {
+      [Array]::Copy($buffer, 0, $export, $y * $pixels.Stride, $pixels.Stride)
+    }
+    $start = -1
+    $previousBottom = -1
+    $count = 0
+    for ($y = 0; $y -lt $bitmap.Height; $y++) {
+      if ($occupied[$y] -and $start -eq -1) { $start = $y }
+      if (!$occupied[$y] -and $start -ne -1) {
+        $targetTop = [Math]::Max($start, $previousBottom + 61)
+        $height = $y - $start
+        [Array]::Copy($buffer, $start * $pixels.Stride, $export, $targetTop * $pixels.Stride, $height * $pixels.Stride)
+        $previousBottom = $targetTop + $height - 1
+        "Sprite rows $targetTop–$previousBottom"
+        $start = -1
+        $count++
+      }
+    }
+    if ($count -ne 4 -or $previousBottom -ge ($bitmap.Height - 60)) { throw '"'Expected four strips and 60px bottom margin.' }
+    [System.Runtime.InteropServices.Marshal]::Copy("'$export, 0, $pixels.Scan0, $export.Length)
+  } finally { $bitmap.UnlockBits($pixels) }
+  $bitmap.Save($destination, [System.Drawing.Imaging.ImageFormat]::Png)
+} finally { $bitmap.Dispose() }
+$final = [System.Drawing.Bitmap]::new($destination)
+try {
+  if ($final.Width -ne 1536 -or $final.Height -ne 1024) { throw '"'Unexpected dimensions.' }
+  \"Saved "'$($final.Width)x$($final.Height), corners $($final.GetPixel(0,0).Name) and $($final.GetPixel(1535,1023).Name)."
+} finally { $final.Dispose() }' in C:\Project\TOD
+ succeeded in 10808ms:
+Sprite rows 96–254
+Sprite rows 327–512
+Sprite rows 573–748
+Sprite rows 809–955
+Saved 1536x1024, corners ff00ff00 and ff00ff00.
+
+codex
+art_src/raw/paper29_strips.png
+tokens used
+32,249
+art_src/raw/paper29_strips.png

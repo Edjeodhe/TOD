@@ -68,6 +68,27 @@ namespace TOD
             e.height = EnemyHeight(e);
         }
 
+        // 29차 넋 놓음 (색욕 보스 매혹): 하던 패턴 · 예고를 거두고 time 초 동안 멈춘다. 그동안 받는 피해 +taken. 2페이즈 전환 중이면 안 걸림
+        public bool Daze(RunState r, Enemy e, float time, float taken)
+        {
+            if (e == null || e.hp <= 0 || time <= 0) return false;
+            BossBrain b = e.brain;
+            if (b != null)
+            {
+                if (b.Shielded) return false;
+                if (b.leapTime > 0) { e.x = b.leapTo.x; e.y = b.leapTo.y; }
+                b.move = null;
+                b.chargeTime = 0;
+                b.lift = 0; b.leapTime = 0;
+                b.cooldown = Mathf.Max(b.cooldown, b.def.idle * .5f);
+                r.telegraphs.RemoveAll(t => t.owner == e);
+            }
+            e.action = EnemyAction.Rest;
+            e.dazeTime = Mathf.Max(e.dazeTime, time);
+            e.dazeTaken = Mathf.Max(e.dazeTaken, taken);
+            return true;
+        }
+
         float BossHeight(Enemy e) => e.brain != null && e.brain.def.height > 0 ? e.brain.def.height : e.type.height;
 
         // Kill 맨 앞에서: 1페이즈 보스는 죽지 않고 2페이즈 전환을 시작한다 (true = 처치하지 않음)
@@ -88,7 +109,7 @@ namespace TOD
             e.action = EnemyAction.Rest;
             e.timer = 99;
             e.yank = e.push = null;
-            e.sleepTime = 0;
+            e.sleepTime = e.dazeTime = e.dazeTaken = 0;
             r.telegraphs.RemoveAll(t => t.owner == e);
             r.bullets.RemoveAll(bl => bl.boss == e);
             r.freeze = Mathf.Max(r.freeze, .12f);
@@ -105,7 +126,7 @@ namespace TOD
             BossConfig c = BC;
             b.transition += dt;
             float t = b.transition;
-            e.sleepTime = 0;
+            e.sleepTime = e.dazeTime = 0;
             if (t < c.staggerTime)
             {
                 // 경직: 몸이 떨리고 깜빡인다

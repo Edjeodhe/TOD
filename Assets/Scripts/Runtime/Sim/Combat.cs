@@ -1012,7 +1012,7 @@ namespace TOD
                 if (transferred > 0) transfers++;
                 bool binding = bound.Contains(e);
                 float giant = e.IsBoss || e.elite ? r.gearStats.Effect(ItemEffect.Giant) : 0;   // 고유 효과 '거인 사냥'
-                float taken = 1 + (e.curseTime > 0 ? e.curse : 0);                                // 어둠 저주: 받는 피해 증가
+                float taken = 1 + (e.curseTime > 0 ? e.curse : 0) + (e.dazeTime > 0 ? e.dazeTaken : 0);   // 어둠 저주 · 넋 놓음: 받는 피해 증가
                 float critChance = H.critChance + (r.gearStats?.Effect(ItemEffect.Pedestal) ?? 0);   // 22차 왕좌의 바늘
                 critChance *= WeatherCritScale(r);                                                   // 24차 시기 층 날씨
                 var hit = new PullHit { enemy = e, count = count, direct = own, bound = binding, strands = strands.Where(st => st.target == e).ToList() };
@@ -1305,7 +1305,7 @@ namespace TOD
         {
             if (e.hp <= 0 || amount <= 0) return 0;
             if (e.brain != null && e.brain.Shielded) return 0;   // 23차-boss7: 2페이즈 전환 중 무적
-            float dealt = Round(amount * (1 + (e.curseTime > 0 ? e.curse : 0)));
+            float dealt = Round(amount * (1 + (e.curseTime > 0 ? e.curse : 0) + (e.dazeTime > 0 ? e.dazeTaken : 0)));
             e.hp = Mathf.Max(0, e.hp - dealt);
             e.flash = Mathf.Max(e.flash, F.pullEnemyFlash * .5f);
             Fx number = Spawn(r, FxKind.Number, e.x, e.y, X.damageNumber);
@@ -1328,6 +1328,8 @@ namespace TOD
             e.sleepTime = Mathf.Max(0, e.sleepTime - dt);
             e.stunTime = Mathf.Max(0, e.stunTime - dt);
             e.charmTime = Mathf.Max(0, e.charmTime - dt);
+            e.dazeTime = Mathf.Max(0, e.dazeTime - dt);
+            if (e.dazeTime <= 0) e.dazeTaken = 0;
             if (e.burnTime <= 0) e.burnDps = 0;
             if (e.slowTime <= 0) { e.slow = 0; e.slothStacks = 0; }
             if (e.curseTime <= 0) e.pawned = false;
@@ -1402,7 +1404,7 @@ namespace TOD
             UpdateStatus(r, e, dt);
             if (e.hp <= 0) return;
             if (UpdateBossTransition(r, e, dt)) return;   // 23차-boss7: 경직 → 포효 → 체력 회복
-            if (e.sleepTime > 0 || e.stunTime > 0) return;   // 22차 나태: 잠든 동안 움직이지도 공격하지도 않는다. 28차-frame 기절(stunTime)도 같음
+            if (e.sleepTime > 0 || e.stunTime > 0 || e.dazeTime > 0) return;   // 22차 나태: 잠든 동안 움직이지도 공격하지도 않는다. 28차-frame 기절(stunTime) · 29차 넋 놓음(dazeTime)도 같음
             float chill = 1 - e.slow;   // 나태 둔화: 이동·돌진·행동 대기가 함께 느려진다
             dt *= Mathf.Max(.1f, chill);
             if (e.brain != null) { UpdateBoss(r, e, dt, gap, near); return; }   // 23차-boss7: 칠죄종 보스 패턴

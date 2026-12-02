@@ -41,7 +41,7 @@ namespace TOD
             FlashId = Shader.PropertyToID("_TOD_Flash"), SnapId = Shader.PropertyToID("_TOD_Snap"), HurtId = Shader.PropertyToID("_TOD_Hurt"),
             BorderId = Shader.PropertyToID("_TOD_Border"), CanvasHeightId = Shader.PropertyToID("_TOD_CanvasHeight"),
             PurifiedId = Shader.PropertyToID("_TOD_Purified"), WarpId = Shader.PropertyToID("_TOD_Warp"), WarpTintId = Shader.PropertyToID("_TOD_WarpTint"),
-            WarpParamsId = Shader.PropertyToID("_TOD_WarpParams"), LookId = Shader.PropertyToID("_TOD_Look");
+            WarpParamsId = Shader.PropertyToID("_TOD_WarpParams"), LookId = Shader.PropertyToID("_TOD_Look"), LoveId = Shader.PropertyToID("_TOD_Love");
 
         float Clock => Time.unscaledTime;
         string Opened => ui.Opened;
@@ -839,7 +839,7 @@ namespace TOD
                 {
                     sound.PlayEvent(e.type, e.count, e.type == "pull" ? 1 + Run.combo * .12f : 1);   // 24차-hit-audio: 겹이 있는 이벤트는 여러 겹
                     if (e.type is "loot" or "empty") ui.Say(e.message);
-                    else if (e.type != "pull" && !string.IsNullOrEmpty(e.message)) ui.Banner(e.message, e.type == "desire" ? 3.2f : 1.7f);   // 12-01: 당기기 결과 띠("실 명중 n회, 피해 전달 n체")는 안 띄움 (문구는 분노 울부짖는 재봉틀이 헛당기기 판정에 씀)
+                    else if (e.type != "pull" && !string.IsNullOrEmpty(e.message)) ui.Banner(e.message, e.type == "desire" ? 3.2f : e.type == "round" ? 2f + GameUI.BannerFade : 1.7f);   // 29차: 라운드 입장 띠는 2초 보인 뒤 .5초 동안 사라짐   // 12-01: 당기기 결과 띠("실 명중 n회, 피해 전달 n체")는 안 띄움 (문구는 분노 울부짖는 재봉틀이 헛당기기 판정에 씀)
                 }
                 Run.events.Clear();
                 float heroTime = Run.outcome == Outcome.Dead ? Mathf.Min(deathDuration, Clock - (animatingDeath ? deathClock : Clock)) : Run.player.actionTime;
@@ -887,6 +887,7 @@ namespace TOD
             Shader.SetGlobalColor(WarpTintId, d.warpTint);
             Shader.SetGlobalVector(WarpParamsId, new Vector4(d.warpAmplitude, d.warpFrequency, d.warpSpeed, 0));
             Shader.SetGlobalFloat(CanvasHeightId, db.arena.canvasHeight * arena.Zoom);
+            Shader.SetGlobalFloat(LoveId, Combat.LustBossGlow(r) * (.85f + .15f * Mathf.Sin(Clock * 5)));   // 29차 색욕 보스 넋 놓음: 분홍 테두리
         }
 
         void OnApplicationFocus(bool focus)

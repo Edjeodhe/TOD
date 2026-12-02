@@ -789,16 +789,16 @@ namespace TOD.Tests
             for (int i = 0; i < 50; i++) { r.freeze = 0; r.frameStop = false; combat.Update(r, 1 / 60f, new CombatInput()); }   // 28차-envy: 독 방울이 날아가 닿은 뒤
             Assert.Greater(b.poisonStacks, 0, "독 걸린 적이 죽으면 옆 적에게 옮음");
 
-            // 28차-greed: 탐욕 금화 투척 — 던지면 보유 금화 비율만큼 동전이 날아가 침 (금화는 쓰지 않음)
+            // 28차-greed: 탐욕 금화 투척 — 던지면 금화 250개마다 1개씩 동전이 날아가 침 (금화는 쓰지 않음)
             r = Run("greed");
             a = Add(r, "stalker", 700, 350);
             a.hp = a.maxHp = 100000;
-            r.gold = 200;
+            r.gold = 500;
             combat.Update(r, 1 / 60f, new CombatInput { shoot = true, aim = new Vector2(a.x, a.y) });
             Assert.Greater(combat.GreedOf(r).launched, 0, "탐욕: 던지면 동전");
             for (int i = 0; i < 90; i++) combat.Update(r, 1 / 60f, new CombatInput());
             Assert.Less(a.hp, a.maxHp, "탐욕: 동전이 적을 침");
-            Assert.AreEqual(200, r.gold, "금화는 쓰지 않음");
+            Assert.AreEqual(500, r.gold, "금화는 쓰지 않음");
 
             // 28차-pride: 교만 왕관 착용 — 라운드 3초 뒤 왕관을 쓰고, 쓴 동안 당기기 피해가 오름 (간격·별·대관식은 SinPrideTests)
             r = Run("pride");

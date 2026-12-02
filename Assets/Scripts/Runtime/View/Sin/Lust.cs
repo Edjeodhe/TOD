@@ -2,6 +2,8 @@
 // 매혹된 적: 분홍 윤곽(적 파츠를 분홍으로 조금 크게 몸 뒤에) + 발밑 분홍 빛 + 머리 위 뛰는 하트와 남은 시간 고리(사랑의 노예는 금테 두 겹).
 // 분홍 휘두름(타 번호마다 크고 좌우 번갈아), 맞은 자리 분홍 별, 하트 터짐 · 날아가는 하트(꼬리 · 그림자) · 하트 폭죽(하트가 사방으로),
 // 사랑의 행렬 고리(하트가 고리를 따라 돎), 붉은 실 반지 실(주인공 손 → 매혹된 적, 늘어진 붉은 실), 얽힌 연인의 실(꼬인 두 가닥), 꽃가루 표식.
+// 29차 보스: 하트 겹이 쌓이는 동안 머리 위 작은 하트 칸(찬 칸 분홍 · 빈 칸 어두운 와인), 넋 놓으면 머리 위 큰 하트 왕관(뛰는 큰 하트 +
+// 둘레를 도는 작은 하트 다섯 + 남은 시간 고리) + 분홍 윤곽. 그동안 화면 가장자리 옅은 분홍 테두리는 PostFX(_TOD_Love, Combat.LustBossGlow).
 // 새 그림 파일은 안 씀 (하트 = 기존 체력 하트 heartSprite, 빛 = softSprite).
 using System.Collections.Generic;
 using UnityEngine;
@@ -93,13 +95,19 @@ namespace TOD
                     }
                 }
 
-                // 매혹된 적 · 질투로 쫓는 적 · 꽃가루 표식
+                // 매혹된 적 · 질투로 쫓는 적 · 꽃가루 표식 · 보스 하트 겹 · 넋 놓은 보스
                 foreach (Enemy e in r.enemies)
                 {
                     if (e.hp <= 0) continue;
                     Combat.LustFoe f = c.EnemyStateOrNull<Combat.LustFoe>(e);
                     if (f == null) continue;
                     float h = view.combat.EnemyHeight(e);
+                    if (e.IsBoss || e.brain != null)
+                    {
+                        if (e.dazeTime > 0 && f.dazeMax > 0) Crown(v, e, f, h);
+                        else if (f.hearts > 0) Pips(v, e, f, h, Mathf.RoundToInt(c.Value(6)));
+                        continue;
+                    }
                     if (f.charm > 0) Charmed(v, e, f, h);
                     else if (f.taunt > 0) Heart(v, C(e) - new Vector2(0, h + 20 + Mathf.Sin(v.clock * 12) * 2), 13, Wine, 1);
                     if (f.mark > 0 && f.charm <= 0)
@@ -157,6 +165,77 @@ namespace TOD
                 if (f.slave) painter.Ellipse(Layer.Effects, head, rr + 5, rr + 5, Painter.Alpha(Gold, .7f), 1.5f, additive: true);
                 if (v.dt > 0 && Rand() < v.dt * 5)
                     view.particles.Emit(ParticleKind.Glint, C(e) + new Vector2((Rand() - .5f) * e.radius * 2, -Rand() * h), new Vector2(0, -30), .8f, Blush, 1.6f);
+            }
+
+            // 보스 하트 겹: 머리 위 한 줄 작은 하트 칸 (찬 칸 분홍, 빈 칸 어두운 와인). 방금 찬 칸은 톡 튐
+            void Pips(SinViewCtx v, Enemy e, Combat.LustFoe f, float h, int need)
+            {
+                if (need <= 0) return;
+                int have = Mathf.Min(f.hearts, need);
+                float gap = 20;
+                Vector2 head = C(e) - new Vector2(0, h + 24 + Mathf.Sin(v.clock * 3) * 2);
+                float x0 = -(need - 1) * gap * .5f;
+                float pop = Mathf.Clamp01(f.heartPop / .3f);
+                for (int i = 0; i < need; i++)
+                {
+                    Vector2 at = head + new Vector2(x0 + i * gap, 0);
+                    bool full = i < have;
+                    bool fresh = full && i == have - 1 && pop > 0;
+                    float size = full ? 15 * (1 + (fresh ? .45f * pop : 0)) : 12;
+                    if (full) Heart(v, at, size, Pink, 1, 0, fresh);
+                    else { Heart(v, at, size + 4, Blush, .75f); Heart(v, at, size, Wine, 1); }   // 빈 칸: 연분홍 테 + 어두운 와인 속 (색욕 층 안개 위에서도 보이게)
+                }
+                // 한 겹 남았으면 칸 줄 전체가 두근거림
+                if (have >= need - 1 && v.view.softSprite != null)
+                {
+                    float beat = Mathf.Pow(Mathf.Max(0, Mathf.Sin(v.clock * 9)), 4);
+                    v.view.painter.Sprite(Layer.Effects, v.view.softSprite, head, 0, need * gap + 40, 46, Painter.Alpha(Pink, .18f + .22f * beat), additive: true);
+                }
+            }
+
+            // 넋 놓은 보스: 분홍 윤곽 + 머리 위 크게 뛰는 하트 왕관(둘레를 도는 작은 하트 다섯) + 남은 시간 고리
+            void Crown(SinViewCtx v, Enemy e, Combat.LustFoe f, float h)
+            {
+                ArenaRenderer view = v.view;
+                Painter painter = view.painter;
+                float beat = Mathf.Pow(Mathf.Max(0, Mathf.Sin(v.clock * 6)), 5);
+                Outline(v, e, h, beat);
+                if (view.softSprite != null)
+                    painter.Sprite(Layer.Ground, view.softSprite, C(e), 0, e.radius * 5f, e.radius * 5f * Space.Proj, Painter.Alpha(Pink, .4f + .15f * beat), additive: true);
+                float rise = Mathf.Clamp01((f.dazeMax - e.dazeTime) / .25f);
+                Vector2 head = C(e) - new Vector2(0, h + 22 + 10 * (1 - rise) + Mathf.Sin(v.clock * 2.5f) * 4);
+                float size = (50 + 4 * Mathf.Max(1, v.sim != null ? v.sim.tier : 1)) * (1 + .2f * beat) * Mathf.Lerp(.4f, 1, EaseOut(rise));
+                if (view.softSprite != null) painter.Sprite(Layer.Effects, view.softSprite, head, 0, size * 3.2f, size * 2.6f, Painter.Alpha(Pink, .45f + .3f * beat), additive: true);
+                // 왕관 고리: 큰 하트 둘레 납작한 원을 따라 작은 하트 다섯이 돎 (뒤쪽은 큰 하트 뒤에 어둡고 작게)
+                float rx = size * .95f, ry = size * .32f;
+                for (int pass = 0; pass < 2; pass++)
+                {
+                    for (int i = 0; i < 5; i++)
+                    {
+                        float a = v.clock * 2.2f + i * Mathf.PI * 2 / 5;
+                        bool front = Mathf.Sin(a) > 0;
+                        if (front != (pass == 1)) continue;
+                        Vector2 p = head + new Vector2(Mathf.Cos(a) * rx, Mathf.Sin(a) * ry - size * .05f);
+                        Heart(v, p, size * (front ? .34f : .24f), front ? Blush : Rose, front ? 1 : .7f, Mathf.Cos(a) * .3f, front);
+                    }
+                    if (pass == 0) Heart(v, head, size, Pink, 1, Mathf.Sin(v.clock * 3) * .08f, true);
+                }
+                // 남은 시간 고리
+                float left = Mathf.Clamp01(e.dazeTime / f.dazeMax);
+                int seg = Mathf.Max(2, Mathf.CeilToInt(32 * left));
+                var pts = new Vector2[seg + 1];
+                float rr = size * .78f;
+                for (int i = 0; i <= seg; i++)
+                {
+                    float a = -Mathf.PI / 2 + Mathf.PI * 2 * left * i / seg;
+                    pts[i] = head + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * rr;
+                }
+                painter.Line(Layer.Effects, pts, 3, Painter.Alpha(Gold, .9f), additive: true);
+                if (v.dt > 0 && Rand() < v.dt * 10)
+                {
+                    Vector2 from = C(e) + new Vector2((Rand() - .5f) * e.radius * 2.4f, -Rand() * h);
+                    view.particles.Emit(ParticleKind.Glint, from, new Vector2((Rand() - .5f) * 20, -40 - Rand() * 30), 1f, Rand() < .5f ? Pink : Blush, 2.2f);
+                }
             }
 
             // 적 파츠를 분홍으로 조금 크게 몸 뒤(바닥 층)에 그려 윤곽처럼
@@ -228,6 +307,24 @@ namespace TOD
                             {
                                 float a = Rand() * Mathf.PI * 2;
                                 view.particles.Emit(ParticleKind.Glint, head, new Vector2(Mathf.Cos(a), Mathf.Sin(a) * .8f - .4f) * (90 + Rand() * 120), .6f, Rand() < .5f ? Pink : Blush, 2.2f);
+                            }
+                        break;
+                    }
+                    case "bossCharm":
+                    {
+                        // 보스 넋 놓음 순간: 하트가 크게 터지며 분홍 고리 두 겹이 퍼지고 하트 가루가 쏟아짐
+                        Vector2 mid = at - new Vector2(0, fx.size * .6f);
+                        float rr = 30 + 220 * EaseOut(age);
+                        painter.Ellipse(Layer.Effects, mid, rr, rr * .8f, Painter.Alpha(Pink, .9f * fade), 6 * fade + .5f, additive: true);
+                        painter.Ellipse(Layer.Effects, mid, rr * .6f, rr * .48f, Painter.Alpha(Blush, .8f * fade), 3 * fade + .5f, additive: true);
+                        painter.Ellipse(Layer.Ground, at, rr, rr * Space.Proj, Painter.Alpha(Rose, .5f * fade), 4 * fade + .5f, additive: true);
+                        if (view.softSprite != null) painter.Sprite(Layer.Effects, view.softSprite, mid, 0, 260 * fade + 40, 260 * fade + 40, Painter.Alpha(Blush, .7f * fade), additive: true);
+                        if (age < .3f) Heart(v, mid, 70 + 90 * age, Pink, 1 - age / .3f, 0, true);
+                        if (first)
+                            for (int i = 0; i < 26; i++)
+                            {
+                                float a = i * Mathf.PI * 2 / 26 + Rand() * .2f;
+                                view.particles.Emit(ParticleKind.Glint, mid, new Vector2(Mathf.Cos(a), Mathf.Sin(a) * .8f) * (240 + Rand() * 160), .7f, Rand() < .5f ? Pink : Blush, 3f);
                             }
                         break;
                     }

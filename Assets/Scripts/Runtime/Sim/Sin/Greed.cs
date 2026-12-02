@@ -1,6 +1,8 @@
 // 28차-greed: 탐욕(AVARITIA) '금화 투척'. 그리기는 View/Sin/Greed.cs.
-// 바늘을 던질 때 보유 금화의 단계 비율만큼 동전(소수 나머지는 확률, 던질 때 상한)이 살짝 포물선을 그리며 가장 가까운 적에게 날아가
-// 기본 + 보유 금화 × 비율 피해를 주고, 단계 타수만큼 옆 적에게 튕긴다. 금화는 쓰지 않는다. 금화 획득 증가 = GoldScale.
+// 바늘을 던질 때 보유 금화 values[1] 개마다 동전 1개(소수 나머지는 확률, 던질 때 상한 values[4])가 살짝 포물선을 그리며 가장 가까운 적에게 날아가
+// 실 피해 × values[2] × (1 + 금화 보너스) 피해를 주고, 단계 타수만큼 옆 적에게 튕긴다. 금화 보너스 = values[7] × 금화 / values[3] (values[7] 까지).
+// 금화는 쓰지 않는다. 금화 획득 증가 = GoldScale. (29차 밸런스: 예전 '금화 × 비율' 개수 · '기본 + 금화 × 비율' 피해는 금화 제곱으로 커졌음)
+// values: 0 금화 획득, 1 동전 1개당 금화, 2 실 피해 몫, 3 보너스가 꽉 차는 금화, 4 던질 때 상한, 5·6 금화 비(8개), 7 금화 보너스 최대.
 // 8개 새 능력 '금화 비': 동전이 30번 맞힐 때마다 하늘에서 동전 12개가 쏟아져 떨어진 자리 둘레를 1타씩 친다(금화 비 동전은 셈에서 뺌).
 // 아이템 특성 20개(c.Has / c.Arg). 세트 없이 특성 조각만 달면: 동전을 '만드는' 특성(구리 동전 지갑 · 동전 매듭 · 금박 결박 ·
 // 금화 소나기 · 회전하는 금화 · 마이다스 · 끝없는 금고의 +1)은 1단계 동전(2 + 금화 × 2%, 1타)으로 동작하고,
@@ -103,17 +105,16 @@ namespace TOD
             public static int ThrowCount(SinCtx c)
             {
                 RunState r = c.r;
-                bool vault = c.Has("endlessVault");
                 int n = 0;
-                if (c.On)
+                if (c.On && c.Value(1) > 0)
                 {
-                    float raw = Mathf.Max(0, r.gold) * c.Value(1);
+                    // 29차: 금화 values[1] 개마다 동전 1개 (소수 몫은 확률), 던질 때 상한 values[4] (+ 끝없는 금고)
+                    float raw = Mathf.Max(0, r.gold) / c.Value(1);
                     n = Mathf.FloorToInt(raw);
                     if (r.random() < raw - n) n++;
-                    if (!vault) n = Mathf.Min(n, Mathf.RoundToInt(c.Value(4, 8)));   // 끝없는 금고: 던질 때 상한 없음
+                    n = Mathf.Min(n, Mathf.RoundToInt(c.Value(4, 4) + c.Arg("endlessVault")));
                 }
                 n += Mathf.RoundToInt(c.Arg("copperPurse"));
-                if (vault && c.Arg("endlessVault") > 0) n += Mathf.FloorToInt(r.gold / c.Arg("endlessVault")) * Mathf.RoundToInt(c.Arg("endlessVault", 1));
                 if (n > 0 && c.Has("luckyCoin") && r.random() < c.Arg("luckyCoin")) n *= Mathf.Max(1, Mathf.RoundToInt(c.Arg("luckyCoin", 1)));
                 return n;
             }
@@ -131,10 +132,12 @@ namespace TOD
             public override void OnPullEnd(SinCtx c, PullInfo pull)
             {
                 if (!pull.anyBound || !c.Has("gildedBind")) return;
-                float raw = Mathf.Max(0, c.r.gold) * c.Arg("gildedBind");
+                // 29차: 금화 Arg0 개마다 동전 1개, 한 번에 Arg1 개까지
+                if (c.Arg("gildedBind") <= 0) return;
+                float raw = Mathf.Max(0, c.r.gold) / c.Arg("gildedBind");
                 int n = Mathf.FloorToInt(raw);
                 if (c.r.random() < raw - n) n++;
-                n = Mathf.Min(n, BindMax);
+                n = Mathf.Min(n, c.Arg("gildedBind", 1) > 0 ? Mathf.RoundToInt(c.Arg("gildedBind", 1)) : BindMax);
                 if (n > 0 && AnyLiving(c.r)) Launch(c, c.r.player.x, c.r.player.y, 30, n, BaseHits(c), .018f);
             }
 
@@ -345,7 +348,7 @@ namespace TOD
             {
                 GreedState s = S(c);
                 bool arrow = c.Has("goldArrowhead");
-                int pierce = arrow ? -1 : Mathf.RoundToInt(c.Arg("sharpRim") + c.Arg("endlessVault", 2));
+                int pierce = arrow ? -1 : Mathf.RoundToInt(c.Arg("sharpRim") + c.Arg("endlessVault", 1));
                 float gap = n > 1 ? Mathf.Min(stagger, .45f / n) : 0;
                 for (int i = 0; i < n; i++)
                 {
@@ -481,9 +484,18 @@ namespace TOD
             {
                 RunState r = c.r;
                 float gold = Mathf.Max(0, r.gold);
-                float d = BaseValue(c, 2, 2) + gold * BaseValue(c, 3, .02f);
+                // 29차: 동전 하나 = 실 피해 × values[2] × (1 + 금화 보너스). 금화 보너스는 금화 values[3] 개에서 최대 values[7] 에 닿고 더 늘지 않음
+                // (끝없는 금고: 최대치 × Arg2). 예전엔 동전 수와 피해가 둘 다 금화 비례라 금화 제곱으로 커졌음.
+                float full = BaseValue(c, 3, 2000), cap = BaseValue(c, 7, 1);
+                float capMul = c.Has("endlessVault") && c.Arg("endlessVault", 2) > 0 ? c.Arg("endlessVault", 2) : 1;
+                float goldBonus = full > 0 ? Mathf.Min(cap * capMul, cap * gold / full) : 0;
+                float d = Mathf.Max(1, r.damage) * BaseValue(c, 2, .3f) * (1 + goldBonus);
                 float bonus = c.Arg("weightedCoin");
-                if (c.Has("coinString") && c.Arg("coinString") > 0) bonus += Mathf.Floor(gold / c.Arg("coinString")) * c.Arg("coinString", 1);
+                if (c.Has("coinString") && c.Arg("coinString") > 0)
+                {
+                    float s = Mathf.Floor(gold / c.Arg("coinString")) * c.Arg("coinString", 1);
+                    bonus += c.Arg("coinString", 2) > 0 ? Mathf.Min(s, c.Arg("coinString", 2)) : s;
+                }
                 if (e != null && (e.elite || e.IsBoss)) bonus += c.Arg("brassButton");
                 if (c.Has("greedThread") && r.maxDesire > 0 && r.desire / r.maxDesire >= c.Arg("greedThread")) bonus += c.Arg("greedThread", 1);
                 if (straight) bonus += c.Arg("goldArrowhead");

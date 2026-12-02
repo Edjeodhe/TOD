@@ -1,6 +1,7 @@
 // 28차-wrath: 분노(IRA) '타오르는 바늘'. 그리기는 View/Sin/Wrath.cs. 설계: 기획서/20261130_세트·아이템 재구성 설계.md '분노'.
 // 세트(2/4/6/8개): 바늘이 박히면 화상 1겹(겹당 초당 values[0]). 화상 걸린 적을 당기면 남은 화상 피해(초당 × 남은 시간) × values[1] 이
-//   반경 values[2] 안에서 터진다. 연속 폭발 hits 번(0.15초 간격, 터질 때마다 같은 피해), 6개부터 폭발이 반경 안 적에게 화상 1겹을 옮긴다.
+//   반경 values[2] 안에서 터진다. 연속 폭발 hits 번(0.15초 간격, 두 번째 × values[10], 세 번째부터 × values[11]), 6개부터 폭발이 반경 안 적에게 화상 1겹을 옮긴다.
+//   29차: 한 적은 같은 순간(0.075초) 맞은 폭발 중 가장 큰 것 하나만 받는다. 불기둥이 터뜨리는 둘레 적은 한 번씩만 터진다.
 //   내 체력 values[5] 아래면 폭발 × values[6]. 8개 '불기둥': 화상 values[7]겹 이상인 적을 당기면 values[8]초 동안 values[9]타 +
 //   그 둘레 화상 적이 모두 터진다.
 // 화상 상태는 공용 Enemy.burnDps / burnTime (UpdateStatus 가 초당 피해 · 숫자 · 불씨 입자를 맡음) + 이 파일의 겹 수(WrathMark).
@@ -19,6 +20,7 @@ namespace TOD
         public float volcano;       // 화산 골무: 다음 작은 폭발까지
         public int flameTrail = -1; // 화염 대쉬 신: 이미 탄 불길 번호
         public float blewAt = -99;  // 마지막으로 터진 시각 (숯 실밥: 막 터진 적도 화상 걸린 적으로 셈)
+        public float hitAt = -99, hitTaken; // 29차: 같은 순간 폭발은 가장 큰 것 하나만 (WrathRun.clock 기준 시각, 그 순간 이미 받은 폭발 피해)
     }
 
     // 예약된 폭발 한 번 (0.15초 간격 연속 폭발)
@@ -55,6 +57,7 @@ namespace TOD
         public int ribbon;                      // 불티 리본: 다음 바늘 화상 겹
         public float gloveWindow, gloveHealed;  // 그을린 장갑: 1초 창의 회복량
         public int eventsSeen, needlesBefore;   // 울부짖는 재봉틀: 헛당기기 알아채기
+        public float clock;                     // 29차: 이 파일의 시계 (Update dt 합, 같은 순간 판정)
     }
 
     public partial class Combat
@@ -66,6 +69,7 @@ namespace TOD
             public const float BurnTime = 3f;      // 화상 지속 (초, 겹을 얹을 때마다 새로)
             public const int MaxStacks = 30;
             public const float BurstGap = .15f;    // 연속 폭발 간격
+            public const float Moment = .075f;     // 29차: 이 안에 맞은 폭발들은 '같은 순간' — 한 적은 그중 가장 큰 것 하나만 받음
             const float SmallBlast = .55f;         // 작은 폭발(지옥불 · 화산) 반경 비율
 
             // ---------------------------------------------------------------- 단계 수치 (특성만 있으면 2개 단계 값)
@@ -129,18 +133,27 @@ namespace TOD
 
             // ---------------------------------------------------------------- 폭발
 
-            // 화상 걸린 적 e 의 남은 화상이 한꺼번에 터진다 (연속 폭발 예약). 화상이 없으면 false
-            public static bool Explode(SinCtx c, Enemy e, bool bound, int chain)
+            // 29차: 연속 폭발 k 번째(0부터) 피해 배율. 첫 번째 1, 두 번째 values[10], 세 번째부터 values[11] (값이 없으면 1 = 예전처럼 매번 같은 피해)
+            public static float Falloff(SinCtx c, int k)
+            {
+                if (k <= 0) return 1;
+                float v = Base(c, k == 1 ? 10 : 11);
+                return v > 0 ? v : 1;
+            }
+
+            // 화상 걸린 적 e 의 남은 화상이 한꺼번에 터진다 (연속 폭발 예약). 화상이 없으면 false.
+            // single = 한 번만 (29차: 불기둥이 둘레 화상 적을 터뜨릴 때 — 그 하나하나가 다시 연속 폭발하면 이펙트·피해가 적 수만큼 불어남)
+            public static bool Explode(SinCtx c, Enemy e, bool bound, int chain, bool single = false)
             {
                 if (Stacks(c, e) <= 0 || e.burnTime <= 0) return false;
                 WrathRun run = c.RunState<WrathRun>();
                 float amount = Remaining(e) * BlastScale(c, bound);
                 run.howl = 0;
                 Clear(c, e);
-                int n = Bursts(c);
+                int n = single ? 1 : Bursts(c);
                 float radius = Radius(c);
                 for (int i = 0; i < n; i++)
-                    run.bursts.Add(new WrathBurst { src = e, x = e.x, y = e.y, amount = amount, radius = radius, delay = i * BurstGap, index = i, total = n, chain = i == 0 ? chain : 0, transfer = Transfer(c) });
+                    run.bursts.Add(new WrathBurst { src = e, x = e.x, y = e.y, amount = amount * Falloff(c, i), radius = radius, delay = i * BurstGap, index = i, total = n, chain = i == 0 ? chain : 0, transfer = Transfer(c) });
                 // 불티 단추: 다른 적에게 불티가 튀어 화상 1겹
                 int sparks = Mathf.RoundToInt(c.Arg("sparkButton"));
                 if (sparks > 0)
@@ -167,10 +180,16 @@ namespace TOD
                 var at = new Point(b.x, b.y);
                 List<Enemy> near = r.enemies.Where(o => o.hp > 0 && (o == b.src || Distance(o, at) <= b.radius + o.radius)).ToList();
                 int chain = b.chain;
+                float now = c.RunState<WrathRun>().clock;
                 foreach (Enemy o in near)
                 {
                     bool burning = o != b.src && Stacks(c, o) > 0 && o.burnTime > 0;
-                    cb.DamageEnemy(r, o, b.amount, Element.Wrath, true, cb.EnemyHeight(o) * .6f);
+                    // 29차: 같은 순간 여러 폭발에 닿으면 가장 큰 것 하나만 (먼저 맞은 것보다 크면 그 차이만 더)
+                    WrathMark mark = c.EnemyState<WrathMark>(o);
+                    float amount = b.amount;
+                    if (now - mark.hitAt < Moment) { amount = Mathf.Max(0, b.amount - mark.hitTaken); mark.hitTaken = Mathf.Max(mark.hitTaken, b.amount); }
+                    else { mark.hitAt = now; mark.hitTaken = b.amount; }
+                    if (amount > 0) cb.DamageEnemy(r, o, amount, Element.Wrath, true, cb.EnemyHeight(o) * .6f);
                     if (o.hp <= 0 || o == b.src) continue;
                     // 연쇄 도화선: 다른 화상 적에 닿으면 그 적도 터짐
                     if (burning && chain > 0) { chain--; Explode(c, o, false, 0); continue; }
@@ -252,7 +271,7 @@ namespace TOD
                 Enemy e = hit.enemy;
                 int stacks = Stacks(c, e);
                 if (stacks <= 0 || e.burnTime <= 0) return;
-                // 8개 불기둥: 화상 values[7]겹 이상이면 기둥 + 둘레 화상 적 모두 터짐
+                // 8개 불기둥: 화상 values[7]겹 이상이면 기둥 + 둘레 화상 적 모두 터짐 (둘레 적은 한 번씩만, 29차)
                 if (c.Power && stacks >= c.Value(7, 5))
                 {
                     WrathRun run = c.RunState<WrathRun>();
@@ -260,7 +279,7 @@ namespace TOD
                     float radius = Radius(c);
                     run.pillars.Add(new WrathPillar { src = e, x = e.x, y = e.y, damage = stacks * PerStack(c), radius = radius, interval = c.Value(8, .5f) / hits, next = 0, left = hits });
                     Show(c, "pillar", e.x, e.y, c.Value(8, .5f) + .35f, radius).seed = c.r.random() * 100;
-                    foreach (Enemy o in c.r.enemies.Where(o => o != e && Distance(o, e) <= radius * 1.5f + o.radius).ToList()) Explode(c, o, false, 0);
+                    foreach (Enemy o in c.r.enemies.Where(o => o != e && Distance(o, e) <= radius * 1.5f + o.radius).ToList()) Explode(c, o, false, 0, true);
                 }
                 Explode(c, e, hit.bound, Mathf.RoundToInt(c.Arg("chainFuse")));
             }
@@ -331,6 +350,7 @@ namespace TOD
             {
                 RunState r = c.r;
                 WrathRun run = c.RunState<WrathRun>();
+                run.clock += dt;
                 run.phoenixLeft = Mathf.Max(0, run.phoenixLeft - dt);
                 run.gloveWindow += dt;
                 if (run.gloveWindow >= 1) { run.gloveWindow = 0; run.gloveHealed = 0; }

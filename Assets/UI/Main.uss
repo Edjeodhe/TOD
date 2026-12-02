@@ -171,14 +171,20 @@ Button:disabled { opacity: 0.5; }
 .hud-shards .hud-chip-icon { background-image: url("project://database/Assets/sprites/icon_shard.png"); }
 
 /* 화면 위 가운데 줄: 생존 타이머 또는 보스 HUD(위) → 라운드 띠(그 아래, top 146). */
-.banner { position: absolute; top: 146px; left: 0; right: 0; align-items: center; }
+.banner {
+    position: absolute; top: 146px; left: 0; right: 0; align-items: center;
+    transition-property: opacity, translate; transition-duration: 0.25s, 0.25s; transition-timing-function: ease-out, ease-out;
+}
+/* 29차: 나타날 때 살짝 내려오고, 끝날 때 .5초 동안 위로 옅어짐 (GameUI.Banner, BannerFade) */
+.banner.enter { opacity: 0; translate: 0 -12px; }
+.banner.fade { opacity: 0; translate: 0 -8px; transition-duration: 0.5s, 0.5s; transition-timing-function: ease-in-out, ease-in-out; }
+/* 29차: 띠마다 종이를 나눔 (Codex 4장, tools/bake_paper29.py). 층 이름 = 바느질 땀 리본(끝 제비꼬리) */
 .banner > Label {
-    padding: 12px 46px 14px 46px; color: #2e2120; font-size: 24px;
+    padding: 13px 58px 15px 58px; color: #2e2120; font-size: 24px;
     -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset");
-    background-image: url("project://database/Assets/UI/Paper/button.png");
-    -unity-slice-left: 64; -unity-slice-right: 64; -unity-slice-top: 44; -unity-slice-bottom: 44;
-    -unity-slice-scale: 0.5px;
-    -unity-background-image-tint-color: #ecdcbc;
+    background-image: url("project://database/Assets/UI/Paper/strip_place.png");
+    -unity-slice-left: 80; -unity-slice-right: 80; -unity-slice-top: 45; -unity-slice-bottom: 45;
+    -unity-slice-scale: 0.36px;
 }
 .round-timer { position: absolute; top: 14px; left: 0; right: 0; align-items: center; }
 .round-timer > Label {
@@ -191,13 +197,14 @@ Button:disabled { opacity: 0.5; }
 }
 .round-timer.urgent > Label { color: #ff8f8f; -unity-background-image-tint-color: #ffb4b4; }
 .hint-bar { position: absolute; bottom: 100px; left: 0; right: 0; align-items: center; }
+/* 29차: 힌트 = 줄자 천 (양 끝 놋쇠 캡) */
 .hint-bar > Label {
-    padding: 12px 40px 14px 40px; color: #2e2120; font-size: 24px;
+    padding: 13px 44px 15px 44px; color: #2e2120; font-size: 24px;
     -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset");
-    background-image: url("project://database/Assets/UI/Paper/button.png");
-    -unity-slice-left: 64; -unity-slice-right: 64; -unity-slice-top: 44; -unity-slice-bottom: 44;
-    -unity-slice-scale: 0.5px;
-    -unity-background-image-tint-color: #ecdcbc;
+    background-image: url("project://database/Assets/UI/Paper/strip_tape.png");
+    -unity-slice-left: 60; -unity-slice-right: 60; -unity-slice-top: 38; -unity-slice-bottom: 38;
+    -unity-slice-scale: 0.37px;
+    -unity-background-image-tint-color: #e6dccb;   /* 노란 줄자를 조금 바래게 */
 }
 .choice .piece-icon { width: 40px; height: 40px; margin-bottom: 8px; }
 
@@ -523,13 +530,21 @@ Button:disabled { opacity: 0.5; }
 .dialog-title { font-size: 45px; color: #1f1416; -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset"); }
 .dialog-text { color: #4e3b31; margin-top: 10px; }
 .notice { position: absolute; bottom: 58px; left: 0; right: 0; align-items: center; }
+/* 29차: 아래 알림 = 시침핀 꽂힌 찢긴 쪽지 */
 .notice > Label {
-    padding: 12px 40px 14px 40px; color: #2e2120;
+    padding: 14px 44px 16px 48px; color: #2a2a36;
     -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset");
-    background-image: url("project://database/Assets/UI/Paper/button.png");
-    -unity-slice-left: 64; -unity-slice-right: 64; -unity-slice-top: 44; -unity-slice-bottom: 44;
-    -unity-slice-scale: 0.5px;
-    -unity-background-image-tint-color: #ecdcbc;
+    background-image: url("project://database/Assets/UI/Paper/strip_note.png");
+    -unity-slice-left: 72; -unity-slice-right: 80; -unity-slice-top: 45; -unity-slice-bottom: 45;
+    -unity-slice-scale: 0.32px;
+}
+/* 29차: 탑에서 NPC 와 상호작용했을 때 알림 = 화면 위 가운데(보스 체력바 자리), 조금 크게 (GameUI.Say top) */
+.notice.top { bottom: auto; top: 72px; }   /* 보스 체력바 줄 높이, 위 층·라운드 꼬리표 아래 */
+.notice.top > Label {   /* 두루마리 (양 끝 말림) */
+    padding: 18px 66px 21px 66px; font-size: 28px; color: #2e2120;
+    background-image: url("project://database/Assets/UI/Paper/strip_scroll.png");
+    -unity-slice-left: 90; -unity-slice-right: 90; -unity-slice-top: 50; -unity-slice-bottom: 50;
+    -unity-slice-scale: 0.38px;
 }
 .room-flash { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; }
 .room-flash > VisualElement { width: 560px; height: 560px; -unity-background-scale-mode: scale-to-fit; background-image: url("project://database/Assets/vfx/stitch.png"); }
@@ -719,6 +734,9 @@ Button:disabled { opacity: 0.5; }
     font-size: 18px; color: #e6d6c0; -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset");
 }
 .knot-line > Label { -unity-text-outline-width: 1px; -unity-text-outline-color: #120a0d; }
+/* 29차: 아래 알림(쪽지)이 떠 있는 동안은 매듭 줄을 숨김 (쪽지 찢긴 끝 사이로 글씨가 비쳤음, GameUI.Say) */
+.knot-line { transition-property: opacity; transition-duration: 0.15s; }
+.knot-line.under-notice { opacity: 0; transition-duration: 0s; }   /* 숨길 땐 바로, 돌아올 땐 .15초 */
 .knot-icon { width: 28px; height: 28px; margin-right: 6px; background-image: url("project://database/Assets/sprites/icon_knot.png"); -unity-background-scale-mode: scale-to-fit; }
 .knot-sep { margin-left: 16px; }
 .knot-count { margin-left: 6px; color: #d6b06e; }

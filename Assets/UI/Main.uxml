@@ -526,11 +526,11 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <!-- 15차: 세트 해금 알림 (세트 색 종이 띠 + 이름 + 반짝임, 클릭하면 넘김). GameUI.Outgame.cs, Outgame.uss -->
+        <!-- 15차: 세트 해금 알림 (세트 색 종이 띠 + 이름 + 반짝임, 클릭하면 넘김). GameUI.Outgame.cs, Outgame.uss. 29차: 흰 빛줄기 빼고 unlock-deco 에 죄종 무늬 (GameUI.UnlockPaper.cs) -->
         <ui:VisualElement name="unlock-notice" class="unlock-notice hidden">
             <ui:VisualElement name="unlock-flash" class="unlock-flash" picking-mode="Ignore" />
             <ui:VisualElement name="unlock-ribbon" class="unlock-ribbon" picking-mode="Ignore">
-                <ui:VisualElement class="unlock-shine-clip" picking-mode="Ignore"><ui:VisualElement name="unlock-shine" class="unlock-shine" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="unlock-deco" class="unlock-deco" picking-mode="Ignore" />
                 <ui:Label text="새 세트가 열렸습니다" class="unlock-eyebrow" picking-mode="Ignore" />
                 <ui:Label name="unlock-name" class="unlock-name" picking-mode="Ignore" />
                 <ui:Label name="unlock-text" class="unlock-text" picking-mode="Ignore" />

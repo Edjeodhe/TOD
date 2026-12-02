@@ -53,6 +53,7 @@ namespace TOD.Tests
             r.gearStats = g;
             r.roundLength = 9999;
             r.gold = gold;
+            r.damage = 20;   // 29차: 동전 피해 = 실 피해 × 몫 (셈하기 쉬운 값)
             r.yarn = 10;
             r.player.x = 500; r.player.y = 350;
             return r;
@@ -74,58 +75,74 @@ namespace TOD.Tests
             for (float t = 0; t < seconds; t += 1 / 60f) combat.Update(r, 1 / 60f, new CombatInput());
         }
 
+        float V(int tier, int i) => db.Set("greed").tiers[tier - 1].values[i];
+
+        // 29차: 금화 values[1] 개마다 동전 1개 (250/200/175/150)
         [Test]
         public void CoinsPerTierFollowGold()
         {
-            int[] expected = { 2, 3, 4, 5 };   // 금화 100 × 2/3/4/5%
             for (int tier = 1; tier <= 4; tier++)
             {
-                RunState r = Run(tier, 100);
+                int gold = Mathf.RoundToInt(V(tier, 1)) * tier;   // 동전 tier 개 (상한 2/3/4/5 보다 적거나 같음)
+                RunState r = Run(tier, gold);
                 Enemy e = Add(r, 700, 350);
                 Throw(r, e);
-                Assert.AreEqual(expected[tier - 1], combat.GreedOf(r).launched, $"{tier}단계 동전 수");
-                Assert.AreEqual(100, r.gold, "금화는 쓰지 않음");
+                Assert.AreEqual(tier, combat.GreedOf(r).launched, $"{tier}단계 동전 수");
+                Assert.AreEqual(gold, r.gold, "금화는 쓰지 않음");
             }
         }
 
         [Test]
         public void ThrowCapPerTier()
         {
-            int[] cap = { 8, 10, 12, 16 };
+            int[] cap = { 2, 3, 4, 5 };
             for (int tier = 1; tier <= 4; tier++)
             {
                 RunState r = Run(tier, 100000);
                 Throw(r, Add(r, 700, 350));
                 Assert.AreEqual(cap[tier - 1], combat.GreedOf(r).launched, $"{tier}단계 던질 때 상한");
             }
-            RunState v = Run(1, 1000, "endlessVault");
+            RunState v = Run(1, 100000, "endlessVault");
             Throw(v, Add(v, 700, 350));
-            Assert.AreEqual(20 + 5, combat.GreedOf(v).launched, "끝없는 금고: 상한 없음 + 200개마다 +1");
+            Assert.AreEqual(2 + 3, combat.GreedOf(v).launched, "끝없는 금고: 던질 때 상한 +3");
         }
 
+        // 29차: 동전 하나 = 실 피해 × 몫 × (1 + 금화 보너스), 보너스는 금화 2000 에서 최대(.5/.7/.9/1.1)에 닿고 멈춤
         [Test]
-        public void CoinDamageIsBasePlusGold()
+        public void CoinDamageFollowsThreadDamageAndCappedGold()
         {
-            float[] expected = { 4, 6, 8, 10 };   // 기본 2/3/4/5 + 금화 100 × 2/3/4/5%
             for (int tier = 1; tier <= 4; tier++)
             {
-                RunState r = Run(tier, 100);
+                float share = V(tier, 2), full = V(tier, 3), cap = V(tier, 7);
+                RunState r = Run(tier, 1000);
                 Enemy e = Add(r, 700, 350);
-                Assert.AreEqual(expected[tier - 1], combat.GreedCoinDamage(r, e), 1e-3f, $"{tier}단계 동전 피해");
-                Throw(r, e);
-                Run(r, 1.5f);
-                int coins = combat.GreedOf(r).launched;
-                Assert.AreEqual(expected[tier - 1] * coins, e.maxHp - e.hp, 1e-3f, $"{tier}단계 동전 {coins}개가 모두 맞음");
+                float expected = 20 * share * (1 + cap * 1000 / full);
+                Assert.AreEqual(expected, combat.GreedCoinDamage(r, e), 1e-3f, $"{tier}단계 동전 피해 (금화 1000 = 보너스 절반)");
+                r.gold = (int)full;
+                float max = combat.GreedCoinDamage(r, e);
+                Assert.AreEqual(20 * share * (1 + cap), max, 1e-3f, $"{tier}단계 금화 {full} 에서 보너스 최대");
+                r.gold = 100000;
+                Assert.AreEqual(max, combat.GreedCoinDamage(r, e), 1e-3f, $"{tier}단계 금화가 더 많아도 그대로");
+                r.damage = 40;
+                Assert.AreEqual(max * 2, combat.GreedCoinDamage(r, e), 1e-3f, $"{tier}단계 실 피해를 따라감");
+
+                RunState h = Run(tier, 1000);
+                Enemy f = Add(h, 700, 350);
+                Throw(h, f);
+                Run(h, 1.5f);
+                int coins = combat.GreedOf(h).launched;
+                Assert.Greater(coins, 0);
+                Assert.AreEqual(Combat.Round(expected) * coins, f.maxHp - f.hp, 1e-3f, $"{tier}단계 동전 {coins}개가 모두 맞음");
             }
         }
 
         [Test]
         public void CoinsBounceByTierHits()
         {
-            // 동전 1개 (금화 34 × 3% = 1.02), 적 3마리가 줄지어
+            // 동전 1개, 적 3마리가 줄지어
             for (int tier = 1; tier <= 3; tier++)
             {
-                RunState r = Run(tier, tier == 1 ? 50 : tier == 2 ? 34 : 25);   // 각 단계 동전 1개
+                RunState r = Run(tier, Mathf.RoundToInt(V(tier, 1)));   // 각 단계 동전 1개
                 Enemy a = Add(r, 640, 350), b = Add(r, 720, 350), c = Add(r, 800, 350);
                 Throw(r, a);
                 Assert.AreEqual(1, combat.GreedOf(r).launched, $"{tier}단계 동전 1개");
@@ -139,7 +156,7 @@ namespace TOD.Tests
         [Test]
         public void GoldRainAtThirtyHits()
         {
-            RunState r = Run(4, 20);   // 금화 20 × 5% = 동전 1개
+            RunState r = Run(4, Mathf.RoundToInt(V(4, 1)));   // 동전 1개
             Enemy e = Add(r, 700, 350);
             Combat.GreedState s = combat.GreedOf(r);
             s.rainCounter = 29;
@@ -149,7 +166,7 @@ namespace TOD.Tests
             Assert.AreEqual(1 + 12, s.hits, "금화 비 동전 12개가 모두 1타");
             Assert.AreEqual(0, s.rainCounter, "금화 비 동전은 셈에서 뺌");
 
-            RunState low = Run(3, 20);
+            RunState low = Run(3, Mathf.RoundToInt(V(3, 1)));
             Enemy f = Add(low, 700, 350);
             combat.GreedOf(low).rainCounter = 100;
             Throw(low, f);
@@ -169,7 +186,7 @@ namespace TOD.Tests
             }
         }
 
-        // 세트 없이 특성 조각만: 구리 동전 지갑은 1단계 동전(2 + 금화 × 2%, 1타)을 던질 때 하나
+        // 세트 없이 특성 조각만: 구리 동전 지갑은 1단계 동전(실 피해 × 25%, 1타)을 던질 때 하나
         [Test]
         public void TraitWorksWithoutSet()
         {
@@ -178,7 +195,7 @@ namespace TOD.Tests
             Throw(r, e);
             Assert.AreEqual(1, combat.GreedOf(r).launched, "특성만으로 동전 +1");
             Run(r, 1.5f);
-            Assert.AreEqual(2, e.maxHp - e.hp, 1e-3f, "1단계 동전 피해");
+            Assert.AreEqual(Combat.Round(20 * V(1, 2)), e.maxHp - e.hp, 1e-3f, "1단계 동전 피해");
             Combat.SinCtx c = combat.SinContext(r, Element.Greed);
             Assert.AreEqual(1f, c.sin.GoldScale(c), 1e-4f, "세트가 없으면 금화 획득 그대로");
 
@@ -190,25 +207,37 @@ namespace TOD.Tests
         [Test]
         public void DamageTraits()
         {
-            RunState r = Run(1, 100, "weightedCoin", "brassButton", "coinString");
+            // 금화 0 이면 금화 보너스 없음 → 동전 = 20 × 25% = 5
+            RunState r = Run(1, 0, "weightedCoin", "brassButton", "coinString");
             Enemy e = Add(r, 700, 350);
-            Assert.AreEqual(4 * (1 + .15f + .10f), combat.GreedCoinDamage(r, e), 1e-3f, "무게 추 +15%, 동전 꿰미 100/50 × 5%");
+            Assert.AreEqual(5 * (1 + .15f), combat.GreedCoinDamage(r, e), 1e-3f, "무게 추 +15%");
             e.elite = true;
-            Assert.AreEqual(4 * (1 + .15f + .10f + .20f), combat.GreedCoinDamage(r, e), 1e-3f, "놋쇠 단추: 정예 +20%");
+            Assert.AreEqual(5 * (1 + .15f + .20f), combat.GreedCoinDamage(r, e), 1e-3f, "놋쇠 단추: 정예 +20%");
+            e.elite = false;
+            float gb(int gold) => V(1, 7) * Mathf.Min(1, gold / V(1, 3));
+            r.gold = 300;
+            Assert.AreEqual(5 * (1 + gb(300)) * (1 + .15f + .15f), combat.GreedCoinDamage(r, e), 1e-3f, "동전 꿰미: 금화 100개마다 +5%");
+            r.gold = 100000;
+            Assert.AreEqual(5 * (1 + gb(100000)) * (1 + .15f + .5f), combat.GreedCoinDamage(r, e), 1e-3f, "동전 꿰미: 최대 +50%");
 
-            RunState t = Run(1, 100, "greedThread");
+            RunState t = Run(1, 0, "greedThread");
             Enemy f = Add(t, 700, 350);
             t.desire = t.maxDesire * .4f;
-            Assert.AreEqual(4, combat.GreedCoinDamage(t, f), 1e-3f);
+            Assert.AreEqual(5, combat.GreedCoinDamage(t, f), 1e-3f);
             t.desire = t.maxDesire * .6f;
-            Assert.AreEqual(4 * 1.4f, combat.GreedCoinDamage(t, f), 1e-3f, "탐욕의 실: 욕망 50% 이상 +40%");
+            Assert.AreEqual(5 * 1.4f, combat.GreedCoinDamage(t, f), 1e-3f, "탐욕의 실: 욕망 50% 이상 +40%");
+
+            // 끝없는 금고: 금화 보너스 상한 ×2 (금화 4000 에서 닿음)
+            RunState v = Run(1, 100000, "endlessVault");
+            Enemy g = Add(v, 700, 350);
+            Assert.AreEqual(5 * (1 + V(1, 7) * 2), combat.GreedCoinDamage(v, g), 1e-3f, "끝없는 금고: 보너스 상한 2배");
         }
 
         [Test]
         public void PierceAndArrowhead()
         {
             // 날 선 테두리: 1단계(1타)여도 맞힌 뒤 1명 더 꿰뚫음
-            RunState r = Run(1, 50, "sharpRim");
+            RunState r = Run(1, 250, "sharpRim");
             Enemy a = Add(r, 620, 350), b = Add(r, 700, 350), c = Add(r, 1000, 350);
             Throw(r, a);
             Run(r, 2);
@@ -216,18 +245,18 @@ namespace TOD.Tests
             Assert.AreEqual(c.maxHp, c.hp, "관통은 1명까지");
 
             // 금 화살촉: 곧게 끝없이 꿰뚫고 피해 -30%
-            RunState s = Run(1, 50, "goldArrowhead");
+            RunState s = Run(1, 250, "goldArrowhead");
             Enemy x = Add(s, 620, 350), y = Add(s, 720, 350), z = Add(s, 820, 350);
             Throw(s, x);
             Run(s, 2);
-            float each = (2 + 50 * .02f) * .7f;
+            float each = 20 * V(1, 2) * (1 + V(1, 7) * 250 / V(1, 3)) * .7f;
             foreach (Enemy e in new[] { x, y, z }) Assert.AreEqual(Combat.Round(each), e.maxHp - e.hp, 1e-3f, "화살촉 관통");
         }
 
         [Test]
         public void HaloAndMidasOnCoinKill()
         {
-            RunState r = Run(1, 50, "goldenHalo");
+            RunState r = Run(1, 250, "goldenHalo");
             Enemy a = Add(r, 700, 350, 1);
             int gold = (int)a.type.gold;
             Throw(r, a);
@@ -235,7 +264,7 @@ namespace TOD.Tests
             Assert.IsTrue(a.killed);
             Assert.AreEqual(gold * 2, r.drops.Sum(d => d.gold), "황금 후광: 동전으로 쓰러진 적 금화 2배");
 
-            RunState m = Run(1, 50, "midasNeedle");
+            RunState m = Run(1, 250, "midasNeedle");
             Enemy b = Add(m, 700, 350, 1);
             Add(m, 760, 350);
             Throw(m, b);

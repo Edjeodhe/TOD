@@ -71,12 +71,13 @@ namespace TOD
         public int slothStacks;
         public float sleepTime, charmTime;
         public float stunTime;               // 28차-frame 기절: 남은 시간 동안 움직이지도 공격하지도 않는다 (잠과 같지만 나태 겹·그림과 따로, 어느 죄종이든 씀)
+        public float dazeTime, dazeTaken;    // 29차 넋 놓음 (색욕 보스 매혹): 남은 시간 동안 움직이지도 공격하지도 않고, 받는 피해 +dazeTaken
         public bool pawned;
         public Element element;              // 16차: 층 속성 (그 층 몬스터는 모두 같은 속성)
         public bool IsBoss => type.id == "boss";
         public BossBrain brain;              // 23차-boss7: 칠죄종 보스의 패턴, 2페이즈 (CombatBoss.cs). 공용 보스, 일반 몬스터는 null
         public bool killed;                  // 처치 처리를 이미 했는지 (풀에서 꺼낼 때 ClearStatus 가 지운다)
-        public void ClearStatus() { burnDps = burnTime = slow = slowTime = curse = curseTime = poisonDps = poisonTime = dotTick = dotPending = sleepTime = charmTime = stunTime = 0; poisonStacks = slothStacks = 0; pawned = false; killed = false; System.Array.Clear(sinState, 0, sinState.Length); }
+        public void ClearStatus() { burnDps = burnTime = slow = slowTime = curse = curseTime = poisonDps = poisonTime = dotTick = dotPending = sleepTime = charmTime = stunTime = dazeTime = dazeTaken = 0; poisonStacks = slothStacks = 0; pawned = false; killed = false; System.Array.Clear(sinState, 0, sinState.Length); }
         public readonly object[] sinState = new object[SinSlots.Count];   // 28차-frame: 죄종 파일마다 이 적에게 붙이는 제 상태 (Combat.SinSet.EnemyState, 풀에서 꺼낼 때 비움)
     }
 

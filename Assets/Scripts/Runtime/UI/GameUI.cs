@@ -114,17 +114,26 @@ namespace TOD
 
         // ---------------------------------------------------------------- notices
 
-        public void Say(string message)
+        // top = 29차: 화면 위 가운데(보스 체력바 자리)에 조금 크게 (탑에서 NPC 와 상호작용했을 때, Main.uss .notice.top). 아니면 원래대로 화면 아래
+        public void Say(string message, bool top = false)
         {
             noticeText.text = message;
+            notice.EnableInClassList("top", top);
             Show(notice, true);
+            hud?.Q(className: "knot-line")?.EnableInClassList("under-notice", !top);   // 29차: 아래 알림 뒤로 매듭 줄 글씨가 비쳐서 그동안 숨김
             noticeUntil = Now + 2.6f;
         }
+
+        // 29차: 띠는 살짝 내려오며 나타났다가, 끝나기 BannerFade 초 전부터 부드럽게 사라짐 (Main.uss .banner.enter / .fade)
+        public const float BannerFade = .5f;
 
         public void Banner(string message, float duration)
         {
             bannerText.text = message;
+            banner.RemoveFromClassList("fade");
+            banner.AddToClassList("enter");
             Show(banner, true);
+            banner.schedule.Execute(() => banner.RemoveFromClassList("enter")).StartingIn(30);
             bannerUntil = Now + duration;
         }
 
@@ -156,8 +165,13 @@ namespace TOD
             TickInventory();
             TickMoira();   // 19차 모이라 카드 (GameUI.Moira.cs)
             TickFate();    // 20차 운명 읽기 연출 (GameUI.Fate.cs)
-            if (Now >= noticeUntil) Show(notice, false);
+            if (Now >= noticeUntil && !notice.ClassListContains("hidden"))
+            {
+                Show(notice, false);
+                hud?.Q(className: "knot-line")?.RemoveFromClassList("under-notice");
+            }
             if (Now >= bannerUntil) Show(banner, false);
+            else if (Now >= bannerUntil - BannerFade) banner.AddToClassList("fade");
             if (Now >= flashUntil) Show(roomFlash, false);
             else
             {

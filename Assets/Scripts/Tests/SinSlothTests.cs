@@ -99,18 +99,20 @@ namespace TOD.Tests
             RunState r = Run(1);
             Enemy e = Add(r, 700);
             Strand s = Stick(r, e);
+            // 29차: 값은 씬 단계 표에서 (2개 1초 +40% · 최대 +150%, 8개 최대 +500%)
+            float[] t1 = db.Set("sloth").tiers[0].values, t4 = db.Set("sloth").tiers[3].values;
             Step(r, 1);
-            Assert.AreEqual(.15f, Sloth.Weight(Ctx(r), s), .02f, "2개: 1초에 +15%");
+            Assert.AreEqual(t1[0], Sloth.Weight(Ctx(r), s), .02f, "2개: 1초에 values[0]");
             Assert.IsFalse(Sloth.Ripe(Ctx(r), s));
-            Step(r, 4);
-            Assert.AreEqual(.60f, Sloth.Weight(Ctx(r), s), 1e-3f, "최대 +60%");
+            Step(r, Mathf.Ceil(t1[1] / t1[0]) + 1);
+            Assert.AreEqual(t1[1], Sloth.Weight(Ctx(r), s), 1e-3f, "최대 values[1]");
             Assert.IsTrue(Sloth.Ripe(Ctx(r), s), "다 묵힘");
 
             r = Run(4);
             e = Add(r, 700);
             s = Stick(r, e);
-            Step(r, 8);
-            Assert.AreEqual(2f, Sloth.Weight(Ctx(r), s), 1e-3f, "8개: 최대 +200%");
+            Step(r, Mathf.Ceil(t4[1] / t4[0]) + 2);
+            Assert.AreEqual(t4[1], Sloth.Weight(Ctx(r), s), 1e-3f, "8개: 최대 values[1]");
         }
 
         [Test]
@@ -120,9 +122,10 @@ namespace TOD.Tests
             Enemy e = Add(r, 700);
             Strand s = Ripe(r, e);
             var hit = new Combat.PullHit { enemy = e, count = 1, direct = 1, strands = new List<Strand> { s } };
-            Assert.AreEqual(3f, combat.SinPullMultiplier(r, null, e, hit), 1e-3f, "다 묵힌 바늘 하나 = ×(1 + 200%)");
+            float max = db.Set("sloth").tiers[3].values[1];
+            Assert.AreEqual(1 + max, combat.SinPullMultiplier(r, null, e, hit), 1e-3f, "다 묵힌 바늘 하나 = ×(1 + 최대)");
             hit.count = 2;   // 다른 실이 하나 더 지나갔으면 그 몫은 그대로
-            Assert.AreEqual(2f, combat.SinPullMultiplier(r, null, e, hit), 1e-3f);
+            Assert.AreEqual(1 + max / 2, combat.SinPullMultiplier(r, null, e, hit), 1e-3f);
         }
 
         [Test]
@@ -268,7 +271,7 @@ namespace TOD.Tests
             Strand s = Stick(r, e);
             e.sleepTime = 5;
             Step(r, 1);
-            Assert.AreEqual(.15f * c.Arg("dreamWeb"), Sloth.Weight(c, s), .03f, "꿈 거미줄: 잠든 적 바늘은 2배 빨리");
+            Assert.AreEqual(db.Set("sloth").tiers[0].values[0] * c.Arg("dreamWeb"), Sloth.Weight(c, s), .03f, "꿈 거미줄: 잠든 적 바늘은 2배 빨리");
 
             // 꿈 사냥꾼: 잠든 적을 처치하면 새 바늘이 다 묵힌 채
             r.strands.Clear();

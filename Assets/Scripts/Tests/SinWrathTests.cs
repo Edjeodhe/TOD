@@ -106,7 +106,7 @@ namespace TOD.Tests
             }
         }
 
-        // 남은 화상 × 배율이 hits 번 (0.15초 간격) 터진다
+        // 남은 화상 × 배율이 hits 번 (0.15초 간격) 터진다. 29차: 두 번째 × values[10], 세 번째부터 × values[11]
         [Test]
         public void ExplosionScalesAndRepeatsPerTier()
         {
@@ -116,7 +116,9 @@ namespace TOD.Tests
                 RunState r = Run(tier);
                 Enemy a = Add(r, 700, 350);
                 Stick(r, a, 3);
-                float amount = Combat.Round(3 * t.values[0] * Combat.WrathBurnTime * t.values[1]);
+                float amount = 3 * t.values[0] * Combat.WrathBurnTime * t.values[1];
+                float total = 0;
+                for (int k = 0; k < t.hits; k++) total += Combat.Round(amount * (k == 0 ? 1 : k == 1 ? t.values[10] : t.values[11]));
                 Blow(r, a);
                 Assert.AreEqual(0, Stacks(a), "터지면 화상이 비워짐");
                 Assert.AreEqual(0f, a.burnTime);
@@ -125,7 +127,7 @@ namespace TOD.Tests
                 Tick(r, .6f);
                 Assert.AreEqual(t.hits, Count(r, "burst"), $"{tier}단계 연속 폭발 수");
                 Assert.AreEqual(t.hits, (int)t.values[3], "hits = values[3]");
-                Assert.AreEqual(a.maxHp - amount * t.hits, a.hp, 1e-3f, $"{tier}단계 폭발 = 남은 화상 × {t.values[1]} × {t.hits}번");
+                Assert.AreEqual(a.maxHp - total, a.hp, 1e-3f, $"{tier}단계 폭발 = 남은 화상 × {t.values[1]}, {t.hits}번 (뒤로 갈수록 줄어듦)");
             }
         }
 
@@ -165,7 +167,7 @@ namespace TOD.Tests
             Assert.AreEqual(Combat.Round(4 * t.values[0] * Combat.WrathBurnTime * t.values[1] * t.values[6]), Dealt(.2f), 1e-3f, "체력 30% 아래 × 1.5");
         }
 
-        // 8개 불기둥: 화상 5겹 이상을 당기면 5타 + 둘레 화상 적 터짐. 6개 단계에는 없음
+        // 8개 불기둥: 화상 values[7](4)겹 이상을 당기면 5타 + 둘레 화상 적 터짐(한 번씩만). 6개 단계에는 없음
         [Test]
         public void PillarOnlyAtEight()
         {
@@ -181,9 +183,9 @@ namespace TOD.Tests
             a = Add(r, 700, 350);
             Enemy side = Add(r, 790, 350);
             Stick(r, side, 2);
-            Stick(r, a, 4);
+            Stick(r, a, (int)t.values[7] - 1);
             Blow(r, a);
-            Assert.AreEqual(0, Count(r, "pillar"), "4겹: 불기둥 없음");
+            Assert.AreEqual(0, Count(r, "pillar"), "모자란 겹: 불기둥 없음");
             Tick(r, .8f);
 
             r = Run(4);
@@ -193,12 +195,31 @@ namespace TOD.Tests
             Stick(r, a, (int)t.values[7]);
             float before = a.hp;
             Blow(r, a);
-            Assert.AreEqual(1, Count(r, "pillar"), "5겹: 불기둥");
+            Assert.AreEqual(1, Count(r, "pillar"), "겹이 차면 불기둥");
             Assert.AreEqual(0, Stacks(side), "둘레 화상 적도 터짐");
             Tick(r, 1f);
             float pillar = Combat.Round(t.values[7] * t.values[0]) * t.values[9];
-            float blast = Combat.Round(t.values[7] * t.values[0] * Combat.WrathBurnTime * t.values[1]) * t.hits;
+            float a1 = t.values[7] * t.values[0] * Combat.WrathBurnTime * t.values[1];
+            float blast = Combat.Round(a1) + Combat.Round(a1 * t.values[10]) + Combat.Round(a1 * t.values[11]);
             Assert.LessOrEqual(a.hp, before - pillar - blast + 1e-3f, "불기둥 5타 + 연속 폭발");
+            Assert.AreEqual(t.hits + 1, Count(r, "burst"), "당긴 적은 연속 폭발, 둘레 적은 한 번만");
+        }
+
+        // 29차: 같은 순간 여러 폭발에 닿으면 가장 큰 것 하나만
+        [Test]
+        public void OverlappingBurstsHitOnce()
+        {
+            RunState r = Run(1);
+            Enemy a = Add(r, 700, 350), b = Add(r, 730, 350), mid = Add(r, 715, 380);
+            Stick(r, a, 4);
+            Stick(r, b, 2);
+            Blow(r, a);
+            Blow(r, b);
+            Tick(r, .5f);
+            SetTier t = wrath.tiers[0];
+            float big = Combat.Round(4 * t.values[0] * Combat.WrathBurnTime * t.values[1]);
+            Assert.AreEqual(big, mid.maxHp - mid.hp, 1e-3f, "둘 다 닿는 적은 큰 폭발 하나만");
+            Assert.AreEqual(big, b.maxHp - b.hp, 1e-3f, "터진 적도 같은 순간 남의 폭발과 겹치면 큰 것 하나");
         }
 
         // 실제 당기기: 박힌 바늘 → 우클릭 → 첫 폭발이 같은 프레임에

@@ -86,10 +86,10 @@ namespace TOD
             action?.Invoke();
         }
 
-        void NpcNotice(NpcTalkResult result)
+        void NpcNotice(NpcTalkResult result, bool top = false)   // top = 탑에서 만난 NPC: 화면 위 가운데 (29차)
         {
             NpcConfig c = NpcCfg;
-            if (!string.IsNullOrEmpty(result.notice)) ui.Say(result.notice);
+            if (!string.IsNullOrEmpty(result.notice)) ui.Say(result.notice, top);
             if (result.rewarded && c != null)
             {
                 string id = result.bad ? c.badSound : c.goodSound;
@@ -107,8 +107,8 @@ namespace TOD
             // 27차: 도박 제안이면 단추 = 받아들이기 (한 번 더 말 거는 것과 같음). E 로 닫으면 예전처럼 받지 않음
             if (result.offer && !string.IsNullOrEmpty(def.offerButton)) NpcTalk(def.kind, result.line, def.offerButton, TalkNpcRun);
             else NpcTalk(def.kind, result.line);
-            NpcNotice(result);
-            if (result.first) { Gear.Save(db, Profile); if (!string.IsNullOrEmpty(NpcCfg.metNotice)) ui.Say(string.Format(NpcCfg.metNotice, def.name)); }
+            NpcNotice(result, true);
+            if (result.first) { Gear.Save(db, Profile); if (!string.IsNullOrEmpty(NpcCfg.metNotice)) ui.Say(string.Format(NpcCfg.metNotice, def.name), true); }
         }
 
         // 재봉실 NPC 에게 E: 등반마다 한 번 무작위 템이나 다음 등반 축복

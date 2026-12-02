@@ -24,6 +24,7 @@ namespace TOD
         {
             unlockBox = root.Q("unlock-notice");
             unlockBox?.RegisterCallback<ClickEvent>(_ => NextUnlock());
+            InitUnlockPaper();   // 29차: 죄종 무늬 (GameUI.UnlockPaper.cs)
         }
 
         // ---------------------------------------------------------------- 해금 알림
@@ -62,6 +63,7 @@ namespace TOD
             string effect = SetTierText(set, 0, false);   // 28차-frame: 단계 표가 있으면 그 1단계 문구
             Text(unlockBox, "unlock-text", effect);
             foreach (Label spark in unlockBox.Query<Label>(className: "unlock-spark").ToList()) spark.style.color = Color.Lerp(set.color, Color.white, .5f);
+            SetUnlockPaper(set);
 
             // 처음 상태로 되돌린 뒤 다음 프레임에 show → USS 전환이 다시 돈다
             unlockBox.RemoveFromClassList("show");

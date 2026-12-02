@@ -1,10 +1,12 @@
 // 28차-lust: 색욕(LUXURIA) '매혹 반역'. 그리기는 View/Sin/Lust.cs.
 // 당기기로 맞힌 적이 확률(단계값)로 매혹된다(시간 단계값). 매혹된 적은 주인공을 치지 않고 가까운 다른 적에게 달려가
-// 원래 공격의 일부(AttackShare)로 단계 타수만큼 연속으로 친다. 6개부터 매혹이 풀릴 때 하트 4개가 터져 둘레 적을 매혹(하트 매혹은
+// 실 피해 × values[5](29차, 예전엔 그 적 원래 공격의 일부)로 단계 타수만큼 연속으로 친다. 6개부터 매혹이 풀릴 때 하트 4개가 터져 둘레 적을 매혹(하트 매혹은
 // 시간 절반, 풀릴 때 다시 터지지 않음 = 끝없는 사슬 막음). 풀리면 다시 적.
 // 8개 '사랑의 행렬': 매혹된 적이 3명 이상이면 하트 고리로 이어지고 고리를 지나는 적이 RingTick 마다 맞는다. 매혹된 적이 죽으면 하트 폭죽 5번.
 // 적 AI 는 고치지 않는다: 매혹된 동안 이 파일의 Update 가 그 적의 action 을 Rest 로 붙잡아(공용 UpdateEnemy 는 Rest 동안 움직이지도
-// 치지도 않음) 이동·공격을 대신한다. 잠·기절(sleepTime · stunTime) 중에는 대신하지도 않는다. 보스는 매혹되지 않는다.
+// 치지도 않음) 이동·공격을 대신한다. 잠·기절(sleepTime · stunTime) 중에는 대신하지도 않는다.
+// 29차 보스: 위처럼 매혹되지는 않고, 당기기마다 하트 겹이 쌓여 values[6] 겹이면 반드시 '넋 놓음'(공용 Enemy.dazeTime: values[7] 초 멈춤,
+// 받는 피해 +values[8]). 넋 놓은 동안 · 2페이즈 전환 중에는 겹이 안 쌓인다. 그림 = 머리 위 큰 하트 왕관 + 화면 분홍 테두리.
 // 세트 없이 특성 조각만 달면: 당기기 매혹 확률은 세트 값 0 + 분홍 리본(+%p)뿐이고, 매혹 시간·타수는 1단계 값(3초 · 1타).
 // 매혹을 '주는' 특성(춤추는 무용 신 · 사랑의 화살 · 꽃가루 바람 · 분홍 리본)이 그대로 동작하고 '바꾸는' 특성은 거기에 붙는다.
 // 하트 터짐(6개)과 사랑의 행렬(8개)은 세트가 켜져야.
@@ -42,7 +44,7 @@ namespace TOD
             public bool slaveTaken;
             public int dashId;
             public float lastFreeze = -9;
-            public int charms, strikes, ringHits, fireworkBursts, threadHits;   // 이번 등반 합계 (테스트 · 개발)
+            public int charms, strikes, ringHits, fireworkBursts, threadHits, bossCharms;   // 이번 등반 합계 (테스트 · 개발)
         }
 
         // 적 하나의 색욕 상태
@@ -61,6 +63,9 @@ namespace TOD
             public float ringTick, threadTick; // 고리 · 붉은 실에 맞은 뒤 쉬는 시간
             public float lastHp = -1;          // 얽힌 연인의 실
             public bool held;                  // 이 파일이 AI 를 붙잡고 있음
+            public int hearts;                 // 29차 보스 하트 겹 (당기기 1, 결박 당기기 2. values[6] 만큼 차면 넋 놓음 확정, 0 으로)
+            public float dazeMax;              // 29차 이번 넋 놓음 처음 시간 (그림: 남은 시간 고리)
+            public float heartPop;             // 29차 하트 겹이 방금 늘었음 (그림: 겹 하트가 톡 튐, 초)
         }
 
         // ---------------------------------------------------------------- 테스트 · 개발용 창
@@ -76,13 +81,28 @@ namespace TOD
             SinCtx c = SinContext(r, Element.Lust);
             if (c != null) LustSin.Charm(c, e, time > 0 ? time : LustSin.Duration(c), false);
         }
+        // 29차: 넋 놓은 보스가 있으면 화면 분홍 테두리 세기 0~1 (들어올 때 · 풀릴 때 .3초 동안 부드럽게). PostFX _TOD_Love
+        public float LustBossGlow(RunState r)
+        {
+            SinCtx c = r == null ? null : SinContext(r, Element.Lust);
+            if (c == null) return 0;
+            float k = 0;
+            foreach (Enemy e in r.enemies)
+            {
+                if (e.hp <= 0 || e.dazeTime <= 0) continue;
+                LustFoe f = c.EnemyStateOrNull<LustFoe>(e);
+                if (f == null || f.dazeMax <= 0) continue;
+                k = Mathf.Max(k, Mathf.Clamp01(Mathf.Min(e.dazeTime, f.dazeMax - e.dazeTime + .05f) / .3f));
+            }
+            return k;
+        }
         public float LustChance(RunState r, Enemy e, bool bound = false) { SinCtx c = SinContext(r, Element.Lust); return c == null ? 0 : LustSin.Chance(c, e, bound); }
 
         sealed class LustSin : SinSet
         {
             public override Element Element => Element.Lust;
 
-            const float AttackShare = .5f;              // 매혹된 적 한 타 = 그 적 원래 공격 × .5
+            const float AttackShare = .5f;              // 매혹된 적 한 타 = 실 피해 × values[5] (29차). 값이 없을 때만 이 몫
             const float ChaseScale = 1.35f;             // 다른 적에게 달려가는 속도 (그 적 이동 속도의)
             const float SeekRange = 650;                // 칠 적을 찾는 거리
             const float ReachPad = 12;                  // 칠 거리 = 두 반지름 + 이만큼
@@ -182,11 +202,12 @@ namespace TOD
                 s.slaveTaken = false;
             }
 
-            // 당기기로 맞힌 적: 확률로 매혹 (사랑의 화살 = 결박 당기기는 반드시, 꽃가루 표식 = 반드시)
+            // 당기기로 맞힌 적: 확률로 매혹 (사랑의 화살 = 결박 당기기는 반드시, 꽃가루 표식 = 반드시). 보스는 하트 겹
             public override void OnPullHit(SinCtx c, PullHit hit)
             {
                 Enemy e = hit.enemy;
                 if (e.hp <= 0 || e.killed || Charmed(c, e)) return;
+                if (e.IsBoss || e.brain != null) { BossHeart(c, e, hit.bound); return; }
                 float p = Chance(c, e, hit.bound);
                 if (p <= 0 || c.r.random() >= p) return;
                 LustFoe f = c.EnemyStateOrNull<LustFoe>(e);
@@ -194,11 +215,35 @@ namespace TOD
                 Charm(c, e, Duration(c), false);
             }
 
+            // 29차 보스 매혹: 당기기마다 하트 겹 (결박 2). values[6] 만큼 차면 반드시 넋 놓음 — values[7] 초 동안 멈추고 받는 피해 +values[8].
+            // 넋 놓은 동안 · 2페이즈 전환 중에는 겹이 안 쌓인다. 세트가 켜졌을 때만 (특성 조각만으로는 안 됨)
+            public static int BossHeartsNeeded(SinCtx c) => c.On ? Mathf.RoundToInt(c.Value(6)) : 0;
+
+            static void BossHeart(SinCtx c, Enemy e, bool bound)
+            {
+                int need = BossHeartsNeeded(c);
+                if (need <= 0 || e.dazeTime > 0 || (e.brain != null && e.brain.Shielded)) return;
+                LustFoe f = c.EnemyState<LustFoe>(e);
+                f.hearts += bound ? 2 : 1;
+                f.heartPop = .3f;
+                if (f.hearts < need) return;
+                f.hearts = 0;
+                float time = c.Value(7, 2) + c.Arg("perfumeButton");
+                if (!c.combat.Daze(c.r, e, time, c.Value(8, .25f))) return;
+                f.dazeMax = time;
+                S(c).bossCharms++;
+                e.flash = Mathf.Max(e.flash, c.combat.F.stickFlash);
+                Fx fx = Emit(c, "bossCharm", e.x, e.y, 1.1f, c.combat.EnemyHeight(e));
+                fx.seed = c.r.random(); fx.pop = c.tier; fx.follow = e;
+            }
+
+            public static bool Dazed(Enemy e) => e != null && e.hp > 0 && e.dazeTime > 0;
+
             // 하트 핀: 매혹된 적이 받는 피해 + / 유혹의 노래: 매혹된 적이 n명 이상이면 내 피해 +
             public override float PullScale(SinCtx c, PullHit hit)
             {
                 float k = 1;
-                if (c.Has("heartPin") && Charmed(c, hit.enemy)) k *= 1 + c.Arg("heartPin");
+                if (c.Has("heartPin") && (Charmed(c, hit.enemy) || Dazed(hit.enemy))) k *= 1 + c.Arg("heartPin");
                 if (c.Has("temptingSong") && CharmedCount(c) >= c.Arg("temptingSong")) k *= 1 + c.Arg("temptingSong", 1);
                 return k;
             }
@@ -253,6 +298,7 @@ namespace TOD
                     f.ringTick = Mathf.Max(0, f.ringTick - dt);
                     f.threadTick = Mathf.Max(0, f.threadTick - dt);
                     f.mark = Mathf.Max(0, f.mark - dt);
+                    f.heartPop = Mathf.Max(0, f.heartPop - dt);
                     if (f.charm > 0)
                     {
                         if (f.slave) f.charm = Mathf.Max(f.charm, 1);
@@ -364,10 +410,11 @@ namespace TOD
                 return best;
             }
 
-            // 매혹된 적 한 타 = 그 적 원래 공격 × AttackShare × (입맞춤 자수), 매혹된 적을 칠 때 하트 핀
+            // 매혹된 적 한 타 = 실 피해 × values[5] × (입맞춤 자수), 매혹된 적을 칠 때 하트 핀.
+            // 29차: 예전엔 '그 적 원래 공격 × .5'(추적자 10 → 5)라 적 체력 25~50 에 비해 너무 작아 세트가 거의 일을 안 했음.
             static float StrikeDamage(SinCtx c, Enemy attacker, Enemy target)
             {
-                float k = attacker.damage * AttackShare * (1 + c.Arg("kissEmbroidery"));
+                float k = Mathf.Max(1, c.r.damage) * BaseValue(c, 5, AttackShare) * (1 + c.Arg("kissEmbroidery"));
                 if (target != null && c.Has("heartPin") && Charmed(c, target)) k *= 1 + c.Arg("heartPin");
                 return Mathf.Max(1, k);
             }

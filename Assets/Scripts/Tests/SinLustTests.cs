@@ -120,7 +120,89 @@ namespace TOD.Tests
             Assert.AreEqual(0f, combat.LustChance(boss, b), "보스는 매혹 안 됨");
         }
 
-        // 매혹된 적은 주인공 대신 다른 적에게 달려가 원래 공격 × .5 로 단계 타수만큼 친다
+        // 29차 보스 매혹: 당기기마다 하트 겹, values[6] 겹이면 반드시 넋 놓음 (values[7] 초 멈춤, 받는 피해 +values[8]). 넋 놓은 동안 · 2페이즈 전환 중엔 안 쌓임
+        Enemy AddBoss(RunState r, float x, float y)
+        {
+            Enemy b = Add(r, x, y);
+            b.type = db.Enemy("boss");
+            b.brain = new BossBrain { def = db.bosses.Def(Element.Lust), cooldown = 99 };
+            return b;
+        }
+
+        Combat.LustFoe Foe(RunState r, Enemy e) => combat.SinContext(r, Element.Lust).EnemyStateOrNull<Combat.LustFoe>(e);
+
+        [Test]
+        public void BossHeartsDazeBoss()
+        {
+            for (int tier = 1; tier <= 4; tier++)
+            {
+                float[] v = T(tier).values;
+                Assert.GreaterOrEqual(v.Length, 9, $"{tier}단계 보스 수치");
+                int need = Mathf.RoundToInt(v[6]);
+                Assert.Greater(need, 1);
+                RunState r = Run(tier, .0f);
+                Enemy b = AddBoss(r, 600, 350);
+                for (int i = 1; i < need; i++)
+                {
+                    Pull(r, b);
+                    Assert.AreEqual(i, Foe(r, b).hearts, $"{tier}단계 {i}겹");
+                    Assert.AreEqual(0f, b.dazeTime, "겹이 덜 찼으면 그대로");
+                }
+                Assert.IsFalse(combat.LustCharmed(r, b), "보스는 보통 매혹은 안 됨");
+                Pull(r, b);
+                Assert.AreEqual(0, Foe(r, b).hearts, "다 차면 겹이 비워짐");
+                Assert.AreEqual(v[7], b.dazeTime, .01f, $"{tier}단계 넋 놓음 시간");
+                Assert.AreEqual(v[8], b.dazeTaken, 1e-4f, $"{tier}단계 받는 피해");
+                Assert.AreEqual(1, combat.LustOf(r).bossCharms);
+                Pull(r, b);
+                Assert.AreEqual(0, Foe(r, b).hearts, "넋 놓은 동안은 안 쌓임");
+            }
+        }
+
+        [Test]
+        public void DazedBossStopsAndTakesMore()
+        {
+            RunState r = Run(4, .0f);
+            r.player.x = 200;
+            Enemy b = AddBoss(r, 600, 350);
+            b.speed = 200;
+            b.brain.baseSpeed = 200;
+            r.telegraphs.Add(new BossTelegraph { shape = TeleShape.Circle, x = 0, y = 0, radius = 10, time = 5, max = 5, owner = b });
+            int need = Mathf.RoundToInt(T(4).values[6]);
+            for (int i = 0; i < need; i++) Pull(r, b);
+            Assert.Greater(b.dazeTime, 0);
+            Assert.IsFalse(r.telegraphs.Any(t => t.owner == b), "하던 예고를 거둠");
+            b.yank = b.push = null;   // 당기기로 끌려오는 몸짓은 빼고
+            float x = b.x;
+            Tick(r, .5f);
+            Assert.AreEqual(x, b.x, .01f, "넋 놓은 동안 멈춤");
+
+            // 같은 당기기 피해: 넋 놓은 보스가 (1 + values[8]) 배
+            RunState plain = Run(4, .0f);
+            Enemy c = AddBoss(plain, 600, 350);
+            float hp0 = c.hp; Pull(plain, c); float normal = hp0 - c.hp;
+            float hp1 = b.hp; Pull(r, b); float dazed = hp1 - b.hp;
+            Assert.Greater(normal, 0);
+            Assert.AreEqual(normal * (1 + T(4).values[8]), dazed, normal * .05f + 1, "받는 피해 증가");
+
+            Tick(r, T(4).values[7] + .2f);
+            Assert.AreEqual(0f, b.dazeTime);
+            Assert.AreEqual(0f, b.dazeTaken, "풀리면 받는 피해도 원래대로");
+        }
+
+        [Test]
+        public void ShieldedBossGetsNoHearts()
+        {
+            RunState r = Run(4, .0f);
+            Enemy b = AddBoss(r, 600, 350);
+            b.brain.transition = 0;   // 2페이즈 전환 중
+            Pull(r, b);
+            Combat.LustFoe f = Foe(r, b);
+            Assert.IsTrue(f == null || f.hearts == 0, "전환 중엔 겹이 안 쌓임");
+            Assert.IsFalse(combat.Daze(r, b, 3, .5f), "전환 중엔 넋 놓음도 안 걸림");
+        }
+
+        // 매혹된 적은 주인공 대신 다른 적에게 달려가 실 피해 × values[5] 로 단계 타수만큼 친다 (29차)
         [Test]
         public void CharmedAttacksOtherEnemyHitsPerTier()
         {
@@ -133,7 +215,8 @@ namespace TOD.Tests
                 float hp = r.hp;
                 combat.LustCharm(r, a, 10);
                 Tick(r, .6f);   // 겨눔 .2 + 연속 타 (.13 간격) — 다음 연속 타 전
-                Assert.AreEqual(hits[tier - 1] * 5f, t.maxHp - t.hp, 1e-3f, $"{tier}단계: {hits[tier - 1]}타 × 5");
+                float each = Combat.Round(r.damage * db.Set("lust").tiers[tier - 1].values[5]);
+                Assert.AreEqual(hits[tier - 1] * each, t.maxHp - t.hp, 1e-3f, $"{tier}단계: {hits[tier - 1]}타 × 실 피해 몫");
                 Assert.AreEqual(hp, r.hp, "주인공은 안 침");
                 Assert.AreEqual(hits[tier - 1], combat.LustOf(r).strikes);
             }
@@ -250,7 +333,7 @@ namespace TOD.Tests
             Assert.AreEqual(1.15f, combat.SinPullMultiplier(r, null, a), 1e-4f, "하트 핀: 매혹된 적 +15%");
             Assert.AreEqual(1f, combat.SinPullMultiplier(r, null, t), 1e-4f, "1명이면 유혹의 노래 없음");
             Tick(r, .4f);
-            Assert.AreEqual(6f, t.maxHp - t.hp, 1e-3f, "입맞춤 자수: 5 × 1.2");
+            Assert.AreEqual(Combat.Round(r.damage * db.Set("lust").tiers[0].values[5] * 1.2f), t.maxHp - t.hp, 1e-3f, "입맞춤 자수: 한 타 × 1.2");
             Enemy b = Add(r, 300, 500);
             combat.LustCharm(r, b, 10);
             Assert.AreEqual(1.15f, combat.SinPullMultiplier(r, null, t), 1e-4f, "2명: 유혹의 노래 +15%");

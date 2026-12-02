@@ -4,7 +4,8 @@
 // 전역 값(GameController 가 매 프레임 설정): _TOD_Desire, _TOD_Motion, _TOD_Flash(rgb,a), _TOD_Snap, _TOD_Hurt,
 //   _TOD_Border, _TOD_CanvasHeight, _TOD_Enabled,
 //   _TOD_Purified (정화된 화면 비네트 약화 0~1), _TOD_Warp (욕망 80% 이상 일렁임 0~1),
-//   _TOD_WarpTint (붉은 막 rgb, a = 최대 양), _TOD_WarpParams (z = 숨쉬기 속도. 흔들림은 쓰지 않음)
+//   _TOD_WarpTint (붉은 막 rgb, a = 최대 양), _TOD_WarpParams (z = 숨쉬기 속도. 흔들림은 쓰지 않음),
+//   _TOD_Love (29차 색욕 보스 넋 놓음: 화면 가장자리 옅은 분홍 테두리 0~1)
 Shader "TOD/PostFX"
 {
     SubShader
@@ -26,7 +27,7 @@ Shader "TOD/PostFX"
 
             float _TOD_Desire, _TOD_Motion, _TOD_Snap, _TOD_Hurt, _TOD_Border, _TOD_CanvasHeight, _TOD_Enabled;
             float4 _TOD_Flash;
-            float _TOD_Purified, _TOD_Warp;
+            float _TOD_Purified, _TOD_Warp, _TOD_Love;
             float4 _TOD_WarpTint, _TOD_WarpParams;
             float4 _TOD_FateSwirl, _TOD_FateTint;   // 22차 미래 보기: 구슬(xy = 화면 uv 중심, z = 반지름(화면 높이 비율), w = 당김 세기), 바깥 물들임(rgb Linear, a = 양)
             float _TOD_FateBlur;                    // 22차 2차: 줌 속도만큼 구슬 바깥이 방사형으로 번지는 양 (반지름 비율)
@@ -160,6 +161,15 @@ Shader "TOD/PostFX"
                 float2 d = (st - .5) * float2(1.05, 1.25);
                 float vig = smoothstep(.4, .95, length(d)) * (1. - saturate(_TOD_Purified)) * lerp(_TOD_Look.w, 1., desire);
                 c = lerp(c, float3(.05, .03, .06) + float3(.18, 0., .07) * desire, vig * (.55 + .25 * desire));
+
+                // 29차 색욕 보스 넋 놓음: 네 가장자리에서 안쪽으로 옅어지는 분홍 테두리 (비네트 위에 덮어 어두운 가장자리에서도 보이게)
+                float love = saturate(_TOD_Love);
+                if (love > 0.)
+                {
+                    float2 sd = min(st, 1. - st) * float2(aspect, 1.);   // 가장자리까지 거리 (화면 높이 단위)
+                    float rimLove = 1. - smoothstep(0., .17, min(sd.x, sd.y));
+                    c = lerp(c, float3(1., .5, .76), love * .34 * rimLove * rimLove);
+                }
 
                 // 촛불 깜빡임 (화면 전체 밝기가 천천히 조금). (2026-11-24) 픽셀마다 1초에 12번 바뀌던 필름 그레인은 지글거려서 뺐다.
                 c *= 1. + (noise(float2(time * 2.3, 0.)) - .5) * .035 * motion * (1. - saturate(_TOD_FateStill));   // 미래 보기 영상 동안은 멈춤
