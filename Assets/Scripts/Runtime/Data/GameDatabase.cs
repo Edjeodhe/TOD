@@ -300,6 +300,25 @@ namespace TOD
         public float darkOutTime;             // 어두워지는 시간 (초). 문구가 사라지는 때에 맞춰 다 어두워진다
         public float darkHold;                // 다 어두워진 채 머무는 시간 (초). 이때 다음 층이 열린다
         public float darkInTime;              // 다음 층에서 밝아지는 시간 (초)
+        [Header("29차: 욕망 위험 신호 — 심장 소리 (GameController.DesireSignal.cs)")]
+        public float heartFrom;               // 이 욕망 비율부터 심장 소리 (.5)
+        public float heartFastFrom;           // 이 비율부터 박동이 빨라짐 (.8)
+        public float heartPeriod;             // 느린 박동 간격 (초)
+        public float heartFastScale;          // 빠를 때 간격 배율 (.5 = 두 배 빠르게)
+        public float heartDubDelay;           // '쿵'과 '쿵' 사이 (초)
+        public string heartLub, heartDub;     // 두 박 소리 id (sounds)
+        [Header("29차: 욕망 위험 신호 — 화면 가장자리 붉은 실 (GameUI.DesireThreads.cs)")]
+        public float threadFrom;              // 이 비율부터 실이 생김 (.5)
+        public float threadStep;              // 이만큼 오를 때마다 (.1)
+        public int threadPerStep;             // 실이 이만큼 늘어남
+        public float threadBurstFrom;         // 이 비율에서 (.8)
+        public int threadBurst;               // 한꺼번에 이만큼 더 생김
+        public int threadMax;                 // 최대 실 수
+        public Color threadColor;             // 실 색 (a = 최대 진하기)
+        public Color threadShade;             // 실 테두리(그늘) 색
+        public float threadWidth;             // 실 굵기 (px, 1920 기준 화면)
+        public float threadReach;             // 가장자리에서 안쪽으로 들어오는 최대 깊이 (px)
+        public float threadGrowTime;          // 새 실이 다 들어오는 시간 (초). 80% 한꺼번에는 이 값의 절반
     }
 
     // 세트 = 속성. 같은 색 조각을 맞대 단계(thresholds)가 켜지면 실이 그 속성 모습이 되고, 당길 때 한 타마다 속성 피해가 더해지며 부가 효과가 붙는다.

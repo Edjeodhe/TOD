@@ -38944,6 +38944,24 @@ MonoBehaviour:
     darkOutTime: 1.8
     darkHold: 0.35
     darkInTime: 0.9
+    heartFrom: 0.5
+    heartFastFrom: 0.8
+    heartPeriod: 1
+    heartFastScale: 0.5
+    heartDubDelay: 0.17
+    heartLub: heartLub
+    heartDub: heartDub
+    threadFrom: 0.5
+    threadStep: 0.1
+    threadPerStep: 4
+    threadBurstFrom: 0.8
+    threadBurst: 20
+    threadMax: 44
+    threadColor: {r: 0.78, g: 0.09, b: 0.17, a: 0.92}
+    threadShade: {r: 0.16, g: 0.02, b: 0.05, a: 0.85}
+    threadWidth: 4
+    threadReach: 230
+    threadGrowTime: 0.55
   gear:
     sets:
     - id: wrath
@@ -47834,6 +47852,20 @@ MonoBehaviour:
     volume: 0.3
     wave: 0
     sample: {fileID: 8300000, guid: d6e38407c46966043a30ea713c40112a, type: 3}
+  - id: heartLub
+    from: 95
+    to: 46
+    duration: 0.15
+    volume: 0.11
+    wave: 1
+    sample: {fileID: 0}
+  - id: heartDub
+    from: 80
+    to: 40
+    duration: 0.13
+    volume: 0.075
+    wave: 1
+    sample: {fileID: 0}
   hitAudio:
     cues:
     - trigger: hit

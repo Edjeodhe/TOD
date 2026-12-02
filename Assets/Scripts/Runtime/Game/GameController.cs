@@ -825,6 +825,7 @@ namespace TOD
             TickNpcs(dt);     // 23차: NPC 말하기 자세와 말풍선 (GameController.Npc.cs)
             ui.BeginLabels();
             TickFloorFade();   // 23차: 욕망을 고른 뒤 어두워지며 다음 층으로 (GameController.FloorFade.cs)
+            TickDesireSignal();   // 29차: 욕망 50%·80% 심장 소리와 가장자리 실 (GameController.DesireSignal.cs)
             if (IsCombat)
             {
                 bool canAct = Run.freeze <= 0;

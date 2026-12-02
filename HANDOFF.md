@@ -204,6 +204,12 @@
   - 확인(플레이): `Temp/Shots/paper29_banner.png` · `paper29_npc.png` · `paper29_npc_flow.png`(실제 `TalkNpcRun` 흐름, 대화창과 함께) · `paper29_bottom.png` · `paper29_hint.png`(증강 대기 1), 모음 `paper29_final.png`. 콘솔 오류 0. 프로필 `Temp/profile_backup_paper29.json` 으로 되돌림(처음 만남 저장이 바꿔 놓았음).
   - 아래 알림(bottom 58)이 매듭 줄 '매듭까지 5발 · 매듭 0'(bottom 50)과 겹쳐 쪽지 찢긴 끝 사이로 글씨가 비침(사용자 "뒤에 글씨 제거") → 아래 알림이 떠 있는 동안 `.knot-line.under-notice`(불투명 0, 숨길 땐 바로 · 돌아올 땐 .15초), `GameUI.Say`/`Tick`. 위 두루마리 알림 땐 안 숨김. 확인 `Temp/Shots/knot29_sheet.png`(뜬 동안 0 → 3.2초 뒤 1).
   - 남은 것: 줄자는 노랑이 눈에 띄는 편 — 더 바래게 할지 사람 눈으로.
+- **[x] 욕망 50%·80% 위험 신호 (12-02, 추천 목록에서 사용자가 고름: "심장소리 + 화면 가장자리에 욕망 50% 기준 10% 씩 커질 때마다 실이 추가로 생기고 80% 에 갑자기 확 많아지게", "80% 에서 심장박동 소리 배로 빠르게"):**
+  - 심장 소리(`Game/GameController.DesireSignal.cs`): 전투 중 욕망 `heartFrom` .5 부터 '쿵(heartLub)-쿵(heartDub, .17초 뒤)' 1초마다, `heartFastFrom` .8 부터 간격 × `heartFastScale` .5(두 배). 80% 를 넘는 순간 다음 박이 바로 당겨짐. 소리는 합성음 둘을 `db.sounds` 에 추가(heartLub 삼각파 95→46Hz .15초 볼륨 .11, heartDub 80→40Hz .13초 .075). 기존 속삭임(50%)은 그대로.
+  - 가장자리 실(`UI/GameUI.DesireThreads.cs`, `Main.uxml` `desire-threads` 판 = HUD 뒤 전체 화면, Painter2D 선 긋기만): 개수 = 50% 부터 10% 마다 `threadPerStep` 4개(50 → 4, 60 → 8, 70 → 12), 80% 에서 `threadBurst` 20개가 한꺼번에(→ 36, 90% 40, 최대 `threadMax` 44). 새 실은 가장자리에서 자라 들어옴(`threadGrowTime` .55초, 80% 한꺼번에는 두 배 빠르게 · 하나씩 .035초 늦게), 욕망이 내려가면 거둬짐. 모양: 가장자리 두 점 사이 늘어진 고리 · 안쪽으로 늘어진 가닥(끝이 흔들림) · 80% 부터 4개 중 1개는 모서리를 건너는 실. 처음 실은 왼 · 오른 · 아래 · 위 차례. 박동마다 가장자리 쪽으로 움찔 당겨짐, 들어온 자리에 바늘땀 ×. 색 `threadColor`(.78, .09, .17, .92) + 그늘 테 `threadShade` + 옅은 하이라이트, 굵기 4px, 깊이 `threadReach` 230px. 멈춤 메뉴에서는 늘거나 줄지 않음.
+  - 데이터(`DesireConfig` 29차 칸, MCP 로 넣고 씬 저장): 처음 굵기 3 · 단계마다 3개로 캡처했더니 50~70% 실이 잘 안 보여 4px · 4개로 올림.
+  - 확인(플레이, `devGod/devFreeze`, 욕망을 매 프레임 고정): 실 수 55% 4 · 65% 8 · 75% 12 · 85% 36 · 97% 40, 박동 간격 50~79% 1.00초 → 80% 이상 .50초. `Temp/Shots/desire29_{55,65,75,85b,97}.png`, 모음 `desire29_sheet.png`. 콘솔 오류 0. 프로필 `Temp/profile_backup_desire29.json` 과 같음.
+  - 남은 것: 소리 크기 · 낮은 소리가 작은 스피커에서 들리는지, 실이 HUD(위 시간 · 오른쪽 기록) 뒤로 많이 가려지는지 사람 눈으로. 커밋 안 함.
 - **[x] 라운드 입장 층 이름 띠 2초 뒤 사라짐 (12-02, 사용자 "시간 아래 라운드도 입장하면 잠깐 띄웠다가 2초 뒤에 자연스럽게 없애"):**
   - `ui.Banner` 띠(시간 아래 "1층 젖은 다락" 등): 나타날 때 .25초 살짝 내려오며 나타남(`.banner.enter`), 끝나기 `GameUI.BannerFade`(.5초) 전부터 위로 옅어짐(`.banner.fade`). 라운드 입장(`round` 이벤트)은 2초 보인 뒤 .5초 동안 사라짐(전에는 1.7초 뒤 툭 꺼짐). 다른 띠(욕망 3.2초 · 그 밖 1.7초)도 끝에 같은 옅어짐.
   - 확인(플레이, 띠가 뜬 때부터): .15초 · 1초 불투명 1, 2.2초 .36, 2.35초 .03, 2.7초 숨김. `Temp/Shots/banner29_0~4.png`, 모음 `banner29_sheet.png`. 콘솔 오류 0.
