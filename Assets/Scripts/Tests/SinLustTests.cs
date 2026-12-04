@@ -88,7 +88,7 @@ namespace TOD.Tests
         [Test]
         public void ChanceAndTimePerTier()
         {
-            float[] chance = { .2f, .25f, .3f, .35f }, time = { 3, 3.5f, 4, 5 };
+            float[] chance = { .3f, .35f, .4f, .45f }, time = { 3.5f, 4, 4.5f, 5.5f };   // 29차 밸런스 (12-04)
             int[] hits = { 1, 2, 2, 3 };
             for (int tier = 1; tier <= 4; tier++)
             {
@@ -228,11 +228,11 @@ namespace TOD.Tests
             RunState r = Run(1, .5f);
             Enemy a = Add(r, 500, 350, damage: 10);
             Enemy t = Add(r, 750, 350);
-            combat.LustCharm(r, a);   // 3초
+            combat.LustCharm(r, a);   // 1단계 시간 (values[1])
             float d0 = t.x - a.x;
             Tick(r, 1f);
             Assert.Less(t.x - a.x, d0 - 60, "다른 적에게 달려감");
-            Tick(r, 2.2f);
+            Tick(r, T(1).values[1] - 1 + .2f);
             Assert.IsFalse(combat.LustCharmed(r, a), "시간이 지나면 풀림");
             Assert.Less(t.hp, t.maxHp, "닿은 뒤 침");
             Assert.AreEqual(0f, a.charmTime, 1e-4f);
@@ -314,12 +314,12 @@ namespace TOD.Tests
             Enemy e = Add(r, 600, 350);
             Assert.AreEqual(.05f, combat.LustChance(r, e), 1e-4f, "세트 없음: 분홍 리본 5%");
             combat.LustCharm(r, e);
-            Assert.AreEqual(3.5f, combat.LustCharmLeft(r, e), 1e-3f, "1단계 시간 + 향수병 단추");
+            Assert.AreEqual(T(1).values[1] + .5f, combat.LustCharmLeft(r, e), 1e-3f, "1단계 시간 + 향수병 단추");
 
             RunState q = Run(2, .5f, "queensKiss", "redLipButton", "loveArrow");
             Enemy plain = Add(q, 600, 350), elite = Add(q, 650, 350, elite: true);
-            Assert.AreEqual(.5f, combat.LustChance(q, plain), 1e-4f, "여왕의 키스 2배");
-            Assert.AreEqual(.25f, combat.LustChance(q, elite), 1e-4f, "붉은 입술 단추: 정예 절반");
+            Assert.AreEqual(T(2).values[0] * 2, combat.LustChance(q, plain), 1e-4f, "여왕의 키스 2배");
+            Assert.AreEqual(T(2).values[0], combat.LustChance(q, elite), 1e-4f, "붉은 입술 단추: 정예 절반");
             Assert.AreEqual(1f, combat.LustChance(q, plain, true), "사랑의 화살: 결박 당기기는 반드시");
         }
 
@@ -359,7 +359,7 @@ namespace TOD.Tests
         {
             RunState r = Run(1, .5f, "loveSlave");
             Enemy e1 = Add(r, 600, 350, elite: true), e2 = Add(r, 700, 350, elite: true);
-            Assert.AreEqual(.1f, combat.LustChance(r, e1), 1e-4f, "사랑의 노예만: 정예 확률 절반");
+            Assert.AreEqual(T(1).values[0] * .5f, combat.LustChance(r, e1), 1e-4f, "사랑의 노예만: 정예 확률 절반");
             combat.LustCharm(r, e1, 1);
             combat.LustCharm(r, e2, 1);
             Tick(r, 3);

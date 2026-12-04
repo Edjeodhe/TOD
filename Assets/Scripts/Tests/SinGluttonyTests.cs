@@ -102,11 +102,14 @@ namespace TOD.Tests
             Assert.AreEqual(before, near.hp, "당기기 한 번에 한 번만 문다");
         }
 
+        // 29차: 물기 몫은 씬 데이터(단계 values[0])에서 읽는다. 한 타 피해는 실 피해 10 × 몫을 반올림한 정수
+        float Share(int tier) => db.Set("gluttony").tiers[tier - 1].values[0];
+        float Bite(int tier) => Mathf.Round(10 * Share(tier));
+
         [Test]
         public void HitsDamageAndLeechPerTier()
         {
             int[] hits = { 1, 2, 3, 4 };
-            float[] share = { 1.2f, 1f, 1f, 1f };
             for (int tier = 1; tier <= 4; tier++)
             {
                 RunState r = Run(tier);
@@ -116,7 +119,7 @@ namespace TOD.Tests
                 Step(r, .8f);
                 Assert.AreEqual(hits[tier - 1], Bites(r), $"{tier * 2}개: 물기 타수");
                 float dealt = e.maxHp - e.hp;
-                Assert.AreEqual(hits[tier - 1] * 10 * share[tier - 1], dealt, .01f, $"{tier * 2}개: 한 타 = 실 피해 × {share[tier - 1]}");
+                Assert.AreEqual(hits[tier - 1] * Bite(tier), dealt, .01f, $"{tier * 2}개: 한 타 = 실 피해 × {Share(tier)}");
                 float rate = Glut.LeechRate(Ctx(r));
                 Assert.AreEqual(new[] { .15f, .2f, .25f, .3f }[tier - 1], rate, 1e-4f);
                 Assert.Greater(r.hp - 1, 0, "흡혈");
@@ -153,7 +156,7 @@ namespace TOD.Tests
             Enemy away = Add(r, 600 + Glut.AroundRadius + 40);
             Pulled(r, e);
             Step(r, .8f);
-            Assert.AreEqual(30, side.maxHp - side.hp, .01f, "6개: 둘레 적도 3타 × 10");
+            Assert.AreEqual(3 * Bite(3), side.maxHp - side.hp, .01f, "6개: 둘레 적도 3타");
             Assert.AreEqual(away.maxHp, away.hp, "둘레 밖은 안 맞음");
         }
 
@@ -215,7 +218,7 @@ namespace TOD.Tests
             Assert.Less(afterPull, e.maxHp, "당기기 피해");
             Step(r, .8f);
             Assert.AreEqual(2, Bites(r), "끌려와 2번 물림");
-            Assert.AreEqual(20, afterPull - e.hp, .01f);
+            Assert.AreEqual(2 * Bite(2), afterPull - e.hp, .01f);
         }
 
         [Test]
@@ -230,7 +233,7 @@ namespace TOD.Tests
 
             r = Run(1, "greasyThread", "gluttonJaw");
             Assert.AreEqual(Glut.Reach * 1.2f * 2, Glut.ReachOf(Ctx(r)), .01f, "기름 묻은 실 +20%, 대식가의 턱 ×2");
-            Assert.AreEqual(1.2f * .8f, Glut.Share(Ctx(r)), 1e-4f, "턱 피해 -20%");
+            Assert.AreEqual(Share(1) * .8f, Glut.Share(Ctx(r)), 1e-4f, "턱 피해 -20%");
 
             r = Run(2, "gorgeSkein");
             e = Add(r, 600);
@@ -269,7 +272,7 @@ namespace TOD.Tests
             Pulled(r, e);
             Step(r, .7f);
             Assert.AreEqual(8, Ctx(r).RunState<Glut.Run>().chomps, "4타 × 2");
-            Assert.AreEqual(10, side.maxHp - side.hp, .01f, "물기 8번 → 트림 1번 (주인공 둘레 적에게 한 타)");
+            Assert.AreEqual(Bite(4), side.maxHp - side.hp, .01f, "물기 8번 → 트림 1번 (주인공 둘레 적에게 한 타)");
 
             // 위장 주머니: 물어 처치한 적을 모았다가 대쉬하면 뱉음
             r = Run(1, "stomachPouch");

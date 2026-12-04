@@ -1,0 +1,59 @@
+// 29차 세트 밸런스 시뮬 (MCP execute_code 에 본문으로 붙여 넣는다, CodeDom C# 6). 씬 · 프로필은 안 건드림.
+// RUNS = "죄종:단계,..." (none:0 = 세트 없음), OVERRIDES = "죄종:단계:칸=값,..." (메모리에서만 바꾸고 끝나면 되돌림), CLOSE = true 면 붙어 싸우는 봇(식탐용).
+// 봇: 가장 가까운 적(매혹된 적 제외)을 겨눠 계속 쏨, 250(붙는 봇 110~170) 거리 유지, 박힌 실 3개 또는 털실 0 이면 당김. 증강 안 고름, devGod.
+// 1~3층, 시드 7·11 평균. 출력: 층별 보스 초 / 평균 / 1~2층 생존 라운드 처치 수. 한 번에 8개 넘게 돌리면 MCP 응답 시간을 넘겨 Unity 가 한동안 멈춤.
+var db = UnityEngine.Object.FindFirstObjectByType<TOD.GameDatabase>();
+string[] runs = "RUNS".Split(',');
+string[] ovs = "OVERRIDES".Split(new[]{','}, System.StringSplitOptions.RemoveEmptyEntries);
+bool close = CLOSE;
+int[] seeds = { 7, 11 };
+var saved = new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<float[], float[]>>();
+foreach (string o in ovs) {
+ string[] a = o.Split('=');  string[] k = a[0].Split(':');
+ var t = db.Set(k[0]).tiers[int.Parse(k[1]) - 1];
+ saved.Add(new System.Collections.Generic.KeyValuePair<float[], float[]>(t.values, (float[])t.values.Clone()));
+ t.values[int.Parse(k[2])] = float.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture);
+}
+TOD.Space.Configure(db.arena);
+var combat = new TOD.Combat(db);
+var sb = new System.Text.StringBuilder();
+try {
+foreach (string run in runs) {
+ string[] rk = run.Split(':'); string sid = rk[0]; int tier = int.Parse(rk[1]);
+ TOD.SetDef s = sid == "none" ? null : db.Set(sid);
+ float[] bossSum = new float[4]; int killSum = 0;
+ foreach (int seed in seeds) {
+  var rng = new System.Random(seed);
+  var r = combat.CreateRun(new TOD.Profile { nextId = 1 }, () => (float)rng.NextDouble());
+  var g = new TOD.GearStats();
+  if (s != null) g.sets.Add(new TOD.ActiveSet { def = s, tier = tier, count = tier * 2, size = tier * 2 });
+  r.gearStats = g; r.devGod = true;
+  combat.BeginFloor(r);
+  float dt = 1f/60f; float total = 0; float roundStart = 0; int guard = 0; int killStart = 0;
+  while (r.floor <= 3 && guard++ < 120000) {
+   var inp = new TOD.CombatInput(); var p = r.player;
+   TOD.Enemy near = null; float best = 1e9f;
+   foreach (var e in r.enemies) { if (e.hp <= 0) continue; if (combat.LustCharmed(r, e)) continue; float d = (e.x-p.x)*(e.x-p.x)+(e.y-p.y)*(e.y-p.y); if (d < best) { best = d; near = e; } }
+   if (near != null) {
+    inp.aim = new Vector2(near.x, near.y); inp.shoot = true;
+    float gap = Mathf.Sqrt(best);
+    Vector2 away = new Vector2(p.x - near.x, p.y - near.y).normalized; Vector2 side = new Vector2(-away.y, away.x);
+    Vector2 mv = close ? (gap < 110 ? away + side * .6f : (gap > 170 ? -away + side * .4f : side)) : (gap < 250 ? away + side * .6f : side);
+    inp.x = Mathf.Round(mv.normalized.x); inp.y = Mathf.Round(mv.normalized.y);
+    if (gap < (close ? 50 : 70)) inp.dash = true;
+   }
+   int stuck = 0; foreach (var st in r.strands) if (st.state != TOD.StrandState.Flight) stuck++;
+   if (stuck >= 3 || (r.yarn < 1 && r.strands.Count > 0)) inp.pull = true;
+   combat.Update(r, dt, inp); total += dt;
+   if (r.phase == TOD.Phase.Cleared) {
+    if (r.roundKind == TOD.RoundKind.Boss) bossSum[r.floor] += total - roundStart;
+    else if (r.floor <= 2) killSum += r.kills - killStart;
+    roundStart = total; killStart = r.kills; combat.Ascend(r);
+   }
+  }
+ }
+ float avg = (bossSum[1] + bossSum[2] + bossSum[3]) / 6f;
+ sb.AppendLine(string.Format("{0} {1}: boss {2:0}/{3:0}/{4:0} avg {5:0} kills12 {6}", sid, tier * 2, bossSum[1]/2, bossSum[2]/2, bossSum[3]/2, avg, killSum / 2));
+}
+} finally { for (int i = saved.Count - 1; i >= 0; i--) System.Array.Copy(saved[i].Value, saved[i].Key, saved[i].Value.Length); }   // 거꾸로 되돌려야 같은 배열을 여러 번 바꿔도 원래 값
+return sb.ToString();
