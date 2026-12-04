@@ -28,6 +28,7 @@ namespace TOD
         (Outcome outcome, int floor, int kills)? summary;
         bool paused, animatingDeath, holdingFire, fireRequested, pullRequested, dashRequested;
         float deathClock, lastWhisper;
+        int heldLevelUps;   // 창이 떠 있는 동안 붙잡아 둔 레벨업 (닫으면 연출)
         float frameClock = -1;   // 24차: 전투 그림 시계 (프레임 스톱 동안 멈춤)
         Vector2 aim;
         int? selected;
@@ -286,7 +287,7 @@ namespace TOD
         {
             if (FloorFading) return;
             Combat.ChooseDesire(Run, Run.offer.id);
-            AddPlayerFx(FxSprite.Boss, db.fx.absorb);
+            // 12-02 사용자: 욕망을 삼킬 때 주인공 둘레의 동그란 이펙트(FxSprite.Boss, db.fx.absorb)는 뺌 — 위험한 느낌은 문구(DesireEcho)가 맡음
             sound.Play("desire");
             ui.CloseDialog();
             ui.ShowDesireEcho(true);   // 23차: "달다. 그래서 더 무섭다." (데이터 desire.swallowLine)
@@ -838,11 +839,19 @@ namespace TOD
             {
                 foreach (GameEvent e in Run.events)
                 {
+                    // 12-02: 창이 떠 있는 동안(탑 NPC 가 경험치를 줄 때) 레벨업은 붙잡아 둠 — 시간이 멈춰 몸이 초록으로 굳어 보였음. 창을 닫으면 처음부터
+                    if (e.type == "levelup" && Opened != "") { heldLevelUps++; Run.player.levelUp = 0; continue; }
                     sound.PlayEvent(e.type, e.count, e.type == "pull" ? 1 + Run.combo * .12f : 1);   // 24차-hit-audio: 겹이 있는 이벤트는 여러 겹
                     if (e.type is "loot" or "empty") ui.Say(e.message);
                     else if (e.type != "pull" && !string.IsNullOrEmpty(e.message)) ui.Banner(e.message, e.type == "desire" ? 3.2f : e.type == "round" ? 2f + GameUI.BannerFade : 1.7f);   // 29차: 라운드 입장 띠는 2초 보인 뒤 .5초 동안 사라짐   // 12-01: 당기기 결과 띠("실 명중 n회, 피해 전달 n체")는 안 띄움 (문구는 분노 울부짖는 재봉틀이 헛당기기 판정에 씀)
                 }
                 Run.events.Clear();
+                if (heldLevelUps > 0 && IsCombat)
+                {
+                    Run.player.levelUp = db.visual.levelUpTime;
+                    sound.PlayEvent("levelup", 1, 1);
+                    heldLevelUps = 0;
+                }
                 float heroTime = Run.outcome == Outcome.Dead ? Mathf.Min(deathDuration, Clock - (animatingDeath ? deathClock : Clock)) : Run.player.actionTime;
                 // 24차 프레임 스톱: 멈춘 동안은 그림 시계도 멈춘다 (몬스터 몸짓, 장식, 드롭이 같이 선다). 카메라 흔들림만 진짜 시계로
                 if (!Run.FrameHeld) frameClock += Time.unscaledDeltaTime;

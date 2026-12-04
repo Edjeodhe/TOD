@@ -526,6 +526,7 @@
                 <ui:VisualElement name="desire-echo-blot" class="desire-echo-blot" picking-mode="Ignore" />
                 <ui:Label name="desire-echo-text" class="desire-echo-text" picking-mode="Ignore" />
                 <ui:VisualElement class="desire-echo-seam" picking-mode="Ignore"><ui:VisualElement name="desire-echo-thread" class="desire-echo-thread" picking-mode="Ignore" /></ui:VisualElement>
+                <ui:VisualElement name="desire-echo-drip" class="desire-echo-drip" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
 

@@ -12,14 +12,22 @@ namespace TOD
         {
             public override Element Element => Element.Envy;
 
-            static readonly Color Venom = new(.48f, .95f, .32f, 1);
-            static readonly Color Pale = new(.86f, 1f, .62f, 1);
-            static readonly Color Deep = new(.1f, .42f, .16f, 1);
-            static readonly Color Bile = new(.62f, .82f, .12f, 1);
-            static readonly Color Rim = new(.05f, .12f, .06f, 1);
+            // 12-02: 색은 데이터(visual.tones 의 Envy = color · glow · core)에서 읽는다. 그리기마다 Load 로 채움.
+            static Color Venom, Pale, Deep, Bile, Rim;
+
+            static void Load(SinViewCtx v)
+            {
+                ElementTone t = v.view.Tone(Element.Envy);
+                Venom = t.color;
+                Pale = t.core;
+                Deep = Color.Lerp(Color.black, t.glow, .5f); Deep.a = 1;
+                Bile = Color.Lerp(t.color, t.core, .35f);
+                Rim = Color.Lerp(Color.black, t.glow, .15f); Rim.a = 1;
+            }
 
             public override void DrawWorld(SinViewCtx v)
             {
+                Load(v);
                 ArenaRenderer view = v.view;
                 Painter painter = view.painter;
                 Combat.SinCtx c = v.sim;
@@ -152,6 +160,7 @@ namespace TOD
 
             public override void DrawFx(SinViewCtx v, Fx fx, float fade)
             {
+                Load(v);
                 Painter painter = v.view.painter;
                 if (painter == null) return;
                 float age = 1 - fade;
@@ -210,17 +219,57 @@ namespace TOD
                     }
                     case "blast":
                     {
-                        // 질투의 폭발 한 타: 바닥 고리 + 솟는 초록 버섯구름 + 독 방울 (뒤 타일수록 크게)
+                        // 질투의 폭발 한 타 (12-02 사용자: 바닥 원 + 고리가 적 공격 예고와 똑같아 보임 → 바꿈):
+                        // 바닥 원 · 퍼지는 고리 없이, 사방으로 찢고 나오는 가시 + 번뜩 떴다 감기는 질투의 눈(첫 타) +
+                        // 검푸른 독 연기 + 바닥에 불규칙하게 튄 독 얼룩 + 독 방울 (뒤 타일수록 크게, 가시 방향이 엇갈림)
                         float big = 1 + .18f * fx.pop;
                         float radius = fx.size * big;
-                        float pop = 1 - (1 - Mathf.Min(1, age * 2.2f)) * (1 - Mathf.Min(1, age * 2.2f));
-                        painter.Ellipse(Layer.Ground, ground, radius * pop, radius * pop * Space.Proj, Painter.Alpha(Deep, .5f * fade));
-                        painter.Ellipse(Layer.Ground, ground, radius * pop, radius * pop * Space.Proj, Painter.Alpha(Venom, .9f * fade), 4 * fade + 1, additive: true);
-                        Vector2 at = ground - new Vector2(0, 30 + 40 * age);
+                        float pop = 1 - (1 - Mathf.Min(1, age * 2.6f)) * (1 - Mathf.Min(1, age * 2.6f));
+                        Vector2 at = ground - new Vector2(0, 34 + 30 * age);
+                        // 바닥 독 얼룩: 크기가 제각각인 방울 자국이 흩뿌려짐 (원 하나가 아님)
+                        for (int i = 0; i < 7; i++)
+                        {
+                            float h = Hash(fx.seed + i * 2.3f), a = h * Mathf.PI * 2 + i;
+                            float d = radius * (.15f + .6f * Hash(fx.seed + i * 5.1f)) * pop;
+                            float s = radius * (.06f + .1f * h) * (.6f + .4f * pop);
+                            painter.Ellipse(Layer.Ground, ground + new Vector2(Mathf.Cos(a) * d, Mathf.Sin(a) * d * Space.Proj), s, s * Space.Proj * 1.2f, Painter.Alpha(Deep, .55f * fade));
+                        }
+                        // 검푸른 독 연기 (어두운 덩이 위에 옅은 빛)
                         if (v.view.softSprite != null)
                         {
-                            painter.Sprite(Layer.Effects, v.view.softSprite, at, 0, radius * 1.6f * pop, radius * 1.3f * pop, Painter.Alpha(Venom, .75f * fade), additive: true);
-                            painter.Sprite(Layer.Effects, v.view.softSprite, at, 0, radius * .8f * pop, radius * .7f * pop, Painter.Alpha(Pale, .8f * fade * fade), additive: true);
+                            for (int i = 0; i < 3; i++)
+                            {
+                                Vector2 puff = at + new Vector2((Hash(fx.seed + i * 3.7f) - .5f) * radius * .7f, -radius * (.1f + .25f * i) * age);
+                                float s = radius * (.55f + .2f * i) * pop;
+                                painter.Sprite(Layer.Effects, v.view.softSprite, puff, 0, s, s * .8f, Painter.Alpha(new Color(.05f, .16f, .09f), .55f * fade));
+                            }
+                            painter.Sprite(Layer.Effects, v.view.softSprite, at, 0, radius * .9f * pop, radius * .75f * pop, Painter.Alpha(Venom, .55f * fade), additive: true);
+                        }
+                        // 사방으로 찢고 나오는 가시
+                        int spikes = 9 + 2 * fx.pop;
+                        float thrust = Mathf.Clamp01(age / .14f) * Mathf.Clamp01(fade / .4f);
+                        for (int i = 0; i < spikes; i++)
+                        {
+                            float h = Hash(fx.seed * 1.7f + i);
+                            float a = (i + .5f * (fx.pop % 2)) / spikes * Mathf.PI * 2 + (h - .5f) * .35f;
+                            var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a) * .72f);
+                            float len = radius * (.45f + .55f * h) * thrust;
+                            Vector2 root = at + dir * radius * .12f;
+                            painter.Blade(Layer.Effects, root, root + dir * len, 6 + 2 * h, Painter.Alpha(Rim, .85f * fade), false);
+                            painter.Blade(Layer.Effects, root, root + dir * len * .92f, 3.5f + 1.5f * h, Painter.Alpha(i % 3 == 0 ? Pale : Venom, fade), true);
+                        }
+                        // 질투의 눈: 첫 타에 가운데서 번뜩 떴다가 감김 (세로 동공)
+                        if (fx.pop == 0)
+                        {
+                            float open = Mathf.Sin(Mathf.PI * Mathf.Clamp01(age * 1.6f));
+                            if (open > .02f)
+                            {
+                                float ew = radius * .42f, eh = radius * .17f * open;
+                                painter.Ellipse(Layer.Effects, at, ew * 1.15f, eh * 1.5f + 2, Painter.Alpha(Deep, .9f * fade));
+                                painter.Ellipse(Layer.Effects, at, ew, eh, Painter.Alpha(Pale, .95f * fade));
+                                painter.Ellipse(Layer.Effects, at, eh * 1.05f, eh * .98f, Painter.Alpha(Venom, fade));
+                                painter.Ellipse(Layer.Effects, at, eh * .2f, eh * .9f, Painter.Alpha(new Color(.02f, .05f, .03f), fade));
+                            }
                         }
                         Drops(v, at, fx.seed, 8 + 2 * fx.pop, radius * .9f, age, fade, 6);
                         break;

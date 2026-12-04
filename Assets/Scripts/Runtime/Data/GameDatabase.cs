@@ -319,6 +319,7 @@ namespace TOD
         public float threadWidth;             // 실 굵기 (px, 1920 기준 화면)
         public float threadReach;             // 가장자리에서 안쪽으로 들어오는 최대 깊이 (px)
         public float threadGrowTime;          // 새 실이 다 들어오는 시간 (초). 80% 한꺼번에는 이 값의 절반
+        public Color threadPinColor;          // 뾰족하게 꺾인 실 끝에 꽂힌 시침핀 몸 색 (a = 진하기)
     }
 
     // 세트 = 속성. 같은 색 조각을 맞대 단계(thresholds)가 켜지면 실이 그 속성 모습이 되고, 당길 때 한 타마다 속성 피해가 더해지며 부가 효과가 붙는다.

@@ -437,7 +437,15 @@ namespace TOD
                     if ((p.next -= dt) > 0) continue;
                     p.next += p.interval;
                     PillarHit(c, p);
-                    if (--p.left <= 0) run.pillars.RemoveAt(i--);
+                    if (--p.left <= 0)
+                    {
+                        run.pillars.RemoveAt(i--);
+                        // 12-02 사용자: 마지막 타 뒤 '펑' 하고 화산이 터지는 그림 (피해는 그대로, 흔들림 · 섬광만)
+                        r.shake = Mathf.Max(r.shake, c.combat.F.shakeMax * .8f);
+                        r.flash = Mathf.Max(r.flash, c.combat.F.flashMax * .5f);
+                        Show(c, "erupt", p.x, p.y, .95f, p.radius).seed = r.random() * 100;
+                        c.combat.Event(r, "hit", 2);
+                    }
                 }
             }
 

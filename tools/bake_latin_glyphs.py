@@ -30,7 +30,7 @@ RAMPS = {
     "plain":    ["#2a1d08", "#8a6a26", "#e3c477", "#fff6d6"],   # 금실 (VINCULUM)
     "wrath":    ["#3a0406", "#a3140e", "#f2502a", "#ffd27a"],   # 달군 쇠: 검붉음 → 붉음 → 주황 → 노란 불꽃
     "sloth":    ["#0c1430", "#2f4a78", "#86a6cf", "#e2ecf7"],   # 밤안개: 남색 → 잿빛 파랑 → 옅은 안개
-    "envy":     ["#04200f", "#1a6e2a", "#6fcb45", "#e0ff94"],   # 독: 짙은 독초 → 초록 → 산성 연두
+    "envy":     ["#141518", "#4a4e55", "#9da2a9", "#eef0f2"],   # 12-02 잿빛 (사용자 "시기 회색 느낌으로"), 예전 독초 초록 #04200f #1a6e2a #6fcb45 #e0ff94
     "greed":    ["#2b1802", "#93630e", "#efbb3a", "#fff0b0"],   # 금화: 그을린 청동 → 금 → 빛나는 금
     "gluttony": ["#2a0f03", "#8f4110", "#ec8a34", "#ffdca2"],   # 꿀·고기: 탄 갈색 → 호박색 → 크림
     "lust":     ["#2e0416", "#9c1f58", "#ff74ae", "#ffe0ee"],   # 장미: 포도주 → 진분홍 → 분홍 → 살빛
@@ -104,6 +104,7 @@ def ramp_color(cell, k, fill, ramp):
 
 def main():
     k = sys.argv[1] if len(sys.argv) > 1 else "d"
+    only = sys.argv[2] if len(sys.argv) > 2 else None   # 12-02: 죄종 하나만 다시 구움 (흰 판·후광은 그대로 둠). 예: python tools/bake_latin_glyphs.py d envy
     g = cut(f"art_src/raw/latin27_{k}.png")
     cap = np.median([bot - top for _, top, bot in g.values()])
     s = CAP / cap
@@ -120,9 +121,11 @@ def main():
         y = PAD + round((top - top_all) * s)
         cell[y:y + h, PAD:PAD + w] = im
         k, fill = shade(cell, y, y + h, seed=ord(ch))
-        Image.fromarray(cell.astype(np.uint8)).save(f"{OUT}/latin_{ch}.png")
+        if not only: Image.fromarray(cell.astype(np.uint8)).save(f"{OUT}/latin_{ch}.png")
         for sin, ramp in RAMPS.items():
+            if only and sin != only: continue
             Image.fromarray(np.clip(ramp_color(cell, k, fill, ramp), 0, 255).astype(np.uint8)).save(f"{OUT}/{sin}/latin_{sin}_{ch}.png")
+        if only: continue
         sil = cell[..., 3] / 255
         sil = ndimage.grey_dilation(sil, size=(GLOW_GROW * 2 + 1, GLOW_GROW * 2 + 1))
         sil = np.clip(ndimage.gaussian_filter(sil, GLOW_BLUR), 0, 1)

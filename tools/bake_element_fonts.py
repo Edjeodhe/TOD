@@ -44,7 +44,7 @@ STYLES = {
     "greed":     ("FFF8D0", "FFD860", "C98A10", "3A2400", "F2C030"),
     "gluttony":  ("FFF0D0", "FFA650", "C85A14", "2E1004", "F08A30"),
     "lust":      ("FFE0F0", "FF7AB8", "C42A78", "2A0618", "F05AA8"),
-    "envy":      ("EAFFD0", "8CE070", "3A8A34", "0A2408", "66D05A"),
+    "envy":      ("F2F3F5", "B8BCC2", "6E737B", "15171A", "A0A5AD"),   # 12-02 잿빛 (예전 초록 EAFFD0 8CE070 3A8A34 0A2408 66D05A)
 }
 SINS = ("wrath", "sloth", "pride", "greed", "gluttony", "lust", "envy")
 

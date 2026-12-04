@@ -1,5 +1,6 @@
 // 23차 보스 욕망을 고른 뒤 잠깐 뜨는 한 줄 (GameUI 의 나머지 부분).
-// 삼킴 = "달다. 그래서 더 무섭다." 검붉은 잉크, 다 쓰이면 종이 모서리에 핏자국이 번짐, 사라질 때 살짝 부풀며 옅어짐.
+// 삼킴 = 문구(데이터 swallowLine) 붉게 번들거리는 글씨를 그을린 검붉은 종이에, 다 쓰이면 모서리에 핏자국 + 아래로 피가 흘러내림,
+//   쓰는 동안 종이가 떨리고 핏자국 뒤에 더 세게 떨림 (12-02 사용자 "더 위험한 느낌"). 사라질 때 살짝 부풀며 옅어짐.
 // 안 삼킴 = "손을 거두자, 욕망이 식어 간다." 잿빛 잉크, 사라질 때 아래로 가라앉으며 식어 감.
 // 찢어진 종이 띠가 내려앉고 → 글자가 한 자씩 번지며 쓰이고(아래 바느질 실이 같이 꿰매짐) → 잠시 머문 뒤 사라진다. 소리는 없다.
 // 구조는 Main.uxml(desire-echo), 모양은 Main.uss(.desire-echo-*), 문구와 시간은 데이터 desire(swallowLine, refuseLine, echo*).
@@ -27,7 +28,7 @@ namespace TOD
             desireEcho.EnableInClassList("swallow", swallowed);
             desireEcho.EnableInClassList("refuse", !swallowed);
             Label text = desireEcho.Q<Label>("desire-echo-text");
-            VisualElement paper = desireEcho.Q("desire-echo-paper"), thread = desireEcho.Q("desire-echo-thread"), blot = desireEcho.Q("desire-echo-blot");
+            VisualElement paper = desireEcho.Q("desire-echo-paper"), thread = desireEcho.Q("desire-echo-thread"), blot = desireEcho.Q("desire-echo-blot"), drip = desireEcho.Q("desire-echo-drip");
             text.enableRichText = true;
             float start = Time.unscaledTime + Mathf.Max(0, d.echoDelay);
             float appear = .45f, perChar = Mathf.Max(.01f, d.echoCharTime), write = line.Length * perChar;
@@ -47,12 +48,16 @@ namespace TOD
                 desireEcho.style.opacity = a * (1 - o * o);
                 // 종이: 위에서 살짝 기울어 내려앉음. 사라질 때 삼킴은 부풀며, 안 삼킴은 가라앉으며
                 float drift = swallowed ? -10 * o : 22 * o;
-                paper.style.translate = new Translate(0, Mathf.Lerp(-22, 0, a) + drift);
-                paper.style.rotate = new Rotate(Mathf.Lerp(-3.5f, -1f, a));
+                float written = Mathf.Max(0, t - appear * .5f) / perChar;
+                float bleed = swallowed ? Mathf.Clamp01((written - line.Length) / 4f) : 0;
+                // 12-02 삼킴은 종이가 떨림: 쓰는 동안 잘게, 핏자국이 번진 뒤 더 세게, 사라지며 잦아듦
+                float shake = swallowed ? (1.2f + 3.2f * bleed) * (1 - o) : 0;
+                float jx = (Mathf.PerlinNoise(t * 23, 1.7f) - .5f) * 2 * shake, jy = (Mathf.PerlinNoise(4.3f, t * 23) - .5f) * 2 * shake;
+                paper.style.translate = new Translate(jx, Mathf.Lerp(-22, 0, a) + drift + jy);
+                paper.style.rotate = new Rotate(Mathf.Lerp(-3.5f, -1f, a) + jx * .25f);
                 paper.style.scale = new Scale(Vector3.one * (swallowed ? 1 + .05f * o : 1 - .03f * o));
 
                 // 글자: 쓰인 글자는 진하게, 지금 쓰는 글자는 번지는 중(반투명), 나머지는 자리만 (줄 폭이 흔들리지 않게)
-                float written = Mathf.Max(0, t - appear * .5f) / perChar;
                 int done = Mathf.Min(line.Length, Mathf.FloorToInt(written));
                 sb.Clear();
                 sb.Append(line, 0, done);
@@ -71,9 +76,11 @@ namespace TOD
                 // 삼킴: 다 쓰인 순간 핏자국이 번짐 (크게 나타났다 제자리로)
                 if (swallowed)
                 {
-                    float b = Mathf.Clamp01((written - line.Length) / 4f);
-                    blot.style.opacity = .8f * b;
+                    float b = bleed;
+                    blot.style.opacity = .85f * b;
                     blot.style.scale = new Scale(Vector3.one * Mathf.Lerp(1.4f, 1f, EaseOutCubic(b)));
+                    // 종이 아래로 피가 흘러내림 (핏자국 뒤에 천천히)
+                    if (drip != null) drip.style.height = 137 * EaseOutCubic(Mathf.Clamp01((written - line.Length - 1) / 14f));
                 }
             }
 

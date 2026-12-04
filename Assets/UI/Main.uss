@@ -658,10 +658,22 @@ Button:disabled { opacity: 0.5; }
     position: absolute; right: 10px; top: -30px; width: 150px; height: 110px; opacity: 0; rotate: 18deg;
     background-image: url("project://database/Assets/UI/Paper/blood_2.png"); -unity-background-scale-mode: scale-to-fit;
 }
-/* 삼킴: 검붉은 잉크, 붉은 실, 종이 모서리에 핏자국 */
-.desire-echo.swallow .desire-echo-paper { -unity-background-image-tint-color: rgb(244, 226, 214); }
-.desire-echo.swallow .desire-echo-text { color: #6e1420; }
-.desire-echo.swallow .desire-echo-thread { -unity-background-image-tint-color: #9a1c26; }
+.desire-echo-drip {
+    position: absolute; left: 96px; top: 118px; width: 70px; height: 0; overflow: hidden; display: none;
+    background-image: url("project://database/Assets/UI/Paper/blood_4.png"); -unity-background-scale-mode: scale-and-crop; background-position-y: top;
+}
+/* 삼킴 (12-02 사용자 "더 위험한 느낌"): 검붉게 그을린 종이(panel_dark) 위에 피처럼 번들거리는 붉은 글씨, 붉은 실,
+   다 쓰이면 모서리에 핏자국 + 종이 아래로 피가 흘러내림. 글씨가 쓰이는 동안 종이가 떨림(코드) */
+.desire-echo.swallow .desire-echo-paper {
+    background-image: url("project://database/Assets/UI/Paper/panel_dark.png"); -unity-background-image-tint-color: rgb(255, 205, 205);
+}
+.desire-echo.swallow .desire-echo-text {
+    color: #ff3a46; font-size: 44px; letter-spacing: 4px;
+    -unity-text-outline-width: 1px; -unity-text-outline-color: #160308; text-shadow: 0 0 12px rgba(255, 30, 45, 0.85);
+}
+.desire-echo.swallow .desire-echo-thread { -unity-background-image-tint-color: #e0283a; }
+.desire-echo.swallow .desire-echo-blot { width: 190px; height: 140px; top: -46px; right: -18px; }
+.desire-echo.swallow .desire-echo-drip { display: flex; }
 /* 안 삼킴: 식어 가는 잿빛 잉크, 빛바랜 종이, 옅은 실 */
 .desire-echo.refuse .desire-echo-paper { -unity-background-image-tint-color: rgb(214, 214, 212); }
 .desire-echo.refuse .desire-echo-text { color: #3c4652; }

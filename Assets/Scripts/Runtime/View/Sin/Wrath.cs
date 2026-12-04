@@ -112,6 +112,7 @@ namespace TOD
                     case "burst": Burst(v, fx, fade); break;
                     case "pop": Pop(v, fx, fade); break;
                     case "pillar": Pillar(v, fx, fade); break;
+                    case "erupt": Erupt(v, fx, fade); break;
                     case "spark": Spark(v, fx, fade); break;
                     case "phoenix": Phoenix(v, fx, fade); break;
                     case "howl": Howl(v, fx, fade); break;
@@ -227,6 +228,84 @@ namespace TOD
                     for (int i = 0; i < 5; i++)
                         view.particles.Emit(ParticleKind.Ember, ground + new Vector2((Rand() - .5f) * w * 1.6f, -Rand() * H * .3f),
                             new Vector2((Rand() - .5f) * 40, -300 - Rand() * 260), .45f + Rand() * .3f, Rand() < .5f ? Ember : Hot, 2.5f + Rand() * 2);
+            }
+
+            // 화산 폭발 (불기둥 마지막 타 뒤, 12-02): 바닥이 갈라져 달아오름 → '펑' 섬광 → 부채꼴로 치솟는 불줄기 · 튀는 용암 덩이 ·
+            // 연기 낀 화염 시트(결박 분노 폭발)를 크게 · 바닥 충격파 두 겹 · 검은 연기 기둥이 솟아 흩어짐
+            static void Erupt(SinViewCtx v, Fx fx, float fade)
+            {
+                ArenaRenderer view = v.view;
+                Painter painter = view.painter;
+                ElementTone tone = view.Tone(Element.Wrath);
+                float age = 1 - fade;
+                float R = (fx.size > 0 ? fx.size : 130) * .9f;
+                Vector2 ground = C(fx.x, fx.y);
+                // 바닥 갈라짐: 가운데서 뻗는 금이 달아올랐다 식음
+                float crack = Mathf.Clamp01(age / .08f) * Mathf.Clamp01(fade / .45f);
+                for (int i = 0; i < 9; i++)
+                {
+                    float a = i / 9f * Mathf.PI * 2 + fx.seed;
+                    float len = R * (.55f + .45f * Hash(fx.seed + i * 3.1f));
+                    Vector2 mid = ground + new Vector2(Mathf.Cos(a + .25f), Mathf.Sin(a + .25f) * Space.Proj) * len * .5f;
+                    Vector2 end = ground + new Vector2(Mathf.Cos(a), Mathf.Sin(a) * Space.Proj) * len;
+                    painter.Line(Layer.Ground, new[] { ground, mid, end }, 5 * crack, Painter.Alpha(Deep, .8f * crack), additive: true);
+                    painter.Line(Layer.Ground, new[] { ground, mid, end }, 2 * crack, Painter.Alpha(Hot, .9f * crack), additive: true);
+                }
+                painter.Ellipse(Layer.Ground, ground, R * .45f, R * .45f * Space.Proj, Painter.Alpha(Deep, .45f * crack), additive: true);
+                // 연기 낀 화염 시트를 크게 (있으면)
+                FlipClip clip = view.EC?.Def(Element.Wrath)?.bindBurst;
+                if (clip != null && clip.Has)
+                    view.DrawClip(clip, ground, R * 1.25f, age * fx.max, Mathf.Min(1, age * 1.15f), false, Mathf.Clamp01(fade * 1.6f) * .8f);
+                // '펑' 섬광
+                if (age < .22f)
+                {
+                    float k = 1 - age / .22f;
+                    Vector2 c = ground - new Vector2(0, R * .35f);
+                    painter.Ellipse(Layer.Effects, c, R * (.55f + age * 1.6f), R * (.55f + age * 1.6f), Painter.Alpha(tone.glow, .55f * k), additive: true);
+                    painter.Ellipse(Layer.Effects, c, R * .45f * (1 + age * 2), R * .45f * (1 + age * 2), Painter.Alpha(Hot, k), additive: true);
+                }
+                // 부채꼴로 치솟는 불줄기: 빠르게 솟았다 늘어지며 꺼짐
+                float rise = 1 - Mathf.Pow(1 - Mathf.Clamp01(age / .18f), 3);
+                float hold = Mathf.Clamp01(fade / .55f);
+                for (int i = 0; i < 13; i++)
+                {
+                    float u = i / 12f - .5f;
+                    float lean = u * 1.25f + (Hash(fx.seed + i) - .5f) * .25f;
+                    float h = R * (1.2f + 1.3f * (1 - Mathf.Abs(u) * 1.6f) + Hash(fx.seed + i * 7) * .5f) * rise;
+                    Vector2 root = ground + new Vector2(u * R * .5f, 0);
+                    Vector2 tip = root + new Vector2(Mathf.Sin(lean) * h * .75f, -Mathf.Cos(lean) * h);
+                    float width = (5 + 5 * (1 - Mathf.Abs(u) * 1.6f)) * (.6f + .4f * hold);
+                    painter.Blade(Layer.Effects, root, tip, width * 1.6f, Painter.Alpha(tone.glow, .45f * hold), true);
+                    painter.Blade(Layer.Effects, root, tip, width, Painter.Alpha(i % 3 == 0 ? Hot : Ember, .95f * hold), true);
+                }
+                // 바닥 충격파 두 겹
+                for (int ring = 0; ring < 2; ring++)
+                {
+                    float k = Mathf.Clamp01((age - ring * .1f) / .6f);
+                    if (k <= 0 || k >= 1) continue;
+                    float radius = R * (.3f + 1.1f * (1 - Mathf.Pow(1 - k, 3)));
+                    painter.Ellipse(Layer.Effects, ground, radius, radius * Space.Proj, Painter.Alpha(ring == 0 ? Hot : Ember, (1 - k) * .9f), 3 + 9 * (1 - k), additive: true);
+                }
+                // 검은 연기 기둥: 위로 솟으며 퍼져 흩어짐
+                float smoke = Mathf.Clamp01((age - .1f) / .25f) * Mathf.Clamp01(fade / .5f);
+                for (int i = 0; i < 6; i++)
+                {
+                    float k = Mathf.Clamp01(age * 1.2f - i * .05f);
+                    Vector2 at = ground - new Vector2((Hash(fx.seed + i * 5) - .5f) * R * .6f, R * (.6f + 2.2f * k) + i * 14);
+                    float s = R * (.22f + .3f * k);
+                    if (view.softSprite != null) painter.Sprite(Layer.Effects, view.softSprite, at, 0, s * 2.2f, s * 1.8f, Painter.Alpha(new Color(.16f, .06f, .06f), .35f * smoke));
+                }
+                // 튀는 용암 덩이 · 불티
+                if (v.dt > 0 && age < .2f)
+                    for (int i = 0; i < 9; i++)
+                    {
+                        float a = -Mathf.PI / 2 + (Rand() - .5f) * 2.2f;
+                        Vector2 from = ground - new Vector2(0, R * .3f);
+                        view.particles.Emit(ParticleKind.Spark, from, new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (380 + Rand() * 420),
+                            .45f + Rand() * .35f, Rand() < .5f ? Ember : Hot, 3 + Rand() * 4);
+                        view.particles.Emit(ParticleKind.Ember, from + new Vector2((Rand() - .5f) * R, 0), new Vector2((Rand() - .5f) * 120, -260 - Rand() * 300),
+                            .6f + Rand() * .4f, Hot, 3 + Rand() * 2);
+                    }
             }
 
             // 불티: 터진 적 → 다른 적으로 포물선을 그리며 날아가는 불똥 (lift = 출발 높이, angle = 도착 높이)
