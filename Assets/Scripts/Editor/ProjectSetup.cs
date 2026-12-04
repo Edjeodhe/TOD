@@ -30,19 +30,25 @@ namespace TOD.EditorTools
             { "hero_dodge_3", new Vector2(287.6f, 456) },
         };
 
+        // 29차(12-04): 새로 들어와 Unity 기본값 그대로인 텍스처만 맞춘다.
+        // 전에는 폴더 안 모든 텍스처를 덮어써서, 다른 도구·손으로 일부러 다르게 맞춘 .meta 431개(보스7 피벗, 시트 자르기,
+        // 라틴 글자 압축, 운명 프레임, 초상화, 포션·왕관 등)를 옛 값으로 되돌렸다. 이미 맞춘 그림 파일을 같은 이름으로 덮어쓰면 .meta 는 그대로라 다시 돌릴 필요 없음.
+        // 이미 맞춘 텍스처를 표준값으로 되돌리고 싶으면 Project 창에서 골라 "1b" 를 쓴다.
         [MenuItem("TOD/Setup/1. Texture Imports")]
         public static void ConfigureTextureImports()
         {
             string[] folders = { "Assets/sprites", "Assets/vfx", "Assets/Art", "Assets/ref" };
             int changed = 0;
+            var names = new List<string>();
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", folders))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 if (path.StartsWith("Assets/Art/VFX/16/")) continue;   // 16차 Blender 시트는 TOD/Setup/16. Element Art 가 자른다 (여기서 Single 로 되돌리지 않게)
-                if (AssetImporter.GetAtPath(path) is TextureImporter importer && Configure(importer, path))
+                if (AssetImporter.GetAtPath(path) is TextureImporter importer && IsFreshImport(importer) && Configure(importer, path))
                 {
                     importer.SaveAndReimport();
                     changed++;
+                    names.Add(Path.GetFileName(path));
                 }
             }
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/vfx/flip" }))
@@ -59,8 +65,38 @@ namespace TOD.EditorTools
             if (File.Exists(numberJson))
                 foreach (string fontAtlas in Directory.GetFiles("Assets/Art/Generated", "number_font*.png"))
                     SliceGlyphAtlas(fontAtlas.Replace('\\', '/'), numberJson);
-            Debug.Log($"[TOD] Texture imports configured ({changed} changed)");
+            Debug.Log($"[TOD] Texture imports configured ({changed} new){(changed > 0 ? ": " + string.Join(", ", names) : "")}");
         }
+
+        // 골라 둔 텍스처를 (이미 맞춘 것이라도) 표준값으로 다시 맞춘다. 다른 도구가 맞춘 설정(피벗, 시트 자르기, 압축)은 사라지니 알고 쓸 것.
+        [MenuItem("TOD/Setup/1b. Texture Imports (force selected)")]
+        public static void ForceSelectedTextureImports()
+        {
+            int changed = 0;
+            foreach (Object o in Selection.GetFiltered<Texture2D>(SelectionMode.Assets))
+            {
+                string path = AssetDatabase.GetAssetPath(o);
+                if (AssetImporter.GetAtPath(path) is TextureImporter importer && Configure(importer, path))
+                {
+                    importer.SaveAndReimport();
+                    changed++;
+                }
+            }
+            Debug.Log($"[TOD] Texture imports forced on {changed} selected");
+        }
+
+        [MenuItem("TOD/Setup/1b. Texture Imports (force selected)", true)]
+        static bool ForceSelectedTextureImportsValid() => Selection.GetFiltered<Texture2D>(SelectionMode.Assets).Length > 0;
+
+        // 이 프로젝트(3D 기본 동작)에서 새 PNG 가 처음 들어올 때의 값: Default 타입 · 밉맵 켬 · 압축 · 2048 · Repeat · Bilinear.
+        // 이 메뉴가 맞춘 것(Sprite · 무압축 · 4096 · Trilinear)도, 다른 도구가 맞춘 것도 여기 하나 이상 어긋나므로 건드리지 않는다.
+        static bool IsFreshImport(TextureImporter importer) =>
+            importer.textureType == TextureImporterType.Default
+            && importer.mipmapEnabled
+            && importer.textureCompression == TextureImporterCompression.Compressed
+            && importer.maxTextureSize == 2048
+            && importer.wrapMode == TextureWrapMode.Repeat
+            && importer.filterMode == FilterMode.Bilinear;
 
         static bool Configure(TextureImporter importer, string path)
         {

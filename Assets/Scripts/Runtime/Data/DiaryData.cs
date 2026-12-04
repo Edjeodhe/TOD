@@ -39,6 +39,14 @@ namespace TOD
         [Header("22차 신화 도안 고르기 (쪽지 크게 읽기)")]
         public string mythicCarry, mythicCarried;  // "이 도안을 들고 가기" / "들고 가는 중 (누르면 내려놓기)"
         public string mythicTaintedTag;            // 붉게 물든 모습일 때 이름 앞 꼬리표 (예: "붉게 물든")
+        [Header("29차 도안 자세히 보기 (쪽지 뒤에 숨은 조각이 나오고, 가져가면 자리가 빈다)")]
+        public string revealHead;                  // 쪽지 머리 ("쪽지 뒤에 끼워져 있던 것")
+        public string revealRank;                  // 등급 줄 ({0} = 신화 등급 이름)
+        public string revealTake, revealPutBack, revealBack;   // 가져가기 / 제자리에 끼워 두기 / 돌아가기
+        public string revealCarrying;              // 가져간 뒤 빈 자리 아래 문구
+        public string revealSwap;                  // 다른 장의 도안을 들고 있을 때 ({0} = 그 도안 이름)
+        public string revealDesire;                // 붉게 물든 도안: 시작 욕망 ({0})
+        public Sprite revealGlow;                  // 조각 뒤 번지는 빛 (Assets/UI/Paper/soft_glow.png)
         [Header("18차 핏자국")]
         public Sprite[] bloodStains;               // 핏자국 그림 (Assets/UI/Paper/blood_*.png)
         public int bloodMaxStains;                 // blood 1 일 때 크게 읽기 쪽지의 핏자국 수 (게시판 쪽지는 절반)

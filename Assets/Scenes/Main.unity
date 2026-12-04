@@ -46779,10 +46779,23 @@ MonoBehaviour:
       \uC5BB\uC5C8\uC2B5\uB2C8\uB2E4: {0} (\uCABD\uC9C0\uC5D0\uC11C \uB4E4\uACE0
       \uAC08 \uC218 \uC788\uC2B5\uB2C8\uB2E4)"
     rewardLine: "\uCABD\uC9C0\uC5D0 \uB07C\uC5B4 \uC788\uB358 \uAC83: \uAE30\uC5B5\uC758
-      \uD30C\uD3B8 {0}\uAC1C, \uC544\uBC84\uC9C0\uC758 \uB3C4\uC548 '{1}'"
-    mythicCarry: "\uC774 \uB3C4\uC548\uC744 \uB4E4\uACE0 \uAC00\uAE30\n{0}"
-    mythicCarried: "\uB4E4\uACE0 \uAC00\uB294 \uC911 (\uB204\uB974\uBA74 \uB0B4\uB824\uB193\uAE30)\n{0}"
+      \uD30C\uD3B8 {0}\uAC1C, \uC544\uBC84\uC9C0\uC758 \uB3C4\uC548 \uD55C \uC7A5"
+    mythicCarry: "\uC790\uC138\uD788 \uBCF4\uAE30"
+    mythicCarried: "\uC790\uC138\uD788 \uBCF4\uAE30 (\uB4E4\uACE0 \uAC00\uB294 \uC911)"
     mythicTaintedTag: "\uBD89\uAC8C \uBB3C\uB4E0"
+    revealHead: "\uCABD\uC9C0 \uB4A4\uC5D0 \uBB34\uC5B8\uAC00 \uB07C\uC6CC\uC838
+      \uC788\uC5C8\uB2E4"
+    revealRank: "{0} \u2014 \uC544\uBC84\uC9C0\uC758 \uB3C4\uC548"
+    revealTake: "\uAC00\uC838\uAC00\uAE30"
+    revealPutBack: "\uC81C\uC790\uB9AC\uC5D0 \uB07C\uC6CC \uB450\uAE30"
+    revealBack: "\uB3CC\uC544\uAC00\uAE30"
+    revealCarrying: "\uB4E4\uACE0 \uAC00\uB294 \uC911. \uB2E4\uC74C \uB4F1\uBC18\uC5D0
+      \uD568\uAED8 \uC624\uB978\uB2E4."
+    revealSwap: "\uC9C0\uAE08 \uB4E4\uACE0 \uC788\uB294 '{0}'\uC740(\uB294) \uC81C\uC790\uB9AC\uB85C
+      \uB3CC\uC544\uAC04\uB2E4."
+    revealDesire: "\uB4E4\uACE0 \uAC00\uBA74 \uC695\uB9DD\uC774 {0} \uCC2C \uCC44\uB85C
+      \uB4F1\uBC18\uC744 \uC2DC\uC791\uD55C\uB2E4."
+    revealGlow: {fileID: 21300000, guid: 9fd9d6ef4d5eb4f4192ca06787bf6ae7, type: 3}
     bloodStains:
     - {fileID: 21300000, guid: 4740dd245ee9c3942ae1404a9db9d1e3, type: 3}
     - {fileID: 21300000, guid: 8e2c92d21132c1848a0a730afd77ea1d, type: 3}

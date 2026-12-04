@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 
 namespace TOD
 {
-    public class DiaryBoard : MonoBehaviour
+    public partial class DiaryBoard : MonoBehaviour
     {
         public UIDocument document;
         public VisualTreeAsset noteTemplate;
@@ -43,7 +43,8 @@ namespace TOD
             root.Q<Button>("diary-page-close").text = D.closeText;
             root.Q<Button>("diary-close").clicked += () => game.ui.HideDiary();
             root.Q<Button>("diary-page-close").clicked += CloseReader;
-            root.Q<Button>("diary-page-mythic").clicked += ToggleMythic;
+            root.Q<Button>("diary-page-mythic").clicked += OpenReveal;
+            BuildReveal();
             root.Q<Button>("diary-lobby-button").clicked += () => game.ui.ShowDiary();
             // 게시판 바깥(어두운 곳)을 누르면 닫는다, 읽기 중이면 읽기만 닫는다
             board.RegisterCallback<PointerDownEvent>(e => { if (e.target == board) game.ui.HideDiary(); });
@@ -66,6 +67,7 @@ namespace TOD
         public void Hide()
         {
             if (!built) return;
+            CloseReveal();
             Show(reader, false);
             Show(board, false);
         }
@@ -106,15 +108,7 @@ namespace TOD
 
         DiaryEntry reading;
 
-        // 22차 신화: 펼친 장의 도안을 다음 등반에 들고 가기 / 내려놓기 (하나만)
-        void ToggleMythic()
-        {
-            if (reading == null) return;
-            Mythic.Toggle(Db, P, reading.floor);
-            Gear.Save(Db, P);
-            MythicButton(reading);
-        }
-
+        // 22차 신화 → 29차: 쪽지 버튼은 '자세히 보기'. 들고 가기/내려놓기는 자세히 보기 안의 가져가기 버튼 (DiaryBoard.Reveal)
         void MythicButton(DiaryEntry entry)
         {
             Button button = root.Q<Button>("diary-page-mythic");
@@ -166,7 +160,11 @@ namespace TOD
             game.sound.Play(wasNew ? "upgrade" : "loot");
         }
 
-        void CloseReader() => Show(reader, false);
+        void CloseReader()
+        {
+            CloseReveal();
+            Show(reader, false);
+        }
 
         // ---------------------------------------------------------------- 18차 핏자국, 핏빛 잉크
 
@@ -224,7 +222,8 @@ namespace TOD
             if (IsOpen && game.ui.Opened != "diary") Hide();
             if (IsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                if (!reader.ClassListContains("hidden")) CloseReader(); else game.ui.HideDiary();
+                if (RevealOpen) CloseReveal();
+                else if (!reader.ClassListContains("hidden")) CloseReader(); else game.ui.HideDiary();
             }
 
             // 새 조각 알림: 등반이 끝나 결과 화면이나 허브로 돌아왔을 때 한 번
@@ -256,6 +255,8 @@ namespace TOD
             bool anyNew = Diary.Unlocked(Db, P).Any(e => Diary.IsNew(P, e));
             Show(lobbyDot, anyNew);
             if (anyNew) Twinkle(lobbyDot, now, 0);
+
+            RevealTick(now);
 
             // 새 쪽지 반짝임
             foreach (var (note, tilt, phase) in fresh)

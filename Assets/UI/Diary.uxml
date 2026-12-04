@@ -1,6 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <!-- 15차 아버지의 일기 (Game/Diary UIDocument, DiaryBoard 가 채운다). 쪽지는 DiaryNote.uxml 을 복제한다. -->
     <Style src="project://database/Assets/UI/Diary.uss" />
+    <Style src="project://database/Assets/UI/Puzzle.uss" />
     <ui:VisualElement name="diary-root" class="diary-layer" picking-mode="Ignore">
 
         <!-- 허브 전 임시 로비 버튼 (data diary.showLobbyButton) -->
@@ -47,6 +48,42 @@
                     <ui:VisualElement class="diary-page-actions" picking-mode="Ignore">
                         <ui:Button name="diary-page-mythic" class="diary-close page mythic hidden" />
                         <ui:Button name="diary-page-close" class="diary-close page" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- 29차 도안 자세히 보기: 쪽지가 들리고 뒤에 숨어 있던 작은 종이가 올라와 조각을 보인다 (DiaryBoard.Reveal*) -->
+                <ui:VisualElement name="diary-reveal" class="diary-layer diary-reveal hidden">
+                    <ui:VisualElement name="diary-reveal-slip" class="diary-reveal-slip">
+                        <ui:Label name="diary-reveal-head" class="diary-reveal-head" picking-mode="Ignore" />
+                        <ui:VisualElement name="diary-reveal-slot" class="diary-reveal-slot" picking-mode="Ignore">
+                            <ui:VisualElement name="diary-reveal-glow" class="diary-reveal-glow" picking-mode="Ignore" />
+                            <ui:VisualElement name="diary-reveal-ring" class="diary-reveal-ring" picking-mode="Ignore" />
+                            <!-- 조각이 놓여 있던 자국 (가져가면 이것만 남는다) -->
+                            <ui:VisualElement name="diary-reveal-imprint" class="diary-reveal-icon imprint" picking-mode="Ignore" />
+                            <ui:VisualElement name="diary-reveal-piece" class="diary-reveal-piece" picking-mode="Ignore">
+                                <ui:VisualElement name="diary-reveal-icon" class="diary-reveal-icon" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="diary-reveal-spark-0" class="diary-reveal-spark" picking-mode="Ignore" />
+                            <ui:VisualElement name="diary-reveal-spark-1" class="diary-reveal-spark" picking-mode="Ignore" />
+                            <ui:VisualElement name="diary-reveal-spark-2" class="diary-reveal-spark" picking-mode="Ignore" />
+                            <ui:VisualElement name="diary-reveal-spark-3" class="diary-reveal-spark" picking-mode="Ignore" />
+                            <ui:VisualElement name="diary-reveal-spark-4" class="diary-reveal-spark" picking-mode="Ignore" />
+                            <ui:VisualElement name="diary-reveal-spark-5" class="diary-reveal-spark" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="diary-reveal-info" class="diary-reveal-info" picking-mode="Ignore">
+                            <ui:Label name="diary-reveal-rank" class="diary-reveal-rank" picking-mode="Ignore" />
+                            <ui:Label name="diary-reveal-name" class="diary-reveal-name" picking-mode="Ignore" />
+                            <ui:VisualElement class="diary-reveal-row" picking-mode="Ignore">
+                                <ui:VisualElement name="diary-reveal-shape" class="diary-reveal-shape" picking-mode="Ignore" />
+                                <ui:Label name="diary-reveal-effect" class="diary-reveal-effect" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:Label name="diary-reveal-flavor" class="diary-reveal-flavor" picking-mode="Ignore" />
+                            <ui:Label name="diary-reveal-note" class="diary-reveal-note" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="diary-reveal-actions" class="diary-reveal-actions" picking-mode="Ignore">
+                            <ui:Button name="diary-reveal-take" class="diary-close reveal take" />
+                            <ui:Button name="diary-reveal-back" class="diary-close reveal" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>

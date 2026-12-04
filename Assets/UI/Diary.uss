@@ -147,10 +147,60 @@ Button {
 }
 .diary-close.page { position: relative; right: auto; bottom: auto; flex-shrink: 0; }
 .diary-close.page.mythic {
-    flex-shrink: 1; max-width: 600px; min-height: 82px; margin-right: 18px; padding: 13px 40px 15px 40px; -unity-paragraph-spacing: 2px;
-    font-size: 21px; white-space: normal; -unity-text-align: middle-center; color: #7a4d0a;
+    flex-shrink: 1; max-width: 600px; margin-right: 18px; -unity-paragraph-spacing: 2px;
+    white-space: normal; -unity-text-align: middle-center; color: #7a4d0a;
     -unity-background-image-tint-color: #ecd9a4;
 }
 .diary-close.page.mythic:hover { -unity-background-image-tint-color: #fff3cc; }
 .diary-close.page.mythic.carried { color: #fff4d6; -unity-background-image-tint-color: #b8862c; }
 .diary-close.page.mythic.carried:hover { -unity-background-image-tint-color: #d29d3a; }
+
+/* 29차 도안 자세히 보기: 쪽지 뒤에 숨어 있던 작은 종이 + 조각 (움직임은 DiaryBoard.RevealTick 이 인라인으로) */
+.piece-dot { position: absolute; -unity-background-scale-mode: stretch-to-fill; border-color: rgba(26, 16, 19, 0.7); }
+.diary-reveal { align-items: center; justify-content: center; background-color: rgba(14, 8, 11, 0.55); }
+.diary-reveal-slip {
+    width: 660px; padding: 56px 64px 44px 64px; align-items: center; color: #2e2120;
+    background-image: url("project://database/Assets/UI/Paper/panel_light.png");
+    -unity-slice-left: 72; -unity-slice-right: 72; -unity-slice-top: 72; -unity-slice-bottom: 72;
+    -unity-slice-scale: 0.7px;
+    -unity-background-image-tint-color: #e6d2a4;
+    rotate: 1.5deg;
+}
+.diary-reveal-head { font-size: 24px; color: #6b5644; -unity-text-align: middle-center; }
+.diary-reveal-slot { width: 220px; height: 220px; margin: 14px 0 6px 0; }
+.diary-reveal-glow {
+    position: absolute; left: -110px; top: -110px; width: 440px; height: 440px;
+    background-image: url("project://database/Assets/UI/Paper/soft_glow.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgba(255, 199, 64, 0.85);
+    opacity: 0;
+}
+.diary-reveal-ring {
+    position: absolute; left: 10px; top: 10px; width: 200px; height: 200px;
+    border-width: 4px; border-radius: 100px; border-color: #ffd877; opacity: 0;
+}
+.diary-reveal-piece { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.diary-reveal-icon {
+    position: absolute; left: 20px; top: 20px; width: 180px; height: 180px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+.diary-reveal-icon.imprint { -unity-background-image-tint-color: rgba(74, 44, 34, 0.32); opacity: 0; }
+.diary-reveal-spark {
+    position: absolute; left: 92px; top: 92px; width: 36px; height: 36px;
+    background-image: url("project://database/Assets/UI/Puzzle/sparkle.png"); -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: #fff1c0; opacity: 0;
+}
+.diary-reveal-info { align-items: center; width: 100%; }
+.diary-reveal-rank { font-size: 20px; letter-spacing: 2px; color: #9a6a12; margin-top: 4px; }
+.diary-reveal-name { font-size: 34px; color: #7d2f3e; margin: 4px 0 12px 0; -unity-text-align: middle-center; }
+.diary-reveal-row { flex-direction: row; align-items: center; justify-content: center; max-width: 100%; }
+.diary-reveal-shape { flex-shrink: 0; margin-right: 18px; }
+.diary-reveal-effect { font-size: 21px; color: #2e2120; flex-shrink: 1; max-width: 420px; }
+.diary-reveal-flavor { font-size: 19px; color: #6b5644; margin-top: 12px; -unity-text-align: middle-center; }
+.diary-reveal-note { font-size: 20px; color: #9b3b3b; margin-top: 10px; -unity-text-align: middle-center; }
+.diary-reveal-actions { flex-direction: row; justify-content: center; margin-top: 26px; }
+.diary-close.reveal { margin: 0 10px; }
+.diary-close.reveal.take { color: #7a4d0a; -unity-background-image-tint-color: #ecd9a4; }
+.diary-close.reveal.take:hover { -unity-background-image-tint-color: #fff3cc; }
+.diary-close.reveal.take.carried { color: #fff4d6; -unity-background-image-tint-color: #b8862c; }
+.diary-close.reveal.take.carried:hover { -unity-background-image-tint-color: #d29d3a; }
