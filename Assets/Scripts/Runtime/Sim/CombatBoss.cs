@@ -260,7 +260,7 @@ namespace TOD
             BossBrain b = e.brain;
             BossMove m = b.move;
             Player p = r.player;
-            float windup = m.windup * b.Tempo;
+            float windup = m.windup * b.Tempo + MythicForesight(r);   // 30차 금 간 안경: 예고가 먼저 보인다
             Vector2 to = Unit(p.x - e.x, p.y - e.y);
             float aim = Mathf.Atan2(to.y, to.x);
             e.aim = to;

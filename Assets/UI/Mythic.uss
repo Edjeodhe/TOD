@@ -1,0 +1,31 @@
+/* 30차 아버지의 도안 능력 칸 (Main.uxml mythic-skill, GameUI.Mythic.cs). 포션 줄 바로 위 오른쪽 끝. */
+.mythic-skill {
+    position: absolute; right: 30px; bottom: 122px; width: 72px; height: 72px;
+    background-image: url("project://database/Assets/UI/Puzzle/slot_empty.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: #5c4a3a;
+}
+.mythic-skill.ready { -unity-background-image-tint-color: #8a6a3e; }
+.mythic-glow {
+    position: absolute; left: -16px; right: -16px; top: -16px; bottom: -16px; opacity: 0;
+    background-image: url("project://database/Assets/Art/Generated/soft_disc.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: #ffc66a;
+}
+.mythic-icon { position: absolute; left: 8px; right: 8px; top: 6px; bottom: 8px; -unity-background-scale-mode: scale-to-fit; }
+/* 대기 중: 아래부터 차오르는 어두운 덮개 (높이 = 남은 비율) */
+.mythic-shade { position: absolute; left: 4px; right: 4px; bottom: 4px; height: 0; background-color: rgba(20, 12, 24, 0.62); }
+/* 켜져 있는 동안: 위에서 줄어드는 금빛 띠 (너비 = 남은 비율) */
+.mythic-active { position: absolute; left: 6px; bottom: -8px; height: 5px; width: 0; background-color: #ffd27a; border-radius: 2px; }
+.mythic-key {
+    position: absolute; left: 5px; top: 1px; font-size: 15px; color: #f3e2bf;
+    -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset");
+    -unity-text-outline-width: 1px; -unity-text-outline-color: #1a1013;
+}
+.mythic-time {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0; font-size: 24px; color: #ffffff; -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset");
+    -unity-text-outline-width: 2px; -unity-text-outline-color: #1a1013;
+}
+.mythic-skill.passive .mythic-time { font-size: 15px; -unity-text-align: lower-center; top: auto; bottom: 2px; color: #ffe1a3; }
+.talk-open .mythic-skill { display: none; }

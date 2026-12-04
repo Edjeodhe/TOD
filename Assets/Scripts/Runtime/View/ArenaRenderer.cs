@@ -193,6 +193,7 @@ namespace TOD
             effectsDt = dt;
             renderClock = clock;
             DrawSins(r, dt);   // 28차-frame 죄종 그리기 진입점 (View/Sin)
+            DrawMythic(r, dt);   // 30차 아버지의 도안 능력 (MythicView.cs)
             DrawEffects(r);
             if (active && aim.x >= 0 && aim.x <= db.arena.width && aim.y >= 0 && aim.y <= db.arena.height)
             {
@@ -1150,6 +1151,7 @@ namespace TOD
                     case FxKind.BossHit: DrawBossHit(fx, fade); break;
                     case FxKind.Growth: DrawGrowth(r, fx, fade); break;
                     case FxKind.Sin: DrawSinFx(r, fx, fade); break;   // 28차-frame (View/Sin/<죄종>.cs)
+                    case FxKind.Mythic: DrawMythicFx(r, fx, fade); break;   // 30차 (MythicView.cs)
                     case FxKind.Slash when DrawMobSlash(fx, fade): break;   // 23차: 스토커 근접 죄종 휘두름
                     case FxKind.Transfer:
                     {

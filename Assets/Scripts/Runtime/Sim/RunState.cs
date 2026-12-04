@@ -110,7 +110,7 @@ namespace TOD
     public class Echo { public float until; public List<Strand> strands; }
 
     // ElementHit = 속성 피해 그림(ElementTone.hit), Chain = 번개가 옆 적에게 튀는 줄기 (x,y → toX,toY)
-    public enum FxKind { Sprite, Flip, Number, Combo, Burst, Slash, Dust, Pull, Cut, Sliced, Transfer, Afterimage, Bind, ElementHit, Chain, Proc, BossHit, Growth, Sew, Sin }   // 28차-frame Sin = 죄종 파일의 이펙트 (element = 죄종, tag = 그 파일이 정한 이름, data = 아무 값) → View/Sin/<죄종>.cs DrawFx. Proc = 부가 세트 발동, BossHit = 보스 속성 공격이 주인공에 맞음, Growth = 21차 증강 성장 (주인공을 따라감, text = 오른 능력치), Sew = 24차 바느질 타격 파티클 (pop = 타수, bound = 결박)
+    public enum FxKind { Sprite, Flip, Number, Combo, Burst, Slash, Dust, Pull, Cut, Sliced, Transfer, Afterimage, Bind, ElementHit, Chain, Proc, BossHit, Growth, Sew, Sin, Mythic }   // 28차-frame Sin = 죄종 파일의 이펙트 (element = 죄종, tag = 그 파일이 정한 이름, data = 아무 값) → View/Sin/<죄종>.cs DrawFx. Proc = 부가 세트 발동, BossHit = 보스 속성 공격이 주인공에 맞음, Growth = 21차 증강 성장 (주인공을 따라감, text = 오른 능력치), Sew = 24차 바느질 타격 파티클 (pop = 타수, bound = 결박)
     public enum FxSprite { None, Pull, Dash, Boss, Needle, Stitch, Streak, Launch, Dodge, Shock }
     public enum FlipSheet { Puncture, Slash, Snip, Flash, Muzzle, Thunk }
 
@@ -213,14 +213,31 @@ namespace TOD
         public readonly Dictionary<SetDef, int> procCharges = new();   // 부가 세트 → 충전 수 (procCharge 이상 = 준비)
         public readonly List<GameEvent> events = new();
         public readonly object[] sinState = new object[SinSlots.Count];   // 28차-frame: 죄종 파일마다 이번 등반 상태 (Combat.SinSet.RunState)
+        public readonly MythicRun mythic = new();   // 30차: 아버지의 도안 능력 상태 (CombatMythic.cs)
 
         public float Gear(StatKind kind) => gearStats[kind];
+    }
+
+    // 30차 아버지의 도안 능력 (CombatMythic.cs). 시간은 모두 남은 초.
+    public class MythicRun
+    {
+        public string id;                     // 지금 판에 놓인 도안의 능력 (trait), 없으면 null
+        public float cooldown, cooldownMax;   // 다시 쓰기까지
+        public float active, activeMax;       // 켜져 있는 동안 (골무 · 바늘집 · 안경 · 수틀)
+        public Point cutFrom, cutTo;          // 재단선: 그어 둔 선 (잘리기 전)
+        public float cutDelay, cutDelayMax;   // 재단선: 잘리기까지
+        public float hoopRest;                // 수놓기: 다시 수놓을 수 있을 때까지
+        public float blockFx;                 // 골무: 막음 글자를 다시 띄우기까지
+        public readonly HashSet<Enemy> countered = new();   // 골무: 이번에 이미 맞받아친 적 (켜질 때마다 적 하나에 한 번)
+        public SetDef borrowed;               // 이름 없는 수틀: 빌린 세트
+        public int uses;                      // 이번 등반에서 쓴 횟수 (테스트 · 기록)
     }
 
     public struct CombatInput
     {
         public float x, y;
         public bool shoot, dash, pull;
+        public bool skill;                    // 30차: 아버지의 도안 액티브 능력
         public Vector2 aim;                   // 전투장 좌표
     }
 }

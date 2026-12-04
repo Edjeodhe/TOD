@@ -7,7 +7,8 @@ using UnityEngine.InputSystem;
 namespace TOD
 {
     // 다시 정할 수 있는 키. Esc(창 닫기, 일시 정지)와 마우스(사격, 당기기)는 고정.
-    public enum KeyAction { MoveUp, MoveDown, MoveLeft, MoveRight, Dash, Interact, Inventory, Rotate, StartRun, Potion1, Potion2, Potion3, Potion4, Potion5 }
+    public enum KeyAction { MoveUp, MoveDown, MoveLeft, MoveRight, Dash, Interact, Inventory, Rotate, StartRun, Potion1, Potion2, Potion3, Potion4, Potion5,
+        Skill }   // 30차: 아버지의 도안 액티브 능력
 
     [Serializable]
     public struct KeyBind

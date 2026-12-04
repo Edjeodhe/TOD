@@ -351,7 +351,8 @@ namespace TOD
             }
             foreach (SetDef set in db.gear.sets)
             {
-                // 22차 신화: 이 세트 조각에 맞닿은 도안은 이 세트 조각 1개로 친다 (맞닿은 세트마다)
+                // 30차 신화: 이 세트 조각에 맞닿은 도안은 그 덩어리를 다음 단계 문턱까지 채운다 = 어느 세트에 붙여도 단계 하나가 켜진다 (맞닿은 세트마다).
+                // 도안끼리 이어 붙인 덩어리는 세트 조각이 하나라도 있어야 하고, 도안이 여럿이어도 한 단계만.
                 List<PlacedPiece> own = pieces.Where(p => p.def.set == set.id && !Mythic.IsMythic(p.def)).ToList();
                 List<PlacedPiece> wild = pieces.Where(p => Mythic.IsMythic(p.def) && own.Any(o => Touches(o, p))).ToList();
                 var remaining = new HashSet<PlacedPiece>(own.Concat(wild));
@@ -369,7 +370,14 @@ namespace TOD
                             if (adjacent) { cluster.Add(other); remaining.Remove(other); }
                         }
                     }
-                    size = Mathf.Max(size, cluster.Count);
+                    int ownSize = cluster.Count(p => !Mythic.IsMythic(p.def));
+                    int filled = ownSize;
+                    if (ownSize < cluster.Count)
+                    {
+                        int next = set.thresholds.FirstOrDefault(t => t > ownSize);
+                        filled = next > 0 ? next : ownSize;
+                    }
+                    size = Mathf.Max(size, filled);
                 }
                 int[] tiers = set.thresholds.Where(t => t <= size).ToArray();
                 result.groups[set.id] = new SetGroup { size = size, threshold = tiers.Length > 0 ? tiers[^1] : 0, tier = tiers.Length };
@@ -385,6 +393,15 @@ namespace TOD
             }
             result.sets.Sort(MainFirst);
             return result;
+        }
+
+        // 30차: 판에 놓인 도안이 맞닿은 세트 (세트 목록 순서). 이름 없는 수틀이 빌릴 세트를 고른다
+        public static List<SetDef> MythicTouching(GameDatabase db, Profile profile)
+        {
+            List<PlacedPiece> pieces = Placed(db, profile);
+            List<PlacedPiece> myth = pieces.Where(p => Mythic.IsMythic(p.def)).ToList();
+            if (myth.Count == 0) return new List<SetDef>();
+            return db.gear.sets.Where(s => pieces.Any(p => p.def.set == s.id && !Mythic.IsMythic(p.def) && myth.Any(m => Touches(m, p)))).ToList();
         }
 
         static bool Touches(PlacedPiece a, PlacedPiece b) => a.cells.Any(p => b.cells.Any(q => Mathf.Abs(p.x - q.x) + Mathf.Abs(p.y - q.y) == 1));

@@ -9,6 +9,7 @@
     <Style src="project://database/Assets/UI/Potion.uss" />
     <Style src="project://database/Assets/UI/Settings.uss" />
     <Style src="project://database/Assets/UI/Talk.uss" />
+    <Style src="project://database/Assets/UI/Mythic.uss" />
     <ui:VisualElement name="root" class="root" picking-mode="Ignore">
 
         <!-- 전투 중 글자 (피해 숫자, N HIT, ×N) -->
@@ -87,6 +88,15 @@
             </ui:VisualElement>
             <!-- 23차 포션 칸 (숫자키 1~5로 마심): Slots.uxml potion-slot 복제 (GameUI.Potions.cs, Potion.uss) -->
             <ui:VisualElement name="potion-bar" class="potion-bar" picking-mode="Ignore" />
+            <!-- 30차 아버지의 도안 능력 칸 (기본 Q, 판에 도안을 놓았을 때만): GameUI.Mythic.cs, Mythic.uss -->
+            <ui:VisualElement name="mythic-skill" class="mythic-skill hidden" picking-mode="Ignore">
+                <ui:VisualElement name="mythic-glow" class="mythic-glow" picking-mode="Ignore" />
+                <ui:VisualElement name="mythic-icon" class="mythic-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="mythic-shade" class="mythic-shade" picking-mode="Ignore" />
+                <ui:VisualElement name="mythic-active" class="mythic-active" picking-mode="Ignore" />
+                <ui:Label name="mythic-key" class="mythic-key" picking-mode="Ignore" />
+                <ui:Label name="mythic-time" class="mythic-time" picking-mode="Ignore" />
+            </ui:VisualElement>
             <!-- 25차: 대시 칸은 주인공 머리 위 (Slots.uxml dash-head-pip 복제, GameUI.Minimap.cs 가 매 프레임 자리를 옮김) -->
             <ui:VisualElement name="dash-head" class="dash-head" picking-mode="Ignore" />
             <!-- 메이플식 하단 경험치 바 -->
@@ -370,6 +380,7 @@
                         <ui:VisualElement class="settings-key"><ui:Label text="포션 3" class="settings-name" /><ui:Button name="bind-Potion3" class="settings-bind" /></ui:VisualElement>
                         <ui:VisualElement class="settings-key"><ui:Label text="포션 4" class="settings-name" /><ui:Button name="bind-Potion4" class="settings-bind" /></ui:VisualElement>
                         <ui:VisualElement class="settings-key"><ui:Label text="포션 5" class="settings-name" /><ui:Button name="bind-Potion5" class="settings-bind" /></ui:VisualElement>
+                        <ui:VisualElement class="settings-key"><ui:Label text="도안 능력" class="settings-name" /><ui:Button name="bind-Skill" class="settings-bind" /></ui:VisualElement>
                     </ui:VisualElement>
                     <ui:VisualElement class="settings-keys-foot">
                         <ui:Label text="칸을 누른 뒤 새 키를 누르세요. Esc는 취소. 방향키와 숫자 패드는 늘 같이 쓸 수 있습니다." class="settings-note" />

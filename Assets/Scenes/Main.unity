@@ -40281,43 +40281,58 @@ MonoBehaviour:
       set: 
       cost: 5
       stat: 0
-      value: 4
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 1, y: 0}
       icon: {fileID: 21300000, guid: ae0e2c29891592c43974deab02499eb6, type: 3}
       flavor: "\uC544\uBC84\uC9C0\uAC00 \uCC98\uC74C \uADF8\uB9B0 \uC7AC\uB2E8\uC120.
         \uC5B4\uB5A4 \uC8C4\uB4E0 \uB9DE\uCDB0 \uC790\uB97C \uC218 \uC788\uB2E4."
-      effect: 15
-      effectValue: 0.2
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherCut
+      traitArgs:
+      - 20
+      - 6
+      - 0.6
+      - 30
+      traitText: "\u2605 \uC7AC\uB2E8\uC120 (Q) \u2014 \uACA8\uB208 \uCABD\uC73C\uB85C
+        \uC7AC\uB2E8\uC120\uC744 \uAE0B\uACE0 {2}\uCD08 \uB4A4 \uC798\uB77C, \uC120
+        \uC704 \uBAA8\uB4E0 \uC801\uC5D0\uAC8C \uACF5\uACA9\uB825 \xD7{1} \uD53C\uD574\uC640
+        \uBA54\uC778 \uC138\uD2B8 \uBD80\uAC00 \uD6A8\uACFC(\uCD5C\uB300 \uC138\uAE30).
+        \uB300\uAE30 {0}\uCD08"
     - name: "\uD0D1 \uBB38\uC7A5 \uACE8\uBB34"
       set: 
       cost: 5
       stat: 2
-      value: 16
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 0, y: 1}
       icon: {fileID: 21300000, guid: a3b748d04e960ef4582f6d9cca560928, type: 3}
       flavor: "\uD0D1\uC758 \uBB38\uC7A5\uC774 \uC0C8\uACA8\uC9C4 \uACE8\uBB34. \uB204\uAD6C\uC758
         \uC190\uC5D0\uB3C4 \uB9DE\uB294\uB2E4."
-      effect: 11
-      effectValue: 3
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherThimble
+      traitArgs:
+      - 15
+      - 1.5
+      - 2
+      traitText: "\u2605 \uACE8\uBB34 \uBC1B\uAE30 (Q) \u2014 {1}\uCD08 \uB3D9\uC548
+        \uBC1B\uB294 \uD53C\uD574\uB97C \uBAA8\uB450 \uB9C9\uACE0 \uB54C\uB9B0 \uC801\uC5D0\uAC8C
+        \uACF5\uACA9\uB825 \xD7{2}\uB85C \uB9DE\uBC1B\uC544\uCE5C\uB2E4. \uB9C9\uC740
+        \uD0C4\uC740 \uBC14\uB298\uC774 \uB418\uC5B4 \uB418\uB3CC\uC544\uAC04\uB2E4.
+        \uB300\uAE30 {0}\uCD08"
     - name: "\uB0A1\uC740 \uBC14\uB298\uC9D1"
       set: 
       cost: 5
       stat: 3
-      value: 0.2
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 1, y: 0}
@@ -40325,18 +40340,24 @@ MonoBehaviour:
       icon: {fileID: 21300000, guid: d82cf3c1fd534ff4eacbe4a86839873b, type: 3}
       flavor: "\uBC14\uB298\uC774 \uAC00\uB4DD \uAF42\uD600 \uC788\uB358 \uC9D1.
         \uD558\uB098\uB3C4 \uB0A8\uC9C0 \uC54A\uC558\uB2E4."
-      effect: 7
-      effectValue: 1
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherCase
+      traitArgs:
+      - 25
+      - 5
+      - 2
+      traitText: "\u2605 \uBE48 \uBC14\uB298\uC9D1 (Q) \u2014 {1}\uCD08 \uB3D9\uC548
+        \uD138\uC2E4 \uC5C6\uC774 {2}\uBC30 \uBE60\uB974\uAC8C \uC3DC\uB2E4. \uB05D\uB098\uB294
+        \uC21C\uAC04 \uBC15\uD78C \uC2E4\uC744 \uD55C \uBC88\uC5D0 \uB2F9\uAE34\uB2E4.
+        \uB300\uAE30 {0}\uCD08"
     - name: "\uAE08 \uAC04 \uC548\uACBD"
       set: 
       cost: 5
       stat: 0
-      value: 4
+      value: 0
       shape:
       - {x: 1, y: 0}
       - {x: 0, y: 0}
@@ -40344,18 +40365,26 @@ MonoBehaviour:
       icon: {fileID: 21300000, guid: 84a0f6da32de117458f1a6d49d9594ee, type: 3}
       flavor: "\uC544\uBC84\uC9C0\uAC00 \uC704\uCE35\uC744 \uC62C\uB824\uB2E4\uBCF4\uB358
         \uC548\uACBD."
-      effect: 14
-      effectValue: 0.15
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherGlasses
+      traitArgs:
+      - 25
+      - 3
+      - 0.3
+      - 0.3
+      traitText: "\u2605 \uACE0\uCCD0 \uC4F0\uAE30 (Q) \u2014 {1}\uCD08 \uB3D9\uC548
+        \uC801\uACFC \uD0C4\uC774 {2%} \uBE60\uB974\uAE30\uB85C \uB290\uB824\uC9C0\uACE0
+        \uB2F9\uAE30\uAE30\uB294 \uBAA8\uB450 \uCE58\uBA85\uD0C0. \uC0C1\uC2DC: \uC801\uC758
+        \uACF5\uACA9 \uC608\uACE0\uAC00 {3}\uCD08 \uBA3C\uC800 \uBCF4\uC778\uB2E4.
+        \uB300\uAE30 {0}\uCD08"
     - name: "\uBBF8\uC644\uC131 \uC790\uC218\uD2C0"
       set: 
       cost: 5
       stat: 0
-      value: 7
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 1, y: 0}
@@ -40363,36 +40392,53 @@ MonoBehaviour:
       - {x: 1, y: 1}
       icon: {fileID: 21300000, guid: 805b090be0ea6c142b43178b7030ed08, type: 3}
       flavor: "\uB05D\uB0B4 \uC218\uB193\uC9C0 \uBABB\uD55C \uADF8\uB9BC."
-      effect: 8
-      effectValue: 0.3
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherHoop
+      traitArgs:
+      - 1500
+      - 3
+      - 1
+      - 5000
+      - 2
+      - 0.8
+      traitText: "\u2605 \uC218\uB193\uAE30 (\uC0C1\uC2DC) \u2014 \uB193\uC778 \uC2E4
+        \uC138 \uAC00\uB2E5\uC774 \uC5C7\uAC08\uB824 \uC0BC\uAC01\uD615\uC744 \uC774\uB8E8\uBA74
+        \uC548\uC758 \uC801\uC744 {4}\uCD08 \uBB36\uACE0 \uACF5\uACA9\uB825 \xD7{1}
+        \uC774\uC0C1 \uD53C\uD574 (\uB113\uC744\uC218\uB85D \uC148). \uC4F4 \uC2E4\uC740
+        \uD480\uB9AC\uACE0 \uD138\uC2E4\uC744 \uB3CC\uB824\uBC1B\uB294\uB2E4"
     - name: "\uC544\uBC84\uC9C0\uC758 \uBE48 \uC2E4\uD328"
       set: 
       cost: 5
       stat: 5
-      value: 2
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 0, y: 1}
       - {x: 0, y: 2}
       icon: {fileID: 21300000, guid: bba8bff547ad84c499e91b9ca58c952c, type: 3}
       flavor: "\uC2E4\uC774 \uC804\uBD80 \uD480\uB824 \uB098\uAC04 \uBE48 \uC2E4\uD328."
-      effect: 10
-      effectValue: 0.1
-      effectParam: 4
+      effect: 0
+      effectValue: 0
+      effectParam: 0
       desireStart: 0
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherSpool
+      traitArgs:
+      - 22
+      - 260
+      - 2
+      - 90
+      traitText: "\u2605 \uB418\uAC10\uAE30 (Q) \u2014 \uBC18\uACBD {1} \uC548\uC758
+        \uC801\uC744 \uB0B4 \uC55E \uD55C \uC810\uC73C\uB85C \uAC10\uC544 {2}\uCD08
+        \uBB36\uACE0, \uC801 \uD0C4\uC744 \uC9C0\uC6B0\uACE0, \uD138\uC2E4\uC744
+        \uAC00\uB4DD \uCC44\uC6B4\uB2E4. \uB300\uAE30 {0}\uCD08"
     - name: "\uC774\uB984 \uC5C6\uB294 \uC218\uD2C0"
       set: 
       cost: 5
       stat: 0
-      value: 6
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 1, y: 0}
@@ -40401,18 +40447,23 @@ MonoBehaviour:
       icon: {fileID: 21300000, guid: 83cb59559d60f4943af320a8cd502b48, type: 3}
       flavor: "\uC774\uB984\uC744 \uC218\uB193\uC73C\uB824\uB358 \uC790\uB9AC\uAC00
         \uBE44\uC5B4 \uC788\uB2E4."
-      effect: 12
-      effectValue: 0.6
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 0
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherName
+      traitArgs:
+      - 40
+      - 8
+      traitText: "\u2605 \uC774\uB984 \uC0C8\uAE30\uAE30 (Q) \u2014 \uB9DE\uB2FF\uC740
+        \uC138\uD2B8 \uD558\uB098\uB97C {1}\uCD08 \uB3D9\uC548 \uCD5C\uB300 \uB2E8\uACC4(8\uAC1C
+        \uC0C8 \uB2A5\uB825 \uD3EC\uD568)\uB85C \uB04C\uC5B4\uC62C\uB9B0\uB2E4. \uB300\uAE30
+        {0}\uCD08"
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uC544\uBC84\uC9C0\uC758 \uC7AC\uB2E8 \uB3C4\uC548"
       set: 
       cost: 5
       stat: 0
-      value: 6
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 1, y: 0}
@@ -40420,18 +40471,26 @@ MonoBehaviour:
       flavor: "\uC544\uBC84\uC9C0\uAC00 \uCC98\uC74C \uADF8\uB9B0 \uC7AC\uB2E8\uC120.
         \uC5B4\uB5A4 \uC8C4\uB4E0 \uB9DE\uCDB0 \uC790\uB97C \uC218 \uC788\uB2E4.
         \uBD89\uC740 \uC2E4\uC774 \uC2A4\uBA70 \uC788\uB2E4."
-      effect: 15
-      effectValue: 0.35
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 15
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherCut
+      traitArgs:
+      - 16
+      - 8
+      - 0.5
+      - 36
+      traitText: "\u2605 \uC7AC\uB2E8\uC120 (Q) \u2014 \uACA8\uB208 \uCABD\uC73C\uB85C
+        \uC7AC\uB2E8\uC120\uC744 \uAE0B\uACE0 {2}\uCD08 \uB4A4 \uC798\uB77C, \uC120
+        \uC704 \uBAA8\uB4E0 \uC801\uC5D0\uAC8C \uACF5\uACA9\uB825 \xD7{1} \uD53C\uD574\uC640
+        \uBA54\uC778 \uC138\uD2B8 \uBD80\uAC00 \uD6A8\uACFC(\uCD5C\uB300 \uC138\uAE30).
+        \uB300\uAE30 {0}\uCD08"
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uD0D1 \uBB38\uC7A5 \uACE8\uBB34"
       set: 
       cost: 5
       stat: 2
-      value: 24
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 0, y: 1}
@@ -40439,18 +40498,25 @@ MonoBehaviour:
       flavor: "\uD0D1\uC758 \uBB38\uC7A5\uC774 \uC0C8\uACA8\uC9C4 \uACE8\uBB34. \uB204\uAD6C\uC758
         \uC190\uC5D0\uB3C4 \uB9DE\uB294\uB2E4. \uBD89\uC740 \uC2E4\uC774 \uC2A4\uBA70
         \uC788\uB2E4."
-      effect: 11
-      effectValue: 5
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 15
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherThimble
+      traitArgs:
+      - 12
+      - 2
+      - 3
+      traitText: "\u2605 \uACE8\uBB34 \uBC1B\uAE30 (Q) \u2014 {1}\uCD08 \uB3D9\uC548
+        \uBC1B\uB294 \uD53C\uD574\uB97C \uBAA8\uB450 \uB9C9\uACE0 \uB54C\uB9B0 \uC801\uC5D0\uAC8C
+        \uACF5\uACA9\uB825 \xD7{2}\uB85C \uB9DE\uBC1B\uC544\uCE5C\uB2E4. \uB9C9\uC740
+        \uD0C4\uC740 \uBC14\uB298\uC774 \uB418\uC5B4 \uB418\uB3CC\uC544\uAC04\uB2E4.
+        \uB300\uAE30 {0}\uCD08"
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uB0A1\uC740 \uBC14\uB298\uC9D1"
       set: 
       cost: 5
       stat: 3
-      value: 0.3
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 1, y: 0}
@@ -40459,18 +40525,24 @@ MonoBehaviour:
       flavor: "\uBC14\uB298\uC774 \uAC00\uB4DD \uAF42\uD600 \uC788\uB358 \uC9D1.
         \uD558\uB098\uB3C4 \uB0A8\uC9C0 \uC54A\uC558\uB2E4. \uBD89\uC740 \uC2E4\uC774
         \uC2A4\uBA70 \uC788\uB2E4."
-      effect: 7
-      effectValue: 2
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 15
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherCase
+      traitArgs:
+      - 20
+      - 6
+      - 2.5
+      traitText: "\u2605 \uBE48 \uBC14\uB298\uC9D1 (Q) \u2014 {1}\uCD08 \uB3D9\uC548
+        \uD138\uC2E4 \uC5C6\uC774 {2}\uBC30 \uBE60\uB974\uAC8C \uC3DC\uB2E4. \uB05D\uB098\uB294
+        \uC21C\uAC04 \uBC15\uD78C \uC2E4\uC744 \uD55C \uBC88\uC5D0 \uB2F9\uAE34\uB2E4.
+        \uB300\uAE30 {0}\uCD08"
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uAE08 \uAC04 \uC548\uACBD"
       set: 
       cost: 5
       stat: 0
-      value: 6
+      value: 0
       shape:
       - {x: 1, y: 0}
       - {x: 0, y: 0}
@@ -40478,18 +40550,26 @@ MonoBehaviour:
       icon: {fileID: 21300000, guid: 6d12a03dda344f3479859e02504fa8ef, type: 3}
       flavor: "\uC544\uBC84\uC9C0\uAC00 \uC704\uCE35\uC744 \uC62C\uB824\uB2E4\uBCF4\uB358
         \uC548\uACBD. \uBD89\uC740 \uC2E4\uC774 \uC2A4\uBA70 \uC788\uB2E4."
-      effect: 14
-      effectValue: 0.25
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 15
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherGlasses
+      traitArgs:
+      - 20
+      - 4
+      - 0.25
+      - 0.4
+      traitText: "\u2605 \uACE0\uCCD0 \uC4F0\uAE30 (Q) \u2014 {1}\uCD08 \uB3D9\uC548
+        \uC801\uACFC \uD0C4\uC774 {2%} \uBE60\uB974\uAE30\uB85C \uB290\uB824\uC9C0\uACE0
+        \uB2F9\uAE30\uAE30\uB294 \uBAA8\uB450 \uCE58\uBA85\uD0C0. \uC0C1\uC2DC: \uC801\uC758
+        \uACF5\uACA9 \uC608\uACE0\uAC00 {3}\uCD08 \uBA3C\uC800 \uBCF4\uC778\uB2E4.
+        \uB300\uAE30 {0}\uCD08"
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uBBF8\uC644\uC131 \uC790\uC218\uD2C0"
       set: 
       cost: 5
       stat: 0
-      value: 10.5
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 1, y: 0}
@@ -40498,18 +40578,28 @@ MonoBehaviour:
       icon: {fileID: 21300000, guid: 54a6dfffc74b1214688f3323e2adbadf, type: 3}
       flavor: "\uB05D\uB0B4 \uC218\uB193\uC9C0 \uBABB\uD55C \uADF8\uB9BC. \uBD89\uC740
         \uC2E4\uC774 \uC2A4\uBA70 \uC788\uB2E4."
-      effect: 8
-      effectValue: 0.5
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 15
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherHoop
+      traitArgs:
+      - 1200
+      - 4.5
+      - 1.5
+      - 5000
+      - 2.5
+      - 0.6
+      traitText: "\u2605 \uC218\uB193\uAE30 (\uC0C1\uC2DC) \u2014 \uB193\uC778 \uC2E4
+        \uC138 \uAC00\uB2E5\uC774 \uC5C7\uAC08\uB824 \uC0BC\uAC01\uD615\uC744 \uC774\uB8E8\uBA74
+        \uC548\uC758 \uC801\uC744 {4}\uCD08 \uBB36\uACE0 \uACF5\uACA9\uB825 \xD7{1}
+        \uC774\uC0C1 \uD53C\uD574 (\uB113\uC744\uC218\uB85D \uC148). \uC4F4 \uC2E4\uC740
+        \uD480\uB9AC\uACE0 \uD138\uC2E4\uC744 \uB3CC\uB824\uBC1B\uB294\uB2E4"
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uC544\uBC84\uC9C0\uC758 \uBE48 \uC2E4\uD328"
       set: 
       cost: 5
       stat: 5
-      value: 3
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 0, y: 1}
@@ -40517,18 +40607,25 @@ MonoBehaviour:
       icon: {fileID: 21300000, guid: 07d031ac49df6ca41aca501928e9745c, type: 3}
       flavor: "\uC2E4\uC774 \uC804\uBD80 \uD480\uB824 \uB098\uAC04 \uBE48 \uC2E4\uD328.
         \uBD89\uC740 \uC2E4\uC774 \uC2A4\uBA70 \uC788\uB2E4."
-      effect: 10
-      effectValue: 0.15
-      effectParam: 4
+      effect: 0
+      effectValue: 0
+      effectParam: 0
       desireStart: 15
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherSpool
+      traitArgs:
+      - 18
+      - 300
+      - 2.5
+      - 90
+      traitText: "\u2605 \uB418\uAC10\uAE30 (Q) \u2014 \uBC18\uACBD {1} \uC548\uC758
+        \uC801\uC744 \uB0B4 \uC55E \uD55C \uC810\uC73C\uB85C \uAC10\uC544 {2}\uCD08
+        \uBB36\uACE0, \uC801 \uD0C4\uC744 \uC9C0\uC6B0\uACE0, \uD138\uC2E4\uC744
+        \uAC00\uB4DD \uCC44\uC6B4\uB2E4. \uB300\uAE30 {0}\uCD08"
     - name: "\uBD89\uAC8C \uBB3C\uB4E0 \uC774\uB984 \uC5C6\uB294 \uC218\uD2C0"
       set: 
       cost: 5
       stat: 0
-      value: 9
+      value: 0
       shape:
       - {x: 0, y: 0}
       - {x: 1, y: 0}
@@ -40537,13 +40634,18 @@ MonoBehaviour:
       icon: {fileID: 21300000, guid: 62f48c4b24af6794182c83ce7526688f, type: 3}
       flavor: "\uC774\uB984\uC744 \uC218\uB193\uC73C\uB824\uB358 \uC790\uB9AC\uAC00
         \uBE44\uC5B4 \uC788\uB2E4. \uBD89\uC740 \uC2E4\uC774 \uC2A4\uBA70 \uC788\uB2E4."
-      effect: 12
-      effectValue: 1
+      effect: 0
+      effectValue: 0
       effectParam: 0
       desireStart: 15
-      trait: 
-      traitArgs: []
-      traitText: 
+      trait: fatherName
+      traitArgs:
+      - 32
+      - 10
+      traitText: "\u2605 \uC774\uB984 \uC0C8\uAE30\uAE30 (Q) \u2014 \uB9DE\uB2FF\uC740
+        \uC138\uD2B8 \uD558\uB098\uB97C {1}\uCD08 \uB3D9\uC548 \uCD5C\uB300 \uB2E8\uACC4(8\uAC1C
+        \uC0C8 \uB2A5\uB825 \uD3EC\uD568)\uB85C \uB04C\uC5B4\uC62C\uB9B0\uB2E4. \uB300\uAE30
+        {0}\uCD08"
     - name: "\uC131\uB0E5 \uBC14\uB298"
       set: wrath
       cost: 1
@@ -49314,6 +49416,8 @@ MonoBehaviour:
       key: 44
     - action: 13
       key: 45
+    - action: 14
+      key: 31
     altKeys:
     - action: 0
       key: 63
@@ -49352,6 +49456,21 @@ MonoBehaviour:
     tone: 0.5
     paper: 1
     vignette: 1
+  mythic:
+    core: {r: 1, g: 0.86, b: 0.52, a: 1}
+    glow: {r: 1, g: 0.7, b: 0.32, a: 1}
+    shade: {r: 0.08, g: 0.05, b: 0.1, a: 0.55}
+    ready: "\uC900\uBE44"
+    seconds: '{0}'
+    passive: "\uC0C1\uC2DC"
+    blocked: "\uB9C9\uC74C"
+    noSet: "\uB9DE\uB2FF\uC740 \uC138\uD2B8\uAC00 \uC5C6\uC5B4 \uC0C8\uAE38 \uC774\uB984\uC774
+      \uC5C6\uB2E4"
+    borrowed: "{0}\uC758 \uC774\uB984\uC744 \uC0C8\uACBC\uB2E4"
+    sewn: "\uC218\uB193\uAE30"
+    flashTime: 0.25
+    shake: 6
+    cutLength: 1400
 --- !u!1 &1610423764
 GameObject:
   m_ObjectHideFlags: 0

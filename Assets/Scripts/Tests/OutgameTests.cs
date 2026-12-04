@@ -217,17 +217,25 @@ namespace TOD.Tests
         [Test]
         public void ColumnUpgradeBoostsChosenColumns()
         {
+            // 30차: 신화 도안도 숫자 능력치 대신 고유 능력이 돼 능력치 있는 조각이 데이터에 없다 → 시험 동안만 능력치를 단다 (코드 경로는 그대로)
             Profile p = EmptyProfile();
-            Gear.AddItem(db, p, db.diary.entries.First(e => db.gear.pieces[e.patternKind].value > 0).patternKind);
-            PieceDef def = Gear.Def(db, p.items[0]);
-            int cells = def.shape.Length;
-            p.placements.Add(new Placement { id = p.items[0].id, x = 0, y = 3 });   // 위쪽 줄 강화에는 안 걸리는 아래 줄
-            float plain = Gear.Stats(db, p)[def.stat];
-            p.colLines.AddRange(Enumerable.Range(0, Gear.Dimensions(db, p).width));   // 모든 세로 줄
-            float boosted = Gear.Stats(db, p)[def.stat];
-            Assert.Greater(boosted, plain);
-            Assert.AreEqual(def.value * (1 + db.gear.rowBonus), boosted, .001f);
-            Assert.Greater(cells, 0);
+            int kind = db.diary.entries[0].patternKind;
+            PieceDef def = db.gear.pieces[kind];
+            (StatKind stat, float value) saved = (def.stat, def.value);
+            try
+            {
+                def.stat = StatKind.Damage; def.value = 5;
+                Gear.AddItem(db, p, kind);
+                int cells = def.shape.Length;
+                p.placements.Add(new Placement { id = p.items[0].id, x = 0, y = 3 });   // 위쪽 줄 강화에는 안 걸리는 아래 줄
+                float plain = Gear.Stats(db, p)[def.stat];
+                p.colLines.AddRange(Enumerable.Range(0, Gear.Dimensions(db, p).width));   // 모든 세로 줄
+                float boosted = Gear.Stats(db, p)[def.stat];
+                Assert.Greater(boosted, plain);
+                Assert.AreEqual(def.value * (1 + db.gear.rowBonus), boosted, .001f);
+                Assert.Greater(cells, 0);
+            }
+            finally { def.stat = saved.stat; def.value = saved.value; }
         }
 
         // 19차: 옛 저장(version 1, 2)의 조각은 모두 버린다(시작 조각은 이제 한 번 쓰고 사라짐). 파편은 그대로,
@@ -311,6 +319,32 @@ namespace TOD.Tests
             Assert.AreEqual(2, stats.groups["wrath"].size, "분노 1 + 도안");
             Assert.AreEqual(2, stats.groups["sloth"].size, "나태 1 + 도안");
             Assert.AreEqual(0, stats.groups["envy"].size, "안 맞닿은 세트에는 안 셈");
+        }
+
+        // 30차: 도안은 맞닿은 덩어리를 다음 단계 문턱까지 채운다 (분노 3개 = 1단계 → 도안을 붙이면 4개 = 2단계)
+        [Test]
+        public void MythicFillsToNextTier()
+        {
+            DiaryEntry entry = db.diary.entries.First(e => db.gear.pieces[e.patternKind].shape.Length == 2);
+            Profile p = EmptyProfile();
+            p.best = 99;
+            int single = Enumerable.Range(0, db.gear.pieces.Length).First(k => db.gear.pieces[k].set == "wrath" && db.gear.pieces[k].shape.Length == 1);
+            for (int i = 0; i < 3; i++)
+            {
+                Gear.AddItem(db, p, single);
+                p.placements.Add(new Placement { id = p.items[^1].id, x = 0, y = i });
+            }
+            GearStats before = Gear.Stats(db, p);
+            Assert.AreEqual(3, before.groups["wrath"].size);
+            Assert.AreEqual(1, before.groups["wrath"].tier);
+            p.mythicPick = entry.floor;
+            Mythic.Ensure(db, p);
+            OwnedItem myth = p.items.First(i => Mythic.IsMythic(db, i.kind));
+            int turns = db.gear.pieces[myth.kind].shape[1].x != 0 ? 0 : 1;
+            p.placements.Add(new Placement { id = myth.id, x = 1, y = 0, turns = turns });
+            GearStats after = Gear.Stats(db, p);
+            Assert.AreEqual(4, after.groups["wrath"].size, "분노 3 + 도안 = 다음 문턱 4");
+            Assert.AreEqual(2, after.groups["wrath"].tier, "단계 하나가 더 켜짐");
         }
 
         Vector2Int FreeSpot(Profile p, int kind)

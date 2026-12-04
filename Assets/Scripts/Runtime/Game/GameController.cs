@@ -26,7 +26,7 @@ namespace TOD
         UiScreen screen = UiScreen.Lobby;
         UiScreen roomReturn = UiScreen.Lobby;
         (Outcome outcome, int floor, int kills)? summary;
-        bool paused, animatingDeath, holdingFire, fireRequested, pullRequested, dashRequested;
+        bool paused, animatingDeath, holdingFire, fireRequested, pullRequested, dashRequested, skillRequested;
         float deathClock, lastWhisper;
         int heldLevelUps;   // 창이 떠 있는 동안 붙잡아 둔 레벨업 (닫으면 연출)
         float frameClock = -1;   // 24차: 전투 그림 시계 (프레임 스톱 동안 멈춤)
@@ -814,6 +814,7 @@ namespace TOD
             if (Settings.Pressed(KeyAction.StartRun) && screen == UiScreen.Lobby && Run == null && Opened == "") StartRun();
             if (Settings.Pressed(KeyAction.Rotate) && (screen == UiScreen.Inventory || runInventory)) Rotate();
             if (IsCombat && Settings.Pressed(KeyAction.Dash)) dashRequested = true;
+            if (IsCombat && Settings.Pressed(KeyAction.Skill)) skillRequested = true;   // 30차 아버지의 도안 능력
             if (IsCombat && Run.freeze <= 0) DrinkPotion();   // 23차 포션: 숫자키 1~5
             bool interact = Settings.Pressed(KeyAction.Interact);
             if (interact && ui.TalkOpen) AdvanceTalk();            // 26차 아래 대화창: 다 찍기 → 닫기 (GameController.Npc.cs)
@@ -877,6 +878,7 @@ namespace TOD
             input.shoot = holdingFire || fireRequested;
             input.pull = pullRequested;
             input.dash = dashRequested;
+            input.skill = skillRequested;
             input.aim = aim;
             return input;
         }
@@ -896,10 +898,10 @@ namespace TOD
             {
                 bool canAct = Run.freeze <= 0;
                 Combat.Update(Run, dt, FloorFading ? new CombatInput { aim = aim } : ReadCombatInput());   // 23차: 넘어가는 동안은 제자리
-                if (canAct) { fireRequested = false; pullRequested = false; dashRequested = false; }
+                if (canAct) { fireRequested = false; pullRequested = false; dashRequested = false; skillRequested = false; }
                 if (Combat.DesireFraction(Run) >= db.desire.highFraction && Clock - lastWhisper > whisperInterval) { sound.Play("whisper"); lastWhisper = Clock; }
             }
-            else { fireRequested = false; pullRequested = false; dashRequested = false; holdingFire = false; }
+            else { fireRequested = false; pullRequested = false; dashRequested = false; skillRequested = false; holdingFire = false; }
             if (Run != null)
             {
                 foreach (GameEvent e in Run.events)
@@ -924,6 +926,7 @@ namespace TOD
                 ApplyPostFx();
                 ui.UpdateHud(Run, Combat);
                 ui.UpdatePotions(Run);   // 23차 포션 칸 (GameUI.Potions.cs)
+                ui.UpdateMythicSkill(Run, Combat);   // 30차 아버지의 도안 능력 칸 (GameUI.Mythic.cs)
                 ui.UpdateMeta(Profile);
                 SyncDialog();
                 if (Opened == "shop" && Run != null)
@@ -968,7 +971,7 @@ namespace TOD
         void OnApplicationFocus(bool focus)
         {
             if (focus) return;
-            holdingFire = false; fireRequested = false; pullRequested = false; dashRequested = false;
+            holdingFire = false; fireRequested = false; pullRequested = false; dashRequested = false; skillRequested = false;
             if (IsCombat && (autopilot == null || !autopilot.isActiveAndEnabled)) TogglePause();
         }
     }

@@ -737,6 +737,7 @@ namespace TOD
         public TalkConfig talk;               // 26차: 아래 대화창, 주인공 얼굴 (TalkData.cs)
         public SettingsConfig settings;       // 24차: 환경설정 기본값과 기본 키 (SettingsData.cs)
         public PostFxLook postFx;             // 24차: 전투 후처리 세기 (잉크 외곽선, 색 보정, 종이 결, 비네트) — PostFxData.cs
+        public MythicConfig mythic;           // 30차: 아버지의 도안 고유 능력 공통 (MythicData.cs). 도안마다 수치는 gear.pieces[].trait*
 
         public EnemyType Enemy(string id) => Array.Find(enemies.types, t => t.id == id);
         public AugmentDef Augment(string id) => Array.Find(augments.augments, a => a.id == id);

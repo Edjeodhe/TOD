@@ -730,8 +730,7 @@ namespace TOD.Tests
         [Test]
         public void ItemEffectsApply()
         {
-            // 28차: 죄종 조각의 고유 효과는 빠지고 신화 도안에만 남음 (도안은 등반 가방에 따로 들어감) → 효과만 직접 단다
-            Assert.GreaterOrEqual(System.Array.FindIndex(db.gear.pieces, d => d.effect == ItemEffect.Giant), 0);
+            // 28차: 죄종 조각의 고유 효과는 빠지고 신화 도안에만 남음 → 30차: 도안도 고유 능력(trait)으로 바뀌어 데이터에는 없음. 효과만 직접 단다 (코드 경로는 그대로)
             var giant = new PieceDef { effect = ItemEffect.Giant, effectValue = .3f };
             RunState r = NewRun();
             r.gearStats.effects.Add(giant);

@@ -294,6 +294,7 @@ namespace TOD
         public void RefreshGear(RunState r)
         {
             GearStats before = r.gearStats, after = Gear.Stats(db, r.bag);
+            BoostBorrowed(r, after);   // 30차 이름 없는 수틀: 빌린 세트는 지속 동안 최대 단계
             r.damage += after[StatKind.Damage] - before[StatKind.Damage];
             r.recharge += after[StatKind.Recharge] - before[StatKind.Recharge];
             float hp = Round(after[StatKind.Health] - before[StatKind.Health]);
@@ -748,6 +749,7 @@ namespace TOD
         {
             Player p = r.player;
             if (r.devGod) return false;   // 개발자 모드: 무적
+            if (MythicGuard(r, source)) return false;   // 30차 탑 문장 골무: 막고 맞받아침
             if (p.dash > 0 || p.dashGrace > 0)
             {
                 if (!p.dodged)
@@ -816,7 +818,8 @@ namespace TOD
         {
             Player p = r.player;
             if (p.shotCooldown > 0 || p.dash > 0) return;
-            if (r.yarn < 1)
+            bool free = MythicFreeShot(r);   // 30차 낡은 바늘집: 털실 없이 빠르게
+            if (r.yarn < 1 && !free)
             {
                 if (r.dry <= 0) Event(r, "empty", M.emptyYarn);
                 r.dry = H.dryTime;
@@ -826,8 +829,8 @@ namespace TOD
             float dx = aim.x - p.x, dy = (aim.y - p.y) * A.projectionY;
             if (Hypot(dx, dy) < H.aimDeadZone) return;
             Vector2 dir = Unit(dx, dy);
-            r.yarn -= 1;
-            p.shotCooldown = r.fireInterval;
+            if (!free) r.yarn -= 1;
+            p.shotCooldown = r.fireInterval / MythicFireRate(r);
             p.facing = dir.x >= 0 ? 1 : -1;
             p.angle = Mathf.Atan2(dir.y, dir.x);
             Act(p, HeroAction.Shoot);
@@ -843,7 +846,7 @@ namespace TOD
                 {
                     x = p.x, y = p.y, vx = Mathf.Cos(a), vy = Mathf.Sin(a) / A.projectionY, speed = db.needle.launch * db.needle.start,
                     range = r.reach, maxRange = r.reach, state = StrandState.Flight, bounce = r.rules.Contains("bounce"), birth = r.time, element = r.element,
-                    extra = i > 0,
+                    extra = i > 0 || free,   // 털실 없이 나간 바늘은 당겨도 털실을 돌려주지 않는다
                 });
             }
             p.recoil = new Timed { x = -dir.x, y = -dir.y, time = F.recoilTime, max = F.recoilTime };
@@ -1017,6 +1020,7 @@ namespace TOD
                 float taken = 1 + (e.curseTime > 0 ? e.curse : 0) + (e.dazeTime > 0 ? e.dazeTaken : 0);   // 어둠 저주 · 넋 놓음: 받는 피해 증가
                 float critChance = H.critChance + (r.gearStats?.Effect(ItemEffect.Pedestal) ?? 0);   // 22차 왕좌의 바늘
                 critChance *= WeatherCritScale(r);                                                   // 24차 시기 층 날씨
+                critChance += MythicCrit(r);                                                         // 30차 금 간 안경: 고쳐 쓴 동안 모두 치명타
                 var hit = new PullHit { enemy = e, count = count, direct = own, bound = binding, strands = strands.Where(st => st.target == e).ToList() };
                 critChance += SinsCritBonus(r, hit);   // 28차-frame 죄종 CritBonus
                 bool crit = critChance > 0 && r.random() < critChance;   // 치명타: 이 타격 피해 전체
@@ -1427,6 +1431,7 @@ namespace TOD
                         : e.type.id == "shooter" || (boss && r.random() < E.bossShotChance) ? EnemyAction.WindupShot : EnemyAction.WindupDash;
                     e.timer = e.action == EnemyAction.WindupDash ? (enraged ? E.enragedWindupDash : E.windupDash)
                         : e.action == EnemyAction.WindupShot ? E.windupShot : E.windupMelee;
+                    e.timer += MythicForesight(r);   // 30차 금 간 안경: 공격 준비가 길어 먼저 보인다
                 }
             }
             else if (e.action == EnemyAction.Charge)
@@ -1559,6 +1564,7 @@ namespace TOD
                     if (move.x != 0) p.facing = Mathf.Sign(move.x);
                 }
             }
+            UpdateMythic(r, dt, input);   // 30차 아버지의 도안 능력 (CombatMythic.cs)
             if (input.shoot) Fire(r, input.aim);
             if (r.yarn < YarnMax(r))
             {
@@ -1573,7 +1579,7 @@ namespace TOD
             foreach (Enemy dead in r.enemies.Where(e => e.hp <= 0).ToList()) Retire(r, dead);
 
             if (r.phase == Phase.Combat && r.roundKind == RoundKind.Survival && r.elapsed < r.roundLength) UpdateSpawns(r, dt);
-            float worldDt = p.dash > 0 ? dt * F.dashSlow : dt;
+            float worldDt = (p.dash > 0 ? dt * F.dashSlow : dt) * MythicWorldScale(r);   // 30차 금 간 안경: 고쳐 쓴 동안 적·탄이 느려짐
             foreach (Enemy e in r.enemies.ToList())
             {
                 if (r.outcome != Outcome.None) break;
@@ -1596,6 +1602,7 @@ namespace TOD
                 b.x += b.vx * worldDt; b.y += b.vy * worldDt; b.age += worldDt;
                 if (!b.spent && r.outcome == Outcome.None && LineDistance(p.x, p.y, from, b) < H.bulletHitRadius)
                 {
+                    if (MythicReflect(r, b)) return true;   // 30차 탑 문장 골무: 탄을 바늘로 되돌려 쏨
                     if (DamagePlayer(r, b.hit))
                     {
                         if (b.boss != null && b.boss.IsBoss && b.boss.hp > 0) BossElementHit(r, b.boss, b.hit);   // 보스 탄: 속성 효과
