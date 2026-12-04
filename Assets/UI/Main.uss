@@ -107,11 +107,14 @@ Button:disabled { opacity: 0.5; }
 .hud { padding: 22px 26px; }
 .status { position: absolute; left: 18px; top: 14px; width: 400px; }
 /* 25차: 등반 기록은 오른쪽 위 줄(골드·파편·일시정지) 밑, 여백을 줄임 */
-.route { position: absolute; right: 18px; top: 86px; width: 290px; padding: 16px 20px 14px 20px; }
-.route .section-head { margin-bottom: 6px; }
-.route .round { padding: 3px 8px; margin-bottom: 2px; }
-.route .round .num { width: 24px; height: 24px; margin-right: 10px; }
-.route .route-info { margin: 6px 2px 0 2px; min-height: 0; }
+/* 29차: 종이를 키우고(290 → 340) 찢긴 가장자리에서 글자를 떼어 놓음, 줄 사이·자간을 넓힘 */
+.route { position: absolute; right: 18px; top: 86px; width: 340px; padding: 26px 32px 34px 30px; }
+.route .section-head { margin-top: 12px; margin-bottom: 12px; padding-bottom: 10px; border-bottom-width: 1px; border-color: rgba(214, 176, 110, 0.28); }
+.route .section-head .mark { margin-right: 10px; }
+.route .section-head .heading { font-size: 23px; letter-spacing: 2px; }
+.route .round { padding: 6px 12px; margin-bottom: 6px; font-size: 16px; letter-spacing: 1px; }
+.route .round .num { width: 26px; height: 26px; margin-right: 14px; letter-spacing: 0; }
+.route .route-info { margin: 12px 4px 0 6px; min-height: 0; letter-spacing: 1px; }
 .section-head { flex-direction: row; align-items: center; margin-bottom: 14px; }
 .section-head .mark { color: #d6b06e; margin-right: 8px; }
 .section-head .heading { flex-grow: 1; font-size: 24px; color: #f0e2c8; -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset"); -unity-text-outline-width: 1px; -unity-text-outline-color: #1a1013; }
@@ -608,6 +611,8 @@ Button:disabled { opacity: 0.5; }
 .puzzle-name { color: #f6e8d2; font-size: 24px; margin-bottom: 4px; -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset"); -unity-text-outline-width: 1px; -unity-text-outline-color: #1a1013; }
 .puzzle-effect { color: #f2d27e; font-size: 15px; -unity-text-align: upper-center; margin-bottom: 6px; -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset"); white-space: normal; }
 .puzzle-shape { width: 56px; height: 30px; margin: 4px 0 6px 0; }
+/* 29차: 조각 고르는 카드의 모양 칸은 1.6배 scale 이라 레이아웃보다 크게 그려짐 → 효과 글자와 확실히 떨어지게 위 여백, 카드 아래 점선과도 띄움 */
+.puzzle-shape.offer-shape { margin: 26px 0 14px 0; }
 .puzzle-text { color: #cdbcaa; font-size: 15px; white-space: normal; -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset"); }
 
 /* ---------- 다시 굴리기 · 등급 번쩍임 · 등반 중 재봉 상자 ---------- */
@@ -721,12 +726,16 @@ Button:disabled { opacity: 0.5; }
 }
 
 /* 25차 3부: 왼쪽 위 상태 판 = 체력(굵게) + 욕망(얇은 띠)만 */
-.panel.status { width: 330px; padding: 16px 22px 12px 22px; }
-.status .stat { margin-bottom: 4px; }
-.status .stat-label { margin-bottom: 0; }
-.status .stat-label .icon { width: 26px; height: 26px; margin-right: 6px; }
-.status .stat-hp .stat-label { font-size: 17px; }
-.status .stat-hp .value { font-size: 17px; }
+/* 29차: 종이를 키우고(330 → 384) 찢긴 가장자리에서 아이콘·글자를 떼어 놓음. 아이콘과 글자는 같은 줄 높이로 가운데 맞춤 */
+.panel.status { width: 384px; padding: 26px 32px 30px 30px; }
+.status .stat { margin-bottom: 10px; }
+.status .stat-desire { margin-bottom: 0; }
+.status .stat-label { margin-bottom: 4px; height: 30px; padding: 0 4px 0 2px; }
+.status .stat-label .icon { width: 28px; height: 28px; margin-right: 12px; flex-shrink: 0; }
+.status .stat-label > Label { -unity-text-align: middle-left; letter-spacing: 1px; padding: 0; }
+.status .stat-hp .stat-label { font-size: 18px; }
+.status .stat-hp .value { font-size: 18px; }
+.status .stat-desire .value { font-size: 15px; }
 .status .hp-frame { height: 36px; }
 .status .hp-frame .bar-track { top: 8px; bottom: 9px; }
 .status .desire-frame { height: 22px; }

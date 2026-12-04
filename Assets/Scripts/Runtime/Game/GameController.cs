@@ -36,7 +36,14 @@ namespace TOD
         string pendingUpgrade;
         Shop shop;
 
-        class Shop { public string sale; public float end; public readonly HashSet<string> sold = new(); public bool expired; }
+        // 29차: 진열은 무작위(물품 wares + 조각 pieces), 금화 리롤(rerolls 번 했으면 값 = rerollBase × rerollScale^rerolls)
+        class Shop
+        {
+            public string sale; public float end; public readonly HashSet<string> sold = new(); public bool expired;
+            public readonly List<WareDef> wares = new();
+            public readonly List<int> pieces = new();
+            public int rerolls;
+        }
 
         static readonly int EnabledId = Shader.PropertyToID("_TOD_Enabled"), DesireId = Shader.PropertyToID("_TOD_Desire"), MotionId = Shader.PropertyToID("_TOD_Motion"),
             FlashId = Shader.PropertyToID("_TOD_Flash"), SnapId = Shader.PropertyToID("_TOD_Snap"), HurtId = Shader.PropertyToID("_TOD_Hurt"),
@@ -304,33 +311,75 @@ namespace TOD
         }
         // ---------------------------------------------------------------- shop (단추)
 
+        float Markup => Combat.DesireFraction(Run) >= db.desire.highFraction ? db.desire.priceMarkup : 1;
+
         int Price(WareDef ware)
         {
-            float markup = Combat.DesireFraction(Run) >= db.desire.highFraction ? db.desire.priceMarkup : 1;
             float sale = shop.sale == ware.id && shop.end > Clock ? db.shop.saleDiscount : 1;
-            return Mathf.CeilToInt(ware.basePrice * markup * sale);
+            return Mathf.CeilToInt(ware.basePrice * Markup * sale);
         }
+
+        // 29차: 조각 값 = 등급(cost)별 piecePrices × 욕망 웃돈
+        int PiecePrice(int kind)
+        {
+            int[] prices = db.shop.piecePrices;
+            int cost = db.gear.pieces[kind].cost;
+            return Mathf.CeilToInt((prices != null && cost >= 0 && cost < prices.Length ? prices[cost] : 0) * Markup);
+        }
+
+        int RerollPrice() => Mathf.CeilToInt(Mathf.Max(0, db.shop.rerollBase) * Mathf.Pow(Mathf.Max(1, db.shop.rerollScale), shop.rerolls));
 
         string SaleLabel()
         {
             int seconds = Mathf.CeilToInt(shop.end - Clock);
-            if (seconds <= 0) return db.ui.saleOver;
+            if (seconds <= 0 || shop.sale == null) return db.ui.saleOver;
             if (shop.sold.Contains(shop.sale)) return db.ui.saleSold;
-            return string.Format(db.ui.saleActive, seconds, db.shop.wares.First(w => w.id == shop.sale).name);
+            return string.Format(db.ui.saleActive, seconds, shop.wares.First(w => w.id == shop.sale).name);
+        }
+
+        // 29차: 진열 새로 — 물품은 wares 중 wareSlots 개(겹치지 않게, 옛 '무작위 조각' 물품은 뺌), 조각은 아직 없는 것 중 등급 가중치로 pieceSlots 개.
+        // 반짝 할인은 진열된 물품 중 하나 (시간은 처음 연 때부터 그대로)
+        void Restock()
+        {
+            shop.wares.Clear(); shop.pieces.Clear(); shop.sold.Clear();
+            List<WareDef> pool = db.shop.wares.Where(w => w != null && w.id != "piece").ToList();
+            int wareCount = db.shop.wareSlots > 0 ? db.shop.wareSlots : pool.Count;
+            while (shop.wares.Count < wareCount && pool.Count > 0)
+            {
+                int i = Mathf.Min(pool.Count - 1, Mathf.FloorToInt(Run.random() * pool.Count));
+                shop.wares.Add(pool[i]);
+                pool.RemoveAt(i);
+            }
+            shop.pieces.AddRange(Gear.PickWeighted(db, Gear.Unowned(db, Run.bag), Mathf.Max(0, db.shop.pieceSlots), Run.random, Run.fate > 0 ? (Element)(Run.fate - 1) : Element.Plain));
+            shop.sale = shop.wares.Count > 0 ? shop.wares[Mathf.Min(shop.wares.Count - 1, Mathf.FloorToInt(Run.random() * shop.wares.Count))].id : null;
         }
 
         void ShowShop()
         {
-            shop ??= new Shop { sale = db.shop.wares[Mathf.FloorToInt(Run.random() * db.shop.wares.Length) % db.shop.wares.Length].id, end = Clock + db.shop.saleSeconds };
-            ui.ShowShop(db.shop, Price, w => shop.sold.Contains(w.id), Run.gold, SaleLabel(), Buy);
+            if (shop == null) { shop = new Shop { end = Clock + db.shop.saleSeconds }; Restock(); }
+            ui.ShowShop(shop.wares, shop.pieces, Price, PiecePrice, shop.sold.Contains, shop.end > Clock ? shop.sale : null, Run.gold, SaleLabel(), RerollPrice(), Buy, RerollShop);
+        }
+
+        // 29차: 금화를 내고 진열을 새로 (값은 할 때마다 rerollScale 배)
+        void RerollShop()
+        {
+            if (shop == null || Run == null) return;
+            int cost = RerollPrice();
+            if (Run.gold < cost) { MerchantSay(MerchantCue.NoMoney); return; }
+            Run.gold -= cost;
+            shop.rerolls++;
+            Restock();
+            sound.Play("loot");
+            ShowShop();
         }
 
         void Buy(string id)
         {
-            WareDef ware = db.shop.wares.First(w => w.id == id);
             if (shop.sold.Contains(id)) { MerchantSay(MerchantCue.SoldOut); return; }
+            if (id.StartsWith("piece:")) { BuyPiece(id); return; }
+            WareDef ware = shop.wares.FirstOrDefault(w => w.id == id);
+            if (ware == null) return;
             if (Run.gold < Price(ware)) { MerchantSay(MerchantCue.NoMoney); return; }
-            if (id == "piece" && Gear.Unowned(db, Run.bag).Count == 0) { ui.Say(db.ui.ownedAll); MerchantSay(MerchantCue.SoldOut); return; }   // 아이템은 고유: 다 가졌으면 팔지 않는다
             bool potionWare = Potions.Def(db, ware.potion) != null;   // 23차: 포션은 사서 포션 칸에 (칸이 가득이면 못 삼)
             if (potionWare && !Potions.CanAdd(db, Run.potions, ware.potion)) { ui.Say(db.potions.full); MerchantSay(MerchantCue.SoldOut); return; }
             Run.gold -= Price(ware);
@@ -341,9 +390,25 @@ namespace TOD
             {
                 case "heal": Run.hp = Mathf.Min(Run.maxHp, Run.hp + ware.amount * potion); break;
                 case "pure": Combat.AdjustDesire(Run, -ware.amount * potion); break;
-                case "piece": ui.Say(string.Format(db.messages.loot, Gear.AddItem(db, Run.bag, -1, Run.random)?.name)); break;
                 case "buff": Run.damage += ware.amount; break;
             }
+            Gear.Save(db, Profile);
+            sound.Play("loot");
+            MerchantSay(MerchantCue.Buy);
+            ShowShop();
+        }
+
+        // 29차: 조각 사기 — 이번 등반 가방에 (재봉 상자 I 에서 배치)
+        void BuyPiece(string id)
+        {
+            if (!int.TryParse(id.Substring("piece:".Length), out int kind) || !shop.pieces.Contains(kind)) return;
+            if (Gear.Owns(Run.bag, kind)) { shop.sold.Add(id); MerchantSay(MerchantCue.SoldOut); ShowShop(); return; }
+            int cost = PiecePrice(kind);
+            if (Run.gold < cost) { MerchantSay(MerchantCue.NoMoney); return; }
+            Run.gold -= cost;
+            shop.sold.Add(id);
+            PieceDef def = Gear.AddItem(db, Run.bag, kind);
+            ui.Say(string.Format(db.messages.loot, def?.name));
             Gear.Save(db, Profile);
             sound.Play("loot");
             MerchantSay(MerchantCue.Buy);

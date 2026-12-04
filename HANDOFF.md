@@ -241,6 +241,27 @@
 - **[x] 라운드 입장 층 이름 띠 2초 뒤 사라짐 (12-02, 사용자 "시간 아래 라운드도 입장하면 잠깐 띄웠다가 2초 뒤에 자연스럽게 없애"):**
   - `ui.Banner` 띠(시간 아래 "1층 젖은 다락" 등): 나타날 때 .25초 살짝 내려오며 나타남(`.banner.enter`), 끝나기 `GameUI.BannerFade`(.5초) 전부터 위로 옅어짐(`.banner.fade`). 라운드 입장(`round` 이벤트)은 2초 보인 뒤 .5초 동안 사라짐(전에는 1.7초 뒤 툭 꺼짐). 다른 띠(욕망 3.2초 · 그 밖 1.7초)도 끝에 같은 옅어짐.
   - 확인(플레이, 띠가 뜬 때부터): .15초 · 1초 불투명 1, 2.2초 .36, 2.35초 .03, 2.7초 숨김. `Temp/Shots/banner29_0~4.png`, 모음 `banner29_sheet.png`. 콘솔 오류 0.
+- **[x] 등반 기록 패널 종이 키움 (12-04, 사용자 "UI 종이 배경 좀 더 키워서 글자 자간이랑 간격배치 다시"):** `Main.uss` `.route` 만 고침. 폭 290 → 340, 안쪽 여백 26/32/34/30(찢긴 가장자리에서 글자 뗌), 제목 줄 위 12px 내림(사용자 "등반기록 글자 살짝 내려" → "살짝 더") · 아래 옅은 금빛 구분선 + 12px, 제목 23px · 자간 2px, 라운드 줄 16px · 자간 1px · 위아래 6px · 줄 사이 6px, 번호 칸 26px · 글자와 14px, '남은 적' 줄 위 12px · 자간 1px. 확인 `Temp/Shots/route29_final3_crop.png`(1920×1080). 콘솔 오류 0, 프로필 `Temp/Shots/profile_backup_route29.txt` 로 되돌림.
+  - 보스 줄 (사용자 "보스 글자 7죄종 별 색" → "그냥 보스라고"): 컨셉 이름 없이 '보스' 한 단어 — 데이터 `ui.bossRoundLabel` "보스  {0}" → "보스"(MCP, 씬 저장), `GameUI.cs` 는 더 이상 Format 안 함. 글자 색 = 층 죄종 `ElementDef.hintColor`(`GameUI.TintBossRound`): 어두운 종이 위 흰색 쪽 .22, 지금 라운드 노란 띠 위는 .08 + 짙은 외곽선 1.2px(탐욕·식탐이 노란 띠에 묻혀서). 7죄종 × 두 상태 캡처 `Temp/Shots/route29_boss_sheet.png`. 보스 칸(♜)도 같은 함수에서 죄종 색(사용자 "보스 아이콘 색도"): 바탕 = 죄종 색을 검정 쪽 .62(지금 라운드 .28), 테 .45(.8), 기호 = 흰색 쪽 .45(지금 라운드는 크림 #fbeedd). 캡처 `Temp/Shots/route29_boss_icon_sheet.png`.
+  - 제목 = 층 (사용자 "등반기록 글자에 1층이라고, 오른쪽 01F 제거"): `Main.uxml` 의 '등반 기록' 글자와 `floor-label` 꼬리표를 합쳐 제목 자리 Label 이 `floor-label`(class heading), 꼬리표 USS 지움. 데이터 `ui.floorLabel` "{0:00}F" → "{0}층"(MCP, 씬 저장). 확인 `Temp/Shots/route29_floor_sheet.png`(1층 · 7층).
+- **[x] 12-04 묶음 (사용자 그림 3장):**
+  - **조각 고르기 카드 모양 칸 내림:** `PieceOfferCard`(쉬어가기 탑 · 재봉실 단추 상점이 같이 씀)의 모양 칸은 scale 1.6 이라 레이아웃보다 크게 그려져 효과 글자에 붙었음 → 클래스 `offer-shape`(`Main.uss` margin 26/14). 확인 `Temp/Shots/offer29_shape_crop.png`, 세로 3칸 + 두 줄 문구 `offer29_tall_crop.png`(점선 안).
+  - **빈 포션 칸 설명 창 없앰:** `GameUI.Potions.ShowPotionTip` 에서 빈 칸이면 `HidePotionTip()`. 데이터 `potions.emptyTip` 은 남아 있지만 안 씀. 확인: 찬 칸 뜸 · 빈 칸 안 뜸.
+  - **시기 독 = 지속시간 방식 (사용자 "겹 글자 제거, 독 지속시간 +2초 식, 독 피해 중첩 +1/+2/+3, 당기기 보너스는 따로 없이 독 중첩 상태에서 당기면 더 들어가게, 당기기는 글자에 안 넣음"):**
+    - 코드(`Sim/Sin/Envy.cs`): 예전엔 쌓일 때마다 지속 5초로 처음부터 → **맞을 때마다 `values[7]` 초 더함, `values[8]` 초까지**(`AddTime`/`MaxTime`). 독 묻은 골무 = 한 번에 +초 더, 해독 거부 = 최대 +초(옛 '처음으로 + 1초, 2배까지'). 중첩(겹) · 최대 중첩 · 질투의 폭발 · 당기기 배율 `values[1]` 은 그대로(당기기 배율은 숨은 규칙).
+    - 데이터(MCP, 씬 저장, 옛 값 `Temp/envy29_set_backup.txt`): values 9칸 [0 중첩당 독/초, 1 당기기(숨김), 2 최대 중첩, 3 전염, 4 지나는 적, 5·6 폭발, 7 +초, 8 최대 초] = 2개 [1, .03, 6, 2, 0, 0, 0, 2, 6] · 4개 [2, .04, 8, 3, 0, 0, 0, 2, 8] · 6개 [3, .05, 10, 4, 1, 0, 0, 2.5, 10] · 8개 [4, .06, 12, 5, 1, 3, 4, 3, 12]. 단계 문구 "독 지속시간 +{7}초 (최대 {8}초) · 독 피해 +{0}/초 중첩 (최대 {2}중첩) · 전염 {3}명"(6·8개 "(지나는 적도)"), 짧은 문구 "독 {2}중첩, 전염 {3}", 세트 설명 · 8개 능력 문구도 '중첩'. 아이템 14개 문구 '겹' → '중첩', 해독 거부 [1] → [4] "독 지속시간 최대 +4초", 독 묻은 골무 "맞힐 때마다 독 지속시간 +1초 더".
+    - 시뮬(봇, 시드 7·11, 1~3층 보스 초): 전 2개 ~143 · 4개 ~113 · 6개 ~90 · 8개 ~84 → 지금 ~130 · ~109 · ~77 · ~73 (세트 없음 ~186). 조금 세짐, 다른 세트들 사이.
+    - 테스트 `SinEnvyTests.DurationAddsPerHitUpToMax`(단계별 +초 · 최대 · 골무 · 해독 거부). **EditMode 180/180 통과.**
+    - 남은 것: 설계 문서 시기 표는 옛 글(겹 · 5초)대로. 사람 손맛.
+- **[x] 12-04 묶음 2 (사용자 그림 3장):**
+  - 매듭 줄 "매듭까지 n발 · 매듭 n" 뺌: `Main.uxml` knot-line 요소 · `GameUI.cs` 갱신 · 아래 알림 때 숨기던 줄 지움.
+  - 체력 · 욕망 판(`Main.uss .panel.status`): 폭 330 → 384, 여백 26/32/30/30, 줄 높이 30 · 아이콘 28 · 아이콘과 글자 12px, 글자 18/15px · 자간 1px.
+  - 증강 '체력 재생 증가'(id `regen`): `RunStat.HealthRegen`(enum 끝에 추가), `RunState.hpRegen`, `Combat.Update` 에서 전투 중에만 초당 회복, 카드 미리보기 "/초". 데이터 = 더하기 0.3/초(기본 체력 100), 아이콘 `Assets/sprites/aug29_regen.png`(Codex `tools/codex_prompts/icons29_regen.txt`, 참고 = stat_icons, 자르기·톤 = `bake_icons28.split/save256`).
+  - 시작 털실 3개: `hero.baseYarn` 6 → 3. 이대로면 1층 보스전(장비 없음 자동 전투)이 53~77초 → 156~188초로 길어져서, 사용자 결정으로 **보스 체력을 낮춤**: `bosses.defs[].hp` (1층 기준) 교만 2000→810, 탐욕 2200→890, 시기 1900→770, 분노 2100→850, 색욕 1900→770, 식탐 2300→940, 나태 2300→940 (×0.405). 측정(`BotFightLength`, 시드 3개): 1층 63~79초, 4층 92~111초 (털실 6개 때 53~77 / 85~111 과 비슷). EditMode 180/180.
+  - 떠돌이 상인 상점 다시 짬: 진열 무작위 = 물품 `shop.wareSlots`=3 개(옛 '무작위 조각' 물품 뺌) + 조각 `shop.pieceSlots`=3 개(아직 없는 조각, `Gear.PickWeighted` 등급 가중치 `gear.rankWeights` + 예언 죄종), 조각 값 `shop.piecePrices[등급]` = [0, 30, 50, 80, 120, 180] × 욕망 웃돈, 금화 리롤 `rerollBase`=8 × `rerollScale`=2^n (8 → 16 → 32 → 64 확인) (`GameController.Restock/RerollShop/BuyPiece`). UI = 세로 한 줄 목록 + 스크롤(`ScrollView wares` 높이 470, 줄 템플릿 `Assets/UI/ShopRow.uxml` → `GameUI.shopRow`, 스타일 `Merchant.uss` — 얇은 갈색 스크롤 막대), 조각 줄 = 등급(등급 색) · 세트 이름 + 테두리 세트 색, 리롤 단추 `shop-reroll`(문구 `ui.shopReroll` "다시 굴리기 ({0} 골드)"). 산 조각은 등반 가방으로.
+  - 탐욕 층 몬스터 3종 구분: Codex `tools/codex_prompts/greed29_<종류>.txt`(`run_greed29.sh <종류>`, 참고 = 옛 탐욕 시트) — 금색 주색 + 스토커 짙은 보라 망토 · 자수정, 차저 진홍 깃털 · 띠 · 루비, 슈터 사파이어 파랑 자루 · 은화. 옛 시트 `art_src/raw/sin_v2/`. 굽기 = `bake_22_art.py` 의 `bake_enemies` 를 SINS=['greed'] · 보스 빼고 → 파츠 18장 → MCP 새로고침 → `TOD/Setup/16`(씬 저장).
+  - **주의 — `TOD/Setup/1. Texture Imports` 는 돌리지 말 것:** 옛 설정으로 .meta 431개를 덮어씀(보스7 피벗 alignment 9 → 0, `Art/VFX/24/sew_burst.png` 시트 → 한 장(불꽃 테스트 실패), Fate · latin · 포션 등). 이번엔 `git checkout` 으로 되돌리고 탐욕 파츠 피벗 2개만 남김. 새 그림은 같은 크기로 덮어쓰면 .meta 를 안 건드려도 됨.
+  - 확인 그림: `Temp/Shots/greed29_ingame.png`, `shop29_b.png`(스크롤 끝), `shop29_c.png`(조각 산 뒤), `aug29_regen.png`.
 - **나태·식탐·색욕 측정 (12-02, 고치기 전, 8개 단계):** 봇 셋 — kite(지금 봇) · patient(바늘 5개에 당김) · close(가장 가까운 적과 70~140 거리 유지). 무적 대신 체력 1e6 으로 받은 피해도 셈(1~2층, 시드 7).
 
 | 봇 · 세트 | 보스 평균 | 받은 피해/분 | 회복/분 |

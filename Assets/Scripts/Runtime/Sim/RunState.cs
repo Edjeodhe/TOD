@@ -151,6 +151,7 @@ namespace TOD
         public float fireInterval, reach, needleSpeed = 1, moveScale = 1;
         // 28차 증강 몫: 바늘 갈래(+개), 실 굵기(+배율), 층 입장 욕망 배율 (조각 능력치와 더해 같은 경로로 읽는다)
         public float multishotBonus, threadWidthBonus, entryDesireScale = 1;
+        public float hpRegen;                 // 29차 증강 '체력 재생': 전투 중 초당 회복
         // 라운드
         public int roundIndex;
         public RoundKind roundKind;

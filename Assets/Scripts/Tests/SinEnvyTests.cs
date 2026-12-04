@@ -100,6 +100,32 @@ namespace TOD.Tests
             Assert.AreEqual(12, combat.EnvyMaxStacks(Run(4)), "8개 최대 12겹");
         }
 
+        // 29차: 독 지속은 맞을 때마다 values[7] 초씩 늘고 values[8] 초에서 멈춤. 독 묻은 골무 +초, 해독 거부 최대 +초
+        [Test]
+        public void DurationAddsPerHitUpToMax()
+        {
+            for (int tier = 1; tier <= 4; tier++)
+            {
+                RunState r = Run(tier);
+                Enemy e = Add(r, 600, 350);
+                float add = T(tier).values[7], max = T(tier).values[8];
+                combat.EnvyAddStacks(r, e, 1);
+                Assert.AreEqual(add, e.poisonTime, 1e-4f, $"{tier}단계 첫 독 지속");
+                combat.EnvyAddStacks(r, e, 1);
+                Assert.AreEqual(Mathf.Min(max, add * 2), e.poisonTime, 1e-4f, $"{tier}단계 두 번 맞으면 더해짐");
+                for (int i = 0; i < 20; i++) combat.EnvyAddStacks(r, e, 1);
+                Assert.AreEqual(max, e.poisonTime, 1e-4f, $"{tier}단계 최대 지속");
+            }
+            RunState thimble = Run(1, "poisonThimble", "refuseAntidote");
+            Enemy t = Add(thimble, 600, 350);
+            float plus = db.gear.pieces.First(d => d.trait == "poisonThimble").traitArgs[0];
+            float cap = db.gear.pieces.First(d => d.trait == "refuseAntidote").traitArgs[0];
+            combat.EnvyAddStacks(thimble, t, 1);
+            Assert.AreEqual(T(1).values[7] + plus, t.poisonTime, 1e-4f, "독 묻은 골무: 한 번에 더 늘어남");
+            for (int i = 0; i < 20; i++) combat.EnvyAddStacks(thimble, t, 1);
+            Assert.AreEqual(T(1).values[8] + cap, t.poisonTime, 1e-4f, "해독 거부: 최대 지속 +초");
+        }
+
         [Test]
         public void StickAndPullAddStacks()
         {

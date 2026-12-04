@@ -21,7 +21,8 @@ namespace TOD
     public enum RoundKind { Survival, Rest, Boss }
     // 증강이 바꾸는 등반 능력치
     public enum RunStat { FireInterval, Reach, NeedleSpeed, Damage, YarnMax, Recharge, Encumbrance, DashCooldown, MoveSpeed, Desire, MaxHealth,
-        Multishot, ThreadWidth, EntryDesire }   // 28차: 바늘 갈래(+개), 실 굵기(+배율), 층 입장 욕망 배율(곱)
+        Multishot, ThreadWidth, EntryDesire,   // 28차: 바늘 갈래(+개), 실 굵기(+배율), 층 입장 욕망 배율(곱)
+        HealthRegen }                           // 29차: 체력 재생 (초당 +)
     public enum StatOp { Add, Multiply }
 
     [Serializable] public class ArenaConfig
@@ -431,6 +432,12 @@ namespace TOD
     {
         public WareDef[] wares;
         public float saleSeconds, saleDiscount;
+        [Header("29차: 진열은 무작위 (물품 wareSlots 개 + 조각 pieceSlots 개), 금화 리롤은 쓸 때마다 rerollScale 배")]
+        public int wareSlots;                 // 물품(포션 등) 진열 수 — wares 에서 겹치지 않게 ("piece" 물품은 뺌)
+        public int pieceSlots;                // 조각 진열 수 — 아직 없는 조각 중 등급 가중치(gear.rankWeights)로
+        public int[] piecePrices;             // 조각 값 (금화), 등급(cost)이 번호
+        public int rerollBase;                // 첫 리롤 값 (금화)
+        public float rerollScale;             // 리롤할 때마다 값 × 이것
     }
 
     [Serializable] public class ElementTone
@@ -663,6 +670,7 @@ namespace TOD
         public string desireTitle, absorbButton, refuseButton, desireNumbers;
         [TextArea] public string absorbFeel, refuseFeel;
         public string saleActive, saleOver, saleSold, price, soldOut, nextFloor;
+        public string shopReroll;             // 29차: 상점 리롤 단추 ("다시 굴리기 ({0} 골드)")
         public string restEyebrow, restBodyBoss, restBodyNext, restButtonBoss, restButtonNext;
         public string upgradeBody, upgradeCost, upgradeMax, upgradeDone;
         public string inventoryHeader, setLine, setOff, setOn, equipped, invalidPlacement, pieceTooltip;

@@ -13,6 +13,7 @@ namespace TOD
     {
         public UIDocument document;
         public VisualTreeAsset choiceCard, pieceButton, slots;
+        public VisualTreeAsset shopRow;      // 29차: 상점 한 줄 (ShopRow.uxml)
         public Camera worldCamera;
         public Texture2D stitchVfx, bossVfx;
 
@@ -99,6 +100,37 @@ namespace TOD
         }
 
         static void Show(VisualElement e, bool visible) => e.EnableInClassList("hidden", !visible);
+        // 29차: 등반 기록의 '보스' 글자 = 층 죄종 색 (ElementDef.hintColor). 어두운 종이 위에선 밝게, 지금 라운드의 노란 띠 위에선 어둡게.
+        void TintBossRound(VisualElement row, string labelName, Element sin, bool current)
+        {
+            Label label = row.Q<Label>(labelName);
+            if (label == null) return;
+            Label icon = row.Q<Label>(null, "num");
+            ElementDef def = db.elements != null ? db.elements.Def(sin) : null;
+            if (def == null || def.hintColor.a <= 0)
+            {
+                label.style.color = StyleKeyword.Null; label.style.unityTextOutlineWidth = StyleKeyword.Null;
+                if (icon != null) { icon.style.backgroundColor = StyleKeyword.Null; icon.style.color = StyleKeyword.Null; icon.style.borderTopColor = icon.style.borderBottomColor = icon.style.borderLeftColor = icon.style.borderRightColor = StyleKeyword.Null; }
+                return;
+            }
+            // 보스 칸(♜): 바탕은 짙은 죄종 색, 기호는 밝은 죄종 색. 지금 라운드면 바탕을 더 진하게 채운다 (다른 줄의 포도주 칸처럼)
+            if (icon != null)
+            {
+                Color bg = Color.Lerp(def.hintColor, Color.black, current ? .28f : .62f); bg.a = 1;
+                Color ink = current ? new Color(.98f, .93f, .87f, 1) : Color.Lerp(def.hintColor, Color.white, .45f);
+                Color rim = Color.Lerp(def.hintColor, Color.black, current ? .8f : .45f); rim.a = 1;
+                icon.style.backgroundColor = bg;
+                icon.style.color = ink;
+                icon.style.borderTopColor = icon.style.borderBottomColor = icon.style.borderLeftColor = icon.style.borderRightColor = rim;
+            }
+            // 노란 띠 위에선 탐욕·식탐 같은 밝은 색이 묻혀서, 색은 그대로 두고 짙은 외곽선으로 띄운다
+            Color c = current ? Color.Lerp(def.hintColor, Color.white, .08f) : Color.Lerp(def.hintColor, Color.white, .22f);
+            c.a = 1;
+            label.style.color = c;
+            label.style.unityTextOutlineWidth = current ? 1.2f : 0f;
+            label.style.unityTextOutlineColor = new Color(.10f, .06f, .07f, 1);
+        }
+
         static void Text(VisualElement scope, string name, string value) { Label label = scope.Q<Label>(name); if (label != null && label.text != value) label.text = value; }
         static void Meter(VisualElement scope, string name, float value) => scope.Q(name).style.width = Length.Percent(Mathf.Clamp01(value) * 100);
         static void Icon(VisualElement e, Sprite sprite) => e.style.backgroundImage = sprite != null ? new StyleBackground(sprite) : StyleKeyword.None;
@@ -120,7 +152,6 @@ namespace TOD
             noticeText.text = message;
             notice.EnableInClassList("top", top);
             Show(notice, true);
-            hud?.Q(className: "knot-line")?.EnableInClassList("under-notice", !top);   // 29차: 아래 알림 뒤로 매듭 줄 글씨가 비쳐서 그동안 숨김
             noticeUntil = Now + 2.6f;
         }
 
@@ -165,11 +196,7 @@ namespace TOD
             TickInventory();
             TickMoira();   // 19차 모이라 카드 (GameUI.Moira.cs)
             TickFate();    // 20차 운명 읽기 연출 (GameUI.Fate.cs)
-            if (Now >= noticeUntil && !notice.ClassListContains("hidden"))
-            {
-                Show(notice, false);
-                hud?.Q(className: "knot-line")?.RemoveFromClassList("under-notice");
-            }
+            if (Now >= noticeUntil && !notice.ClassListContains("hidden")) Show(notice, false);
             if (Now >= bannerUntil) Show(banner, false);
             else if (Now >= bannerUntil - BannerFade) banner.AddToClassList("fade");
             if (Now >= flashUntil) Show(roomFlash, false);
@@ -244,11 +271,9 @@ namespace TOD
             int yarn = Mathf.FloorToInt(r.yarn);
             Text(hud, "level", string.Format(T.level, r.level));
             Text(hud, "yarn-value", string.Format(T.ratio, yarn, maxYarn));
-            Text(hud, "knot-ready", string.Format(T.knotReady, Mathf.Max(1, combat.KnotInterval(r) - r.shotCount)));
             string mood = r.mood == Mood.Frenzy ? T.frenzySuffix : r.mood == Mood.Awakened ? T.awakenSuffix : "";
             Text(hud, "desire-value", string.Format(T.desireValue, Mathf.FloorToInt(r.desire), r.maxDesire, mood));
             Text(hud, "gold", r.gold.ToString());
-            Text(hud, "knots", r.knots.Count.ToString());
             // 회복은 게이지가 천천히 차오르고(숫자도 같이 올라감), 피해는 바로 줄어든다.
             if (shownHp < 0 || r.time < .05f) shownHp = r.hp;   // 새 등반은 꽉 찬 상태로 시작
             if (r.hp > shownHp) shownHp = Mathf.MoveTowards(shownHp, r.hp, r.maxHp * Time.unscaledDeltaTime * .22f);   // 15% 회복이 약 0.7초에 걸쳐 차오른다
@@ -285,19 +310,22 @@ namespace TOD
             }
 
             Text(hud, "floor-label", string.Format(T.floorLabel, r.floor));
-            // 라운드 목록: 생존 R1·R2는 컨셉 이름, 쉬어가기, 보스(컨셉 이름)
+            // 라운드 목록: 생존 R1·R2는 컨셉 이름, 쉬어가기, 보스(29차: 컨셉 이름 없이 '보스' 한 단어, 층 죄종 색)
             bool done = r.phase != Phase.Combat;
             int combatIndex = 0;
             for (int i = 0; i < rounds.Length && i < db.rounds.sequence.Length; i++)
             {
                 RoundKind kind = db.rounds.sequence[i];
                 string name = kind == RoundKind.Rest ? T.restRoundName
-                    : combatIndex < r.floorConcepts.Length ? (kind == RoundKind.Boss ? string.Format(T.bossRoundLabel, r.floorConcepts[combatIndex].name) : r.floorConcepts[combatIndex].name)
+                    : kind == RoundKind.Boss ? T.bossRoundLabel
+                    : combatIndex < r.floorConcepts.Length ? r.floorConcepts[combatIndex].name
                     : T.survivalLabel;
                 if (kind != RoundKind.Rest) combatIndex++;
                 Text(rounds[i], $"round-name-{i + 1}", name);
-                rounds[i].EnableInClassList("current", i == r.roundIndex && !done);
+                bool current = i == r.roundIndex && !done;
+                rounds[i].EnableInClassList("current", current);
                 rounds[i].EnableInClassList("done", i < r.roundIndex || (i == r.roundIndex && done));
+                if (kind == RoundKind.Boss) TintBossRound(rounds[i], $"round-name-{i + 1}", r.floorElement, current);
             }
             string route = r.phase switch
             {
@@ -444,19 +472,59 @@ namespace TOD
             ShowDialog("desire");
         }
 
-        public void ShowShop(ShopConfig shop, Func<WareDef, int> price, Func<WareDef, bool> sold, int gold, string saleLabel, Action<string> buy)
+        // 29차: 상점 = 한 줄씩 세로 목록(ShopRow.uxml 복제) + 금화 리롤. 진열(물품 · 조각)은 GameController 가 무작위로 정한다.
+        // 물품 줄 key = ware.id, 조각 줄 key = "piece:" + 종류. 팔림, 금화 부족도 눌러서 상인이 대답하게 (누를 수는 있고 흐리게만)
+        Action shopRerollAction;
+
+        public void ShowShop(IList<WareDef> wares, IList<int> pieces, Func<WareDef, int> warePrice, Func<int, int> piecePrice, Func<string, bool> sold,
+            string saleWare, int gold, string saleLabel, int rerollCost, Action<string> buy, Action reroll)
         {
             Text(root, "sale-label", saleLabel);
-            VisualElement container = root.Q("wares");
-            container.Clear();
-            foreach (WareDef w in shop.wares)
+            var list = root.Q<ScrollView>("wares");
+            Vector2 scroll = list.scrollOffset;
+            list.Clear();
+            foreach (WareDef w in wares)
             {
-                bool done = sold(w);
-                int cost = price(w);
-                // 16차: 팔림, 금화 부족도 눌러서 상인이 대답하게 (누를 수는 있고 흐리게만)
-                Card(container, w.icon, null, w.name, w.text, done ? T.soldOut : string.Format(T.price, cost), () => buy(w.id)).EnableInClassList("ware-dim", done || gold < cost);
+                bool done = sold(w.id);
+                int cost = warePrice(w);
+                Button row = ShopRow(list, w.icon, null, w.name, w.text, done ? T.soldOut : string.Format(T.price, cost), () => buy(w.id));
+                row.EnableInClassList("ware-dim", done || gold < cost);
+                row.EnableInClassList("sale", !done && w.id == saleWare);
             }
+            foreach (int kind in pieces)
+            {
+                PieceDef def = db.gear.pieces[kind];
+                SetDef set = PieceSet(def);
+                string key = "piece:" + kind;
+                bool done = sold(key);
+                int cost = piecePrice(kind);
+                Color rank = RankColor(def);
+                string tag = $"<color=#{ColorUtility.ToHtmlStringRGB(NameColor(rank))}>{db.gear.rankNames[def.cost]}</color>  {set?.name}";
+                Button row = ShopRow(list, def.icon, tag, def.name, PieceEffectText(def) ?? "", done ? T.soldOut : string.Format(T.price, cost), () => buy(key));
+                row.EnableInClassList("ware-dim", done || gold < cost);
+                if (set != null) row.Q("frame").style.borderTopColor = row.Q("frame").style.borderBottomColor = row.Q("frame").style.borderLeftColor = row.Q("frame").style.borderRightColor = set.color;
+            }
+            Button rerollButton = root.Q<Button>("shop-reroll");
+            if (shopRerollAction == null) rerollButton.clicked += () => shopRerollAction?.Invoke();
+            shopRerollAction = reroll;
+            rerollButton.text = string.Format(string.IsNullOrEmpty(T.shopReroll) ? "{0}" : T.shopReroll, rerollCost);
+            rerollButton.EnableInClassList("ware-dim", gold < rerollCost);
             ShowDialog("shop");
+            list.scrollOffset = scroll;
+        }
+
+        Button ShopRow(VisualElement container, Sprite icon, string tag, string name, string text, string price, Action onClick)
+        {
+            var row = (Button)Slot(shopRow, "row");
+            Icon(row.Q("icon"), icon);
+            Text(row, "tag", tag ?? "");
+            row.Q("tag").style.display = string.IsNullOrEmpty(tag) ? DisplayStyle.None : DisplayStyle.Flex;
+            Text(row, "name", name);
+            Text(row, "text", text ?? "");
+            Text(row, "price", price);
+            row.clicked += onClick;
+            container.Add(row);
+            return row;
         }
 
         public void SetSaleLabel(string text) => Text(root, "sale-label", text);
@@ -513,6 +581,7 @@ namespace TOD
             shape.style.display = DisplayStyle.Flex;
             PieceIcon(shape, def.shape.ToList(), set.color);
             shape.style.scale = new Scale(new Vector2(1.6f, 1.6f));
+            shape.AddToClassList("offer-shape");   // 29차: 1.6배로 커진 만큼 효과 글자에서 떼어 아래로 (Main.uss)
             // 아이콘이 아직 없으면 조각 모양만 크게 보여 준다
             if (def.icon == null) card.Q("frame").style.display = DisplayStyle.None;
             return card;

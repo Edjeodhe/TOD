@@ -108,6 +108,8 @@ namespace TOD
             PotionConfig c = db.potions;
             PotionSlot s = game.Run?.potions != null && slot < game.Run.potions.Length ? game.Run.potions[slot] : null;
             PotionDef def = s == null || s.Empty ? null : Potions.Def(db, s.id);
+            // 29차: 빈 칸에는 설명 창을 띄우지 않는다 (사용자 "빈칸은 이렇게 뜰 필요 없어")
+            if (def == null) { HidePotionTip(); return; }
             Icon(tip.Q("potion-tip-icon"), def?.icon);
             Show(tip.Q("potion-tip-icon"), def != null);
             Text(tip, "potion-tip-name", def?.name ?? "");

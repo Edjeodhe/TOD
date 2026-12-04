@@ -48,19 +48,12 @@
             <ui:VisualElement name="yarn-foot" class="yarn-foot" picking-mode="Ignore">
                 <ui:VisualElement name="yarn-pips" class="yarn-pips" picking-mode="Ignore" />
             </ui:VisualElement>
-            <!-- 25차 3부: 경험치 바 바로 위 가운데 매듭 줄 -->
-            <ui:VisualElement class="knot-line" picking-mode="Ignore">
-                <ui:VisualElement class="knot-icon" picking-mode="Ignore" />
-                <ui:Label name="knot-ready" text="매듭까지 5발" picking-mode="Ignore" />
-                <ui:Label text="매듭" class="knot-sep" picking-mode="Ignore" />
-                <ui:Label name="knots" text="0" class="knot-count" picking-mode="Ignore" />
-            </ui:VisualElement>
+            <!-- 29차: 경험치 바 위 매듭 줄("매듭까지 n발 · 매듭 n")은 뺐다 (사용자 요청). GameUI 의 knot-ready/knots 갱신은 요소가 없으면 건너뜀 -->
 
             <ui:VisualElement class="panel route" picking-mode="Ignore">
                 <ui:VisualElement class="section-head" picking-mode="Ignore">
                     <ui:Label text="◇" class="mark" />
-                    <ui:Label text="등반 기록" class="heading" />
-                    <ui:Label name="floor-label" text="01F" class="tag" />
+                    <ui:Label name="floor-label" text="1층" class="heading" />
                 </ui:VisualElement>
                 <ui:VisualElement name="rounds" picking-mode="Ignore">
                     <ui:VisualElement class="round current"><ui:Label text="1" class="num" /><ui:Label name="round-name-1" text="생존" /></ui:VisualElement>
@@ -462,10 +455,12 @@
                 <ui:Label text="떠돌이 상인 단추" class="dialog-title" />
                 <ui:Label text="금화를 내고 다음 층에 들고 갈 물품을 고르세요." class="dialog-text" />
                 <ui:Label name="sale-label" class="dialog-text" />
-                <ui:VisualElement name="wares" class="choice-grid shop-grid" />
+                <!-- 29차: 한 줄씩 세로 목록, 넘치면 스크롤 (줄 = ShopRow.uxml 복제) -->
+                <ui:ScrollView name="wares" class="shop-list" mode="Vertical" horizontal-scroller-visibility="Hidden" />
                 <ui:VisualElement class="actions">
                     <ui:Button name="close-shop" text="닫기" class="primary" />
                     <ui:Button name="shop-retreat" text="귀환" />
+                    <ui:Button name="shop-reroll" text="다시 굴리기" class="reroll shop-reroll" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="dialog-artifact" class="dialog hidden">

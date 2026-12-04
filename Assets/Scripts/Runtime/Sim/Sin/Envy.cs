@@ -1,5 +1,6 @@
 // 28차-envy: 시기(INVIDIA) '독 번짐'. 그리기는 View/Sin/Envy.cs.
-// 바늘이 박힐 때 1겹, 당기기로 맞으면 직접 걸린 실 수만큼 독 겹이 쌓인다(최대 겹 = 단계값). 겹당 초당 독 피해, 독 겹마다 당기기 피해 +%.
+// 바늘이 박힐 때 1겹, 당기기로 맞으면 직접 걸린 실 수만큼 독 겹(문구로는 '중첩')이 쌓인다(최대 겹 = 단계값). 겹당 초당 독 피해, 독 겹마다 당기기 피해 +%.
+// 29차: 독 지속은 맞을 때마다 values[7] 초씩 늘어 values[8] 초까지. 당기기 피해 +% (values[1]) 는 숨은 규칙 — 단계 문구엔 안 씀.
 // 독 걸린 적이 죽으면 그 독을 통째로 가까운 적 N명에게 옮긴다: 독 방울이 포물선으로 날아가 닿을 때 겹이 붙고,
 // 6개부터는 날아가며 지나치는 적에게도 1겹. 8개 새 능력 '질투의 폭발': 독이 꽉 찬 적은 그 자리에서 독 폭발 3타 +
 // 둘레 적에게 4겹, 그 적의 겹은 0 으로.
@@ -67,7 +68,8 @@ namespace TOD
         {
             public override Element Element => Element.Envy;
 
-            public const float PoisonTime = 5;           // 독 지속 (초). 쌓일 때마다 처음으로
+            // 29차: 독 지속은 맞을 때마다 values[7] 초씩 늘고 values[8] 초까지 (예전: 쌓일 때마다 5초로 처음부터)
+            const float AddTimeFallback = 2, MaxTimeFallback = 6;
             const float TransferRange = 300;             // 옮겨갈 적을 찾는 거리 (전염 실타래 +50%)
             const float DropSpeed = 820, DropMin = .3f, DropMax = .6f, DropStagger = .06f;
             const float PassRadius = 18;                 // 지나치는 적: 적 반지름 + 이만큼
@@ -87,7 +89,9 @@ namespace TOD
             // ---------------------------------------------------------------- 수치
 
             public static int MaxStacks(SinCtx c) => Mathf.RoundToInt(BaseValue(c, 2, 6) + c.Arg("envyEye"));
-            static float Duration(SinCtx c) => PoisonTime + c.Arg("poisonThimble");
+            // 29차: 한 번 맞을 때 늘어나는 독 지속 (독 묻은 골무 +초) · 독 지속 최대 (해독 거부 +초)
+            public static float AddTime(SinCtx c) => BaseValue(c, 7, AddTimeFallback) + c.Arg("poisonThimble");
+            public static float MaxTime(SinCtx c) => BaseValue(c, 8, MaxTimeFallback) + c.Arg("refuseAntidote");
 
             // 겹 하나의 초당 독 피해 (특성 % 는 더해서 한 번에 곱함)
             public static float StackDps(SinCtx c, Enemy e)
@@ -102,7 +106,7 @@ namespace TOD
             static float QueenDamage(SinCtx c) => c.Has("envyQueen") ? 1 + S(c).queenDamage * c.Arg("envyQueen") : 1;
             static int ScreenStacks(RunState r) { int n = 0; foreach (Enemy e in r.enemies) if (e.hp > 0) n += e.poisonStacks; return n; }
 
-            // 독 n겹 (정예·보스는 시샘 핀만큼 더). 지속은 처음으로(해독 거부: + 초, 지속의 2배까지). 꽉 차면 질투의 폭발.
+            // 독 n중첩 (정예·보스는 시샘 핀만큼 더). 29차: 지속은 맞을 때마다 AddTime 초 늘고 MaxTime 까지. 꽉 차면 질투의 폭발.
             // blast = false: 질투의 폭발이 남긴 겹은 채우기만 하고 바로 터뜨리지 않는다 (체력 많은 적끼리 서로 끝없이 터뜨리지 않게,
             // 꽉 찬 적은 다음에 독이 쌓일 때 터짐)
             public static void AddStacks(SinCtx c, Enemy e, int n, bool blast = true)
@@ -112,9 +116,7 @@ namespace TOD
                 int max = MaxStacks(c);
                 e.poisonStacks = Mathf.Min(max, e.poisonStacks + n);
                 e.poisonDps = 0;   // 피해는 이 파일이 넣는다
-                float dur = Duration(c);
-                e.poisonTime = Mathf.Max(e.poisonTime, dur);
-                if (c.Has("refuseAntidote")) e.poisonTime = Mathf.Min(dur * 2, e.poisonTime + c.Arg("refuseAntidote"));
+                e.poisonTime = Mathf.Min(MaxTime(c), e.poisonTime + AddTime(c));
                 if (blast && c.On && c.Power && e.hp > 0 && e.poisonStacks >= max) Blast(c, e);
             }
 

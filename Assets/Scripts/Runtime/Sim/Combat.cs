@@ -354,6 +354,7 @@ namespace TOD
                 case RunStat.Multishot: r.multishotBonus = Apply(r.multishotBonus); break;
                 case RunStat.ThreadWidth: r.threadWidthBonus = Apply(r.threadWidthBonus); break;
                 case RunStat.EntryDesire: r.entryDesireScale = Mathf.Max(0, Apply(r.entryDesireScale)); break;
+                case RunStat.HealthRegen: r.hpRegen = Mathf.Max(0, Apply(r.hpRegen)); break;
             }
         }
 
@@ -426,6 +427,7 @@ namespace TOD
                 case RunStat.EntryDesire:
                     float Entry(float scale) => Mathf.Max(0, Round(db.desire.perFloor * (r.floor + 1) * scale - r.Gear(StatKind.Purity)));
                     return Pair(Entry(r.entryDesireScale), Entry(Mathf.Max(0, Apply(r.entryDesireScale))), "0");
+                case RunStat.HealthRegen: return Pair(r.hpRegen, Mathf.Max(0, Apply(r.hpRegen)), "0.0", "/초");
                 default: return "";
             }
         }
@@ -1497,6 +1499,8 @@ namespace TOD
             UpdateWeather(r, dt);        // 24차 식탐 허기
             UpdatePlayerStatus(r, dt);   // 16차: 보스 속성 공격이 건 화상, 중독, 감전, 둔화, 눈부심, 어둠, 밀쳐짐
             if (r.outcome != Outcome.None) return;
+            // 29차 증강 '체력 재생': 싸우는 중에만 초당 hpRegen 씩
+            if (r.hpRegen > 0 && r.phase == Phase.Combat && r.hp > 0 && r.hp < r.maxHp) r.hp = Mathf.Min(r.maxHp, r.hp + r.hpRegen * dt);
             if (r.echo != null && r.echo.until <= r.time) r.echo = null;
             if (r.stairs != null)
             {

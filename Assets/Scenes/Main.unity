@@ -17973,6 +17973,7 @@ MonoBehaviour:
   choiceCard: {fileID: 9197481963319205126, guid: b06761103c965fd45a0b5504a2dc75a5, type: 3}
   pieceButton: {fileID: 9197481963319205126, guid: c79c68bd006ba95428c62407d4b7dc11, type: 3}
   slots: {fileID: 9197481963319205126, guid: 8a9265dca65a65c40b143b8b969a88f1, type: 3}
+  shopRow: {fileID: 9197481963319205126, guid: be97c21437688a946a57c446602e4544, type: 3}
   worldCamera: {fileID: 1203403047}
   stitchVfx: {fileID: 2800000, guid: 29ad8cde59692c040add3f52b09d8612, type: 3}
   bossVfx: {fileID: 2800000, guid: a42f382371189c94882f24e09d67ba55, type: 3}
@@ -38517,7 +38518,7 @@ MonoBehaviour:
     strandBonusMax: 0.6
     critChance: 0.1
     critMultiplier: 1.5
-    baseYarn: 6
+    baseYarn: 3
     minYarn: 2
     moveSpeed: 232
     encumbrance: 0.14
@@ -38882,6 +38883,17 @@ MonoBehaviour:
         op: 1
         value: 0.9
       weight: 0
+    - id: regen
+      name: "\uCCB4\uB825 \uC7AC\uC0DD \uC99D\uAC00"
+      text: "- \uC804\uD22C \uC911 \uCCB4\uB825 \uCD08\uB2F9 +0.3 \uD68C\uBCF5"
+      rule: 0
+      icon: {fileID: 21300000, guid: fe75a13c466e7744393b9d133b4bf4be, type: 3}
+      color: {r: 0.62, g: 0.6, b: 0.64, a: 1}
+      effects:
+      - stat: 14
+        op: 0
+        value: 0.3
+      weight: 0
     choices: 3
     ruleWeight: 2
     statWeight: 1
@@ -39150,8 +39162,8 @@ MonoBehaviour:
         \uC606 \uC801\uC5D0 \uC62E\uC74C"
       brief: "\uB3C5 \uCD08\uB2F9 {0}, \uC62E\uC74C"
       weight: 1
-      description: "\xB7 \uBC14\uB298\xB7\uB2F9\uAE30\uAE30 \u2192 \uB3C5 \uACB9
-        \uC313\uAE30 (\uACB9\uB9C8\uB2E4 \uB2F9\uAE30\uAE30 \uD53C\uD574\u2191)\n\xB7
+      description: "\xB7 \uBC14\uB298\xB7\uB2F9\uAE30\uAE30 \uC801\uC911 \u2192 \uB3C5
+        \uC9C0\uC18D\uC2DC\uAC04 \uC99D\uAC00 \xB7 \uB3C5 \uD53C\uD574 \uC911\uCCA9\n\xB7
         \uB3C5 \uAC78\uB9B0 \uC801 \uC0AC\uB9DD \u2192 \uC606 \uC801\uC5D0\uAC8C
         \uC804\uC5FC"
       extra: 2
@@ -39168,49 +39180,67 @@ MonoBehaviour:
         - 6
         - 2
         - 0
+        - 0
+        - 0
+        - 2
+        - 6
         hits: 0
         power: 0
-        text: "\uB3C5 {0}/\uCD08\xB7\uACB9 \xB7 \uCD5C\uB300 {2}\uACB9 \xB7 \uB2F9\uAE30\uAE30
-          +{1%}/\uACB9 \xB7 \uC804\uC5FC {3}\uBA85"
-        brief: "\uB3C5 {2}\uACB9, \uC62E\uAE40 {3}"
+        text: "\uB3C5 \uC9C0\uC18D\uC2DC\uAC04 +{7}\uCD08 (\uCD5C\uB300 {8}\uCD08)
+          \xB7 \uB3C5 \uD53C\uD574 +{0}/\uCD08 \uC911\uCCA9 (\uCD5C\uB300 {2}\uC911\uCCA9)
+          \xB7 \uC804\uC5FC {3}\uBA85"
+        brief: "\uB3C5 {2}\uC911\uCCA9, \uC804\uC5FC {3}"
       - values:
-        - 1.5
+        - 2
         - 0.04
         - 8
         - 3
         - 0
+        - 0
+        - 0
+        - 2
+        - 8
         hits: 0
         power: 0
-        text: "\uB3C5 {0}/\uCD08\xB7\uACB9 \xB7 \uCD5C\uB300 {2}\uACB9 \xB7 \uB2F9\uAE30\uAE30
-          +{1%}/\uACB9 \xB7 \uC804\uC5FC {3}\uBA85"
-        brief: "\uB3C5 {2}\uACB9, \uC62E\uAE40 {3}"
+        text: "\uB3C5 \uC9C0\uC18D\uC2DC\uAC04 +{7}\uCD08 (\uCD5C\uB300 {8}\uCD08)
+          \xB7 \uB3C5 \uD53C\uD574 +{0}/\uCD08 \uC911\uCCA9 (\uCD5C\uB300 {2}\uC911\uCCA9)
+          \xB7 \uC804\uC5FC {3}\uBA85"
+        brief: "\uB3C5 {2}\uC911\uCCA9, \uC804\uC5FC {3}"
       - values:
-        - 2
+        - 3
         - 0.05
         - 10
         - 4
         - 1
+        - 0
+        - 0
+        - 2.5
+        - 10
         hits: 0
         power: 0
-        text: "\uB3C5 {0}/\uCD08\xB7\uACB9 \xB7 \uCD5C\uB300 {2}\uACB9 \xB7 \uB2F9\uAE30\uAE30
-          +{1%}/\uACB9 \xB7 \uC804\uC5FC {3}\uBA85 (\uC9C0\uB098\uB294 \uC801 +1\uACB9)"
-        brief: "\uB3C5 {2}\uACB9, \uC62E\uAE40 {3}"
+        text: "\uB3C5 \uC9C0\uC18D\uC2DC\uAC04 +{7}\uCD08 (\uCD5C\uB300 {8}\uCD08)
+          \xB7 \uB3C5 \uD53C\uD574 +{0}/\uCD08 \uC911\uCCA9 (\uCD5C\uB300 {2}\uC911\uCCA9)
+          \xB7 \uC804\uC5FC {3}\uBA85 (\uC9C0\uB098\uB294 \uC801\uB3C4)"
+        brief: "\uB3C5 {2}\uC911\uCCA9, \uC804\uC5FC {3}"
       - values:
-        - 2.5
+        - 4
         - 0.06
         - 12
         - 5
         - 1
         - 3
         - 4
+        - 3
+        - 12
         hits: 0
         power: 1
-        text: "\uB3C5 {0}/\uCD08\xB7\uACB9 \xB7 \uCD5C\uB300 {2}\uACB9 \xB7 \uB2F9\uAE30\uAE30
-          +{1%}/\uACB9 \xB7 \uC804\uC5FC {3}\uBA85 (\uC9C0\uB098\uB294 \uC801 +1\uACB9)"
-        brief: "\uB3C5 {2}\uACB9, \uC9C8\uD22C\uC758 \uD3ED\uBC1C"
+        text: "\uB3C5 \uC9C0\uC18D\uC2DC\uAC04 +{7}\uCD08 (\uCD5C\uB300 {8}\uCD08)
+          \xB7 \uB3C5 \uD53C\uD574 +{0}/\uCD08 \uC911\uCCA9 (\uCD5C\uB300 {2}\uC911\uCCA9)
+          \xB7 \uC804\uC5FC {3}\uBA85 (\uC9C0\uB098\uB294 \uC801\uB3C4)"
+        brief: "\uB3C5 {2}\uC911\uCCA9, \uC9C8\uD22C\uC758 \uD3ED\uBC1C"
       powerName: "\uC9C8\uD22C\uC758 \uD3ED\uBC1C"
-      powerText: "\uB3C5 12\uACB9 \uC801 \u2192 \uB3C5 \uD3ED\uBC1C 3\uD0C0 + \uC8FC\uBCC0
-        \uB3C5 4\uACB9 (\uACB9 \uCD08\uAE30\uD654)"
+      powerText: "\uB3C5 \uCD5C\uB300 \uC911\uCCA9 \uC801 \u2192 \uB3C5 \uD3ED\uBC1C
+        3\uD0C0 + \uC8FC\uBCC0 \uB3C5 4\uC911\uCCA9 (\uC911\uCCA9 \uCD08\uAE30\uD654)"
     - id: greed
       name: "\uD0D0\uC695"
       bonus: "\uD0D0\uC695 \uD53C\uD574"
@@ -39805,7 +39835,7 @@ MonoBehaviour:
       - 0.15
       - 1
       traitText: "\uBC14\uB298\uC774 \uBC15\uD790 \uB54C {0%} \uD655\uB960\uB85C
-        \uB3C5 +{1}\uACB9"
+        \uB3C5 +{1}\uC911\uCCA9"
     - name: "\uC870\uAE09\uD55C \uC2DC\uCE68\uD540"
       set: envy
       cost: 2
@@ -39824,7 +39854,7 @@ MonoBehaviour:
       traitArgs:
       - 6
       - 1
-      traitText: "\uB3C5 {0}\uACB9 \uC774\uC0C1\uC778 \uC801\uC740 \uACB0\uBC15\uC5D0
+      traitText: "\uB3C5 {0}\uC911\uCCA9 \uC774\uC0C1\uC778 \uC801\uC740 \uACB0\uBC15\uC5D0
         \uD544\uC694\uD55C \uAC00\uB2E5 -{1}"
     - name: "\uC9C8\uD22C\uC758 \uAC70\uC6B8 \uBC14\uB298"
       set: envy
@@ -39844,8 +39874,7 @@ MonoBehaviour:
       trait: mirrorNeedle
       traitArgs:
       - 2
-      traitText: "\uBCF4\uC2A4\xB7\uC815\uC608\uB294 \uB3C5 \uACB9\uB2F9 \uD53C\uD574
-        {0}\uBC30"
+      traitText: "\uBCF4\uC2A4\xB7\uC815\uC608\uB294 \uB3C5 \uD53C\uD574 {0}\uBC30"
     - name: "\uC5ED\uBCD1 \uC7AC\uBD09\uD2C0"
       set: envy
       cost: 4
@@ -39868,7 +39897,7 @@ MonoBehaviour:
       - 1
       traitText: "\uBC14\uB298\uC774 \uBC15\uD78C \uC790\uB9AC\uC5D0\uC11C \uB3C5
         \uC548\uAC1C\uAC00 \uD37C\uC838 \uB458\uB808 \uC801\uC5D0\uAC8C {0}\uCD08\uB9C8\uB2E4
-        {1}\uACB9"
+        \uB3C5 {1}\uC911\uCCA9"
     - name: "\uAD6C\uB9AC \uB3D9\uC804 \uC9C0\uAC11"
       set: greed
       cost: 1
@@ -41108,7 +41137,8 @@ MonoBehaviour:
       trait: poisonThimble
       traitArgs:
       - 1
-      traitText: "\uB3C5 \uC9C0\uC18D +{0}\uCD08"
+      traitText: "\uB9DE\uD790 \uB54C\uB9C8\uB2E4 \uB3C5 \uC9C0\uC18D\uC2DC\uAC04
+        +{0}\uCD08 \uB354"
     - name: "\uC9C8\uD22C\uC758 \uBC14\uB298\uADC0"
       set: envy
       cost: 1
@@ -41126,7 +41156,7 @@ MonoBehaviour:
       trait: envyEye
       traitArgs:
       - 2
-      traitText: "\uB3C5 \uCD5C\uB300 \uACB9 +{0}"
+      traitText: "\uB3C5 \uCD5C\uB300 \uC911\uCCA9 +{0}"
     - name: "\uC774\uB07C \uC2E4"
       set: envy
       cost: 1
@@ -41143,8 +41173,8 @@ MonoBehaviour:
       trait: mossThread
       traitArgs:
       - 0.01
-      traitText: "\uB3C5 \uACB9\uB9C8\uB2E4 \uADF8 \uC801\uC774 \uC8FC\uB294 \uD53C\uD574
-        -{0%}"
+      traitText: "\uB3C5 \uC911\uCCA9\uB9C8\uB2E4 \uADF8 \uC801\uC774 \uC8FC\uB294
+        \uD53C\uD574 -{0%}"
     - name: "\uC4F4 \uC999 \uBCD1"
       set: envy
       cost: 1
@@ -41161,7 +41191,7 @@ MonoBehaviour:
       trait: bitterVial
       traitArgs:
       - 1
-      traitText: "\uB3C5\uC774 \uC62E\uACA8\uAC08 \uB54C +{0}\uACB9 \uB354"
+      traitText: "\uB3C5\uC774 \uC62E\uACA8\uAC08 \uB54C +{0}\uC911\uCCA9 \uB354"
     - name: "\uB0A8\uC758 \uACE8\uBB34"
       set: envy
       cost: 1
@@ -41196,7 +41226,7 @@ MonoBehaviour:
       trait: jealousPin
       traitArgs:
       - 1
-      traitText: "\uC815\uC608\xB7\uBCF4\uC2A4\uC5D0\uAC8C\uB294 \uB3C5\uC774 +{0}\uACB9
+      traitText: "\uC815\uC608\xB7\uBCF4\uC2A4\uC5D0\uAC8C\uB294 \uB3C5\uC774 +{0}\uC911\uCCA9
         \uB354"
     - name: "\uB3C5 \uC6C5\uB369\uC774"
       set: envy
@@ -41234,7 +41264,7 @@ MonoBehaviour:
       desireStart: 0
       trait: envyThorns
       traitArgs: []
-      traitText: "\uB2F9\uAE30\uAE30\uB85C \uB9DE\uD78C \uC801\uC758 \uB3C5 \uACB9\uB9CC\uD07C
+      traitText: "\uB2F9\uAE30\uAE30\uB85C \uB9DE\uD78C \uC801\uC758 \uB3C5 \uC911\uCCA9\uB9CC\uD07C
         \uAC00\uC2DC \uD30C\uD3B8\uC774 \uB458\uB808\uB85C \uD290"
     - name: "\uC804\uC5FC \uC2E4\uD0C0\uB798"
       set: envy
@@ -41271,7 +41301,7 @@ MonoBehaviour:
       trait: bitterDash
       traitArgs:
       - 2
-      traitText: "\uB300\uC26C\uB85C \uC9C0\uB098\uCE5C \uC801 \uB3C5 {0}\uACB9"
+      traitText: "\uB300\uC26C\uB85C \uC9C0\uB098\uCE5C \uC801 \uB3C5 {0}\uC911\uCCA9"
     - name: "\uD574\uB3C5 \uAC70\uBD80"
       set: envy
       cost: 2
@@ -41288,9 +41318,8 @@ MonoBehaviour:
       desireStart: 0
       trait: refuseAntidote
       traitArgs:
-      - 1
-      traitText: "\uB3C5\uC774 \uC313\uC77C \uB54C\uB9C8\uB2E4 \uC9C0\uC18D\uC774
-        \uCC98\uC74C\uC73C\uB85C + {0}\uCD08"
+      - 4
+      traitText: "\uB3C5 \uC9C0\uC18D\uC2DC\uAC04 \uCD5C\uB300 +{0}\uCD08"
     - name: "\uB3C5\uC0AC \uC2E4"
       set: envy
       cost: 3
@@ -41330,7 +41359,7 @@ MonoBehaviour:
       traitArgs:
       - 30
       - 0.3
-      traitText: "\uD654\uBA74\uC758 \uB3C5 \uACB9 \uD569\uC774 {0}\uC744 \uB118\uC73C\uBA74
+      traitText: "\uD654\uBA74\uC758 \uB3C5 \uC911\uCCA9 \uD569\uC774 {0}\uC744 \uB118\uC73C\uBA74
         \uBAA8\uB4E0 \uB3C5 \uD53C\uD574 +{1%}"
     - name: "\uB179\uC0C9 \uC5ED\uBCD1"
       set: envy
@@ -41349,7 +41378,7 @@ MonoBehaviour:
       desireStart: 0
       trait: greenPlague
       traitArgs: []
-      traitText: "\uB3C5 \uAC78\uB9B0 \uC801\uB07C\uB9AC \uB2FF\uC73C\uBA74 \uACB9\uC744
+      traitText: "\uB3C5 \uAC78\uB9B0 \uC801\uB07C\uB9AC \uB2FF\uC73C\uBA74 \uC911\uCCA9\uC744
         \uB098\uB220 \uAC00\uC9D0"
     - name: "\uC9C8\uD22C\uC758 \uC5EC\uC655"
       set: envy
@@ -42738,6 +42767,11 @@ MonoBehaviour:
       potion: 
     saleSeconds: 20
     saleDiscount: 0.5
+    wareSlots: 3
+    pieceSlots: 3
+    piecePrices: 000000001e000000320000005000000078000000b4000000
+    rerollBase: 8
+    rerollScale: 2
   fx:
     awaken:
       size: 248
@@ -44358,7 +44392,7 @@ MonoBehaviour:
           - {fileID: -175694857, guid: 049bf81dcae632348ab8528945563762, type: 3}
           - {fileID: 898328515, guid: 049bf81dcae632348ab8528945563762, type: 3}
           - {fileID: 108632740, guid: 049bf81dcae632348ab8528945563762, type: 3}
-          fps: 0
+          fps: 24
           size: 200
           tint: {r: 1, g: 1, b: 1, a: 1}
         shot:
@@ -44703,7 +44737,7 @@ MonoBehaviour:
           - {fileID: -1126457174, guid: a58bd8c84ac9ca543a0808dc72a446a5, type: 3}
           - {fileID: 1209429668, guid: a58bd8c84ac9ca543a0808dc72a446a5, type: 3}
           - {fileID: 437152747, guid: a58bd8c84ac9ca543a0808dc72a446a5, type: 3}
-          fps: 0
+          fps: 24
           size: 200
           tint: {r: 1, g: 1, b: 1, a: 1}
         shot:
@@ -45049,7 +45083,7 @@ MonoBehaviour:
           - {fileID: -836509866, guid: 4eeecf493edfb7d4e818f84ae01d319e, type: 3}
           - {fileID: 630529572, guid: 4eeecf493edfb7d4e818f84ae01d319e, type: 3}
           - {fileID: -1263670276, guid: 4eeecf493edfb7d4e818f84ae01d319e, type: 3}
-          fps: 0
+          fps: 24
           size: 200
           tint: {r: 1, g: 1, b: 1, a: 1}
         shot:
@@ -45393,7 +45427,7 @@ MonoBehaviour:
           - {fileID: 19194620, guid: 9ae14bdfbb82b9840b612f5a1bffc18c, type: 3}
           - {fileID: 1248389189, guid: 9ae14bdfbb82b9840b612f5a1bffc18c, type: 3}
           - {fileID: -2001381405, guid: 9ae14bdfbb82b9840b612f5a1bffc18c, type: 3}
-          fps: 0
+          fps: 24
           size: 200
           tint: {r: 1, g: 1, b: 1, a: 1}
         shot:
@@ -45739,7 +45773,7 @@ MonoBehaviour:
           - {fileID: -2025532224, guid: d258452cb6a1a094d9f153b6b3df9e0a, type: 3}
           - {fileID: -454693924, guid: d258452cb6a1a094d9f153b6b3df9e0a, type: 3}
           - {fileID: -770354350, guid: d258452cb6a1a094d9f153b6b3df9e0a, type: 3}
-          fps: 0
+          fps: 24
           size: 200
           tint: {r: 1, g: 1, b: 1, a: 1}
         shot:
@@ -46086,7 +46120,7 @@ MonoBehaviour:
           - {fileID: 1223704890, guid: f3d8649aa58b7b940b7182ed39b329fb, type: 3}
           - {fileID: 1149497758, guid: f3d8649aa58b7b940b7182ed39b329fb, type: 3}
           - {fileID: 1872929118, guid: f3d8649aa58b7b940b7182ed39b329fb, type: 3}
-          fps: 0
+          fps: 24
           size: 200
           tint: {r: 1, g: 1, b: 1, a: 1}
         shot:
@@ -46455,7 +46489,7 @@ MonoBehaviour:
           - {fileID: -109608687, guid: cebec7bb6846e324c88ba0d8326a8acf, type: 3}
           - {fileID: 1061775678, guid: cebec7bb6846e324c88ba0d8326a8acf, type: 3}
           - {fileID: -771572831, guid: cebec7bb6846e324c88ba0d8326a8acf, type: 3}
-          fps: 0
+          fps: 24
           size: 200
           tint: {r: 1, g: 1, b: 1, a: 1}
         shot:
@@ -47373,7 +47407,7 @@ MonoBehaviour:
     desireValue: '{0} / {1}{2}'
     frenzySuffix: " (\uD3ED\uC8FC)"
     awakenSuffix: " (\uAC01\uC131)"
-    floorLabel: '{0:00}F'
+    floorLabel: "{0}\uCE35"
     bestRecord: "{0}\uCE35 \uB3CC\uD30C"
     bestNone: "\uBBF8\uAE30\uB85D"
     routeDefault: "\uCE35\uB9C8\uB2E4 \uC138 \uB77C\uC6B4\uB4DC\uB97C \uB3CC\uD30C\uD558\uC138\uC694."
@@ -47408,6 +47442,7 @@ MonoBehaviour:
     price: "{0} \uACE8\uB4DC"
     soldOut: "\uD310\uB9E4 \uC644\uB8CC"
     nextFloor: "{0}\uCE35\uC73C\uB85C \u2192"
+    shopReroll: "\uB2E4\uC2DC \uAD74\uB9AC\uAE30 ({0} \uACE8\uB4DC)"
     restEyebrow: "{0}\uCE35 {1}\uB77C\uC6B4\uB4DC \uB3CC\uD30C"
     restBodyBoss: "\uB2E4\uC74C \uB77C\uC6B4\uB4DC\uC5D0\uC11C\uB294 \uCE35 \uBCF4\uC2A4\uAC00
       \uB098\uD0C0\uB0A9\uB2C8\uB2E4."
@@ -47437,7 +47472,7 @@ MonoBehaviour:
     promptMerchant: "E  \uC0C1\uC778 \uB2E8\uCD94"
     augmentHint: "E  \uC99D\uAC15 \uACE0\uB974\uAE30 ({0})"
     restRoundName: "\uC26C\uC5B4\uAC00\uAE30"
-    bossRoundLabel: "\uBCF4\uC2A4  {0}"
+    bossRoundLabel: "\uBCF4\uC2A4"
     survivalLabel: "\uC0DD\uC874"
     purified: "\uC815\uD654 \u2014 \uD0D1\uC774 \uC228\uC744 \uB3CC\uB9BD\uB2C8\uB2E4"
     artifactEyebrow: "{0}\uCE35 \uC26C\uC5B4\uAC00\uB294 \uB77C\uC6B4\uB4DC"
@@ -47975,7 +48010,7 @@ MonoBehaviour:
       phase2Name: "\uAE68\uC9C4 \uAC70\uC6B8\uC758 \uACF5\uC791\uC655"
       roarLine: "\uBB34\uB98E \uAFC7\uC5B4\uB77C. \uB098\uB97C \uC62C\uB824\uB2E4\uBCF4\uC544\uB77C!"
       rig: boss_pride
-      hp: 2000
+      hp: 810
       damage: 17
       speed: 70
       height: 205
@@ -48092,7 +48127,7 @@ MonoBehaviour:
       phase2Name: "\uD0D0\uC695\uC5D0 \uBBF8\uCE5C \uB9D8\uBAAC"
       roarLine: "\uB0B4 \uAC70\uB2E4! \uC804\uBD80 \uB0B4 \uAC70\uB2E4!"
       rig: boss_greed
-      hp: 2200
+      hp: 890
       damage: 19
       speed: 62
       height: 150
@@ -48209,7 +48244,7 @@ MonoBehaviour:
       phase2Name: "\uB3C5\uC5D0 \uBB3C\uB4E0 \uBC40 \uC5EC\uC655"
       roarLine: "\uC65C \uB108\uB9CC\u2026 \uC65C \uB108\uB9CC \uAC00\uC84C\uC5B4!"
       rig: boss_envy
-      hp: 1900
+      hp: 770
       damage: 16
       speed: 74
       height: 195
@@ -48326,7 +48361,7 @@ MonoBehaviour:
       phase2Name: "\uBD84\uB178\uB85C \uD0C0\uC624\uB974\uB294 \uD669\uC18C"
       roarLine: "\uBD80\uC234 \uBC84\uB9B0\uB2E4!"
       rig: boss_wrath
-      hp: 2100
+      hp: 850
       damage: 19
       speed: 80
       height: 145
@@ -48443,7 +48478,7 @@ MonoBehaviour:
       phase2Name: "\uC5F4\uC5D0 \uB4E4\uB72C \uB098\uBC29 \uADC0\uBD80\uC778"
       roarLine: "\uAC00\uC9C0 \uB9C8\u2026 \uB0B4 \uACC1\uC5D0 \uC788\uC5B4."
       rig: boss_lust
-      hp: 1900
+      hp: 770
       damage: 16
       speed: 72
       height: 195
@@ -48560,7 +48595,7 @@ MonoBehaviour:
       phase2Name: "\uD5C8\uAE30\uC5D0 \uBBF8\uCE5C \uC694\uB9AC\uC7A5"
       roarLine: "\uC544\uC9C1 \uBC30\uACE0\uD30C! \uB354! \uB354!"
       rig: boss_gluttony
-      hp: 2300
+      hp: 940
       damage: 19
       speed: 58
       height: 148
@@ -48677,7 +48712,7 @@ MonoBehaviour:
       phase2Name: "\uAE68\uC5B4\uB09C \uB2EC\uD33D\uC774 \uC218\uB3C4\uC0AC"
       roarLine: "\u2026\uB204\uAC00\u2026 \uAE68\uC6E0\uC5B4\u2026!"
       rig: boss_sloth
-      hp: 2300
+      hp: 940
       damage: 18
       speed: 50
       height: 190

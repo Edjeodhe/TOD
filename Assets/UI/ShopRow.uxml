@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- 29차: 떠돌이 상인 단추 상점의 한 줄 (GameUI.ShowShop 이 복제). 왼쪽 아이콘 · 가운데 이름과 설명 · 오른쪽 값 -->
+    <ui:Button name="row" class="shop-row">
+        <ui:VisualElement name="frame" class="shop-row-frame" picking-mode="Ignore">
+            <ui:VisualElement name="icon" class="shop-row-icon" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="shop-row-body" picking-mode="Ignore">
+            <ui:Label name="tag" class="shop-row-tag" picking-mode="Ignore" />
+            <ui:Label name="name" class="shop-row-name" picking-mode="Ignore" />
+            <ui:Label name="text" class="shop-row-text" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="price" class="shop-row-price" picking-mode="Ignore" />
+    </ui:Button>
+</ui:UXML>

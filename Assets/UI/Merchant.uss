@@ -52,3 +52,40 @@
 
 /* 상점 카드: 팔림, 돈 부족도 누를 수 있게 두고 흐리게만 (상인이 대답함) */
 .ware-dim { opacity: 0.55; }
+
+/* ---------- 29차: 떠돌이 상인 단추 상점 = 한 줄씩 세로 목록 (ShopRow.uxml), 넘치면 스크롤 ---------- */
+#dialog-shop { width: 1000px; }
+.shop-list { height: 470px; margin-top: 18px; }
+.shop-list .unity-scroll-view__content-container { padding-right: 18px; }
+.shop-list .unity-scroller--vertical { width: 10px; }
+.shop-list .unity-scroller .unity-base-slider__tracker { background-color: rgba(46, 30, 34, 0.55); border-width: 0; border-radius: 5px; }
+.shop-list .unity-scroller .unity-base-slider__dragger { background-color: #8a5f58; border-width: 0; border-radius: 5px; }
+.shop-row {
+    flex-direction: row; align-items: center; min-height: 104px; margin: 0 0 10px 0; padding: 14px 34px 14px 26px;
+    background-image: url("project://database/Assets/UI/Paper/card.png");
+    -unity-slice-left: 44; -unity-slice-right: 44; -unity-slice-top: 44; -unity-slice-bottom: 44;
+    -unity-slice-scale: 0.6px;
+    -unity-background-image-tint-color: #ffffff;
+    color: #eadcc4; -unity-text-align: upper-left; white-space: normal;
+    transition-property: -unity-background-image-tint-color, translate; transition-duration: 0.12s;
+}
+.shop-row:hover { -unity-background-image-tint-color: #ffe9ef; translate: 4px 0; }
+.shop-row-frame {
+    width: 72px; height: 72px; border-radius: 36px; margin-right: 20px; flex-shrink: 0;
+    background-color: #1a1115; border-width: 3px; border-color: #8a7560; align-items: center; justify-content: center;
+}
+.shop-row-icon { width: 56px; height: 56px; -unity-background-scale-mode: scale-to-fit; }
+.shop-row-body { flex-grow: 1; flex-shrink: 1; }
+.shop-row-tag { color: #f6e8d2; font-size: 16px; margin-bottom: 3px; letter-spacing: 1px; -unity-text-outline-width: 1px; -unity-text-outline-color: #160e11; -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset"); }
+.shop-row-name { color: #f3e2c8; font-size: 22px; letter-spacing: 1px; -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset"); -unity-text-outline-width: 1px; -unity-text-outline-color: #1a1013; }
+.shop-row-text { color: #c9b8a6; font-size: 15px; margin-top: 4px; white-space: normal; -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset"); }
+.shop-row-price {
+    flex-shrink: 0; min-width: 120px; margin-left: 20px; padding: 6px 18px 7px 18px; font-size: 18px; color: #2e2120; -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Fonts/Jua/Jua_SDF.asset");
+    background-image: url("project://database/Assets/UI/Paper/button.png");
+    -unity-slice-left: 64; -unity-slice-right: 64; -unity-slice-top: 44; -unity-slice-bottom: 44; -unity-slice-scale: 0.32px;
+    -unity-background-image-tint-color: #e2cfa8;
+}
+.shop-row.sale .shop-row-price { -unity-background-image-tint-color: #e8a0ae; }
+.shop-row.ware-dim:hover { translate: 0 0; }
+.shop-reroll { margin-left: auto; margin-right: 0; }
